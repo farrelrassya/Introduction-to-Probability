@@ -7,6 +7,7 @@ const times=a=>a.reduce((s,x)=>s*x,1)
 const f=n=>times(seq(n,i=>i+1))
 const C=(n,k)=>k>n||k<0?0:Math.round(times(seq(Math.min(k,n-k),i=>(n-i)/(i+1))))
 const number=x=>x.toLocaleString('id-ID',{maximumFractionDigits:5})
+// A tiny nonzero chance should not look impossible or certain after rounding.
 const pct=(p,d=2)=>
   p>0&&100*p<.5*10**(-d)?'&lt;0,'+'0'.repeat(d-1)+'1%':
   p<1&&p>1-.005*10**(-d)?'&gt;99,'+'9'.repeat(d)+'%':
@@ -208,12 +209,12 @@ function countLab(root,all){
       page+=act==='prev'?-1:1
       picked=keys[page*12]
     }
-    const desc=order?(repeat?`${n}<sup>${k}</sup>`:k>n?'k &gt; n':`${n}! / ${n-k}!`):(repeat?`C(${n+k-1}, ${k})`:`C(${n}, ${k})`)
+    const desc=order?(repeat?`${n}<sup>${k}</sup>`:k>n?'':`${n}! / ${n-k}!`):(repeat?`C(${n+k-1}, ${k})`:`C(${n}, ${k})`)
     let picks=keys.slice(page*12,page*12+12).map(x=>`<button data-act="pick${x}" aria-pressed="${x===picked}">${x}</button>`).join('')
     const rows=groups.get(picked)
     const paged=keys.length>12?`<div class="pages"><button aria-label="Sebelumnya" data-act="prev" ${page?'':'disabled'}>←</button>${page+1} / ${Math.ceil(keys.length/12)}<button aria-label="Berikutnya" data-act="next" ${(page+1)*12<keys.length?'':'disabled'}>→</button></div>`:''
-    return [metric('Banyak hasil berbeda',desc+' = '+number(groups.size))+`<div class="picks">${picks}</div>`+paged+(rows?`<div class="readout">${rows.join(' · ')}</div>`:''),
-      rows?`Kalau semua label yang tersedia di tiap langkah sama mungkin, <b>P(${picked}) = ${rows.length}/${number(total)}</b>. ${!order&&repeat&&k>1&&n>1?'Bandingkan kelompok yang seluruh labelnya sama dengan kelompok campuran. Banyak urutannya berbeda.':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Kantong habis sebelum pengambilan terakhir. Kecilkan k atau aktifkan pengembalian.']
+    return [metric('Banyak hasil berbeda',total?desc+' = '+number(groups.size):'0 hasil (k &gt; n)')+`<div class="picks">${picks}</div>`+paged+(rows?`<div class="readout">${rows.join(' · ')}</div>`:''),
+      rows?`Kalau semua label yang tersedia di tiap langkah sama mungkin, <b>P(${picked}) = ${rows.length}/${number(total)}</b>. ${!order&&repeat&&k>1&&n>1?'Bandingkan kelompok yang seluruh labelnya sama dengan kelompok campuran. Banyak urutannya berbeda.':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Ada '+n+' label dan lo perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
   })
 }
 labs.orders=root=>countLab(root,false)
@@ -396,7 +397,7 @@ labs.birthdays=root=>{
     if(act.startsWith('k')){
       k=+act.slice(1);$('input[name=k]',root).value=k;$('output',root).textContent=k
     }
-    const p=birthdayExact(k,t)
+    const p=heavy?null:birthdayExact(k,t)
     const hits=act==='run'?birthdaySample(k,t,n,heavy):null
     const code=`from random import Random
 from collections import Counter
@@ -495,4 +496,3 @@ function init(){
   for(const el of $$('[data-lab]'))labs[el.dataset.lab](el)
 }
 if(typeof document!=='undefined')init()
-
