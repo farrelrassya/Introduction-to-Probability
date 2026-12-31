@@ -29,12 +29,23 @@ const meter=(label,p,alt=false)=>`<div class="meter"><span>${label}</span><b>${p
 const python=(text)=>`<details class="source"><summary>Lihat kode Python</summary><pre><code>${esc(text)}</code></pre></details>`
 const trials=()=>choose('n','Jumlah percobaan',[[100,'100'],[1000,'1.000'],[10000,'10.000']],1000)
 function setup(root,controls,draw) {
+  const steps=typeof walkthroughs==='undefined'?null:walkthroughs[root.dataset.lab]
+  const key=root.dataset.lab
   root.innerHTML=`<div class="inputs">${controls}</div><div class="out"><div class="view"></div><div class="insight" role="status"></div></div>`
-  const view=$('.view',root), insight=$('.insight',root)
-  function update(action,target){
+  const view=$('.view',root), insight=$('.insight',root),inputs=$('.inputs',root)
+  let step=0,guide,tip,lead,next,count,free,peek,lastNote
+  const guided=()=>root.classList.contains('guided')
+  function refreshPeek(){
+    if(!peek||guided())return
+    const metrics=$$('.metric',view).map(m=>$('span',m).textContent+' = '+$('strong',m).textContent)
+    const bars=$$('.meter',view).map(m=>$('span',m).textContent+' = '+$('b',m).textContent)
+    const msg=metrics.length?metrics.slice(0,2).join(' · '):bars.join(' · ')
+    peek.textContent=key==='overlap'?$('b',insight)?.textContent||'':key==='pepys'?'Menang di tiap permainan · '+$$('.meter b',view).map(el=>el.textContent).join(' / '):msg
+  }
+  function update(action='',target=null){
     const values={}
-    for(const el of $$('input,select',root)){
-      if(el.type==='radio'&&!el.checked) continue
+    for(const el of $$('input,select',inputs)){
+      if(el.type==='radio'&&!el.checked)continue
       values[el.name]=el.type==='text'?el.value:Number(el.value)
       if(el.type==='range'){
         const out=$('output',el.parentElement)
@@ -45,26 +56,121 @@ function setup(root,controls,draw) {
     const [display,note]=draw(values,action,target)
     view.innerHTML=display
     if(open&&$('details',view))$('details',view).open=true
-    insight.innerHTML=note
-    if(action&&target&&view.contains(target)===false&&!target.isConnected){
+    lastNote=note
+    insight.innerHTML=guided()&&steps[step][4]||note
+    refreshPeek()
+    if(action&&target&&!target.isConnected){
       const replacement=$$('button',view).find(b=>b.dataset.act===action)
       if(replacement)replacement.focus({preventScroll:true})
     }
   }
+  function showExample(){
+    const [params,title,clue,label]=steps[step]
+    root.classList.remove('explored')
+    if(tryButton)tryButton.textContent=trialName()
+    for(const input of $$('input',inputs)){
+      if(!Object.hasOwn(params,input.name))continue
+      const setting=String(params[input.name])
+      if(input.type==='radio')input.checked=input.value===setting
+      else input.value=setting
+    }
+    count.textContent=`Contoh · ${step+1} dari ${steps.length}`
+    lead.textContent=title
+    tip.textContent=clue
+    next.textContent=step===steps.length-1?'Atur sendiri →':label+' →'
+    free.textContent=step===steps.length-1?'↻ Ulangi contoh':'Atur sendiri'
+    if(step>0&&(key==='stars'||key==='coins')){
+      // A reader can also move pieces. Restore the illustrated arrangement before advancing.
+      for(let i=0;i<step;i++)update(steps[i][0].act)
+    }
+    update(params.act||'')
+  }
+  function reset(){
+    const fresh=root.cloneNode(false)
+    fresh.className='workspace'
+    root.replaceWith(fresh)
+    labs[key](fresh)
+    $('.advance',fresh)?.focus({preventScroll:true})
+    align(fresh)
+  }
+  function align(el){
+    if(el.getBoundingClientRect().top < -10) el.scrollIntoView({block:'start',behavior:'instant'})
+  }
+  function unlock(){
+    root.classList.remove('guided')
+    insight.innerHTML=lastNote
+    refreshPeek()
+    $('input:not(:disabled):not([type=radio]), input:checked, button:not(.restart):not(:disabled)',inputs)?.focus({preventScroll:true})
+    align(root)
+  }
   root.addEventListener('input',e=>update('',e.target))
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-act]')
-    if(b)update(b.dataset.act,b)
+    if(!b||b.disabled)return
+    update(b.dataset.act,b)
+    // Inspecting a point, tile or card does not end a worked example.
+    if(guided()){
+      insight.innerHTML=lastNote
+      root.classList.add('explored')
+    }
   })
-  update('')
+  if(!steps){update();return}
+  root.classList.add('guided','hasExample')
+  guide=document.createElement('div')
+  guide.className='walkthrough'
+  guide.innerHTML='<div aria-live="polite" aria-atomic="true"><span class="exampleNo"></span><h3></h3><p></p></div><div class="walkActions"><button type="button" class="advance go"></button><button type="button" class="manual"></button></div>'
+  root.prepend(guide)
+  count=$('.exampleNo',guide)
+  lead=$('h3',guide)
+  tip=$('p',guide)
+  next=$('.advance',guide)
+  free=$('.manual',guide)
+  const resetBtn=document.createElement('button')
+  resetBtn.className='restart'
+  resetBtn.textContent='↻ Ulangi contoh'
+  resetBtn.onclick=reset
+  inputs.append(resetBtn)
+  if($('input[type=range]',inputs)){
+    peek=document.createElement('div')
+    peek.className='peek'
+    peek.setAttribute('aria-hidden','true')
+    inputs.prepend(peek)
+  }
+  let tryButton
+  function trialName(){
+    if(key==='walk')return 'Main sampai selesai'
+    const t=steps[step][0].t
+    return 'Jalankan satu keluarga · '+t+' menit'
+  }
+  if(key==='walk'||key==='extinct'){
+    tryButton=document.createElement('button')
+    tryButton.className='btnTry'
+    tryButton.onclick=()=>{
+      if(key==='walk')update('restart')
+      update(key==='walk'?'finish':'family')
+      insight.innerHTML=lastNote
+      tryButton.textContent=key==='walk'?'Main lagi dari awal':'Undi keluarga lain'
+      align(root)
+    }
+    $('.out',root).append(tryButton)
+  }
+  next.onclick=()=>{
+    if(step===steps.length-1)return unlock()
+    step++
+    showExample()
+    align(root)
+  }
+  free.onclick=()=>step===steps.length-1?reset():unlock()
+  showExample()
 }
+
 function die(n,second=false){
   const positions=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n-1]
   return `<svg viewBox="0 0 70 70" class="die ${second?'orange':''}" role="img" aria-label="Dadu ${n}"><rect width="70" height="70" rx="15" fill="currentColor"/>${positions.map(i=>`<circle cx="${16+i%3*19}" cy="${16+Math.floor(i/3)*19}" r="5.4" fill="#fffcf0"/>`).join('')}</svg>`
 }
 labs.roll=root=>{
   let n=0,hist=Array(11).fill(0)
-  root.innerHTML=`<div class="minihead"><b>Dua dadu adil</b><span id="total"></span></div><div class="pair"></div><div class="hist"></div><div class="legend"><span>Garis tipis = peluang eksak</span><span>Batang = frekuensi</span></div><div class="btns">${button('one','Lempar sekali')}${button('many','+100 kali','')}${button('clear','Ulang','')}</div>`
+  root.innerHTML=`<div class="minihead"><b>Dua dadu adil</b><span id="total"></span></div><div class="pair"></div><div class="hist"></div><div class="legend"><span>Garis tipis = peluang eksak</span><span>Batang = frekuensi</span></div><div class="btns">${button('one','Lempar sekali')}${button('many','+100 kali','')}${button('clear','Ulang','')}</div><p class="noteRoll"></p>`
   function show(a,b){
     $('#total',root).textContent=number(n)+' lemparan'
     $('.pair',root).innerHTML=`${die(a)}<span>+</span>${die(b,true)}<span>=</span><strong>${a+b}</strong>`
@@ -77,6 +183,7 @@ labs.roll=root=>{
     let info=$('.legend',root)
     info.setAttribute('role','status')
     info.innerHTML=`<span>Garis = teori · Batang = hasil</span><span>${n?`7 muncul ${hist[5]}× · 12 muncul ${hist[10]}×`:'Jumlah dua dadu'}</span>`
+    $('.noteRoll',root).textContent=!n?'Mulai dengan satu lemparan. Perhatikan jumlahnya, lalu tambah 100 lemparan.':n===1?'Satu lemparan mengisi satu batang. Tambah 100 lagi untuk membandingkan 7 dengan 12.':'Ada enam pasangan dadu yang jumlahnya 7 dan hanya satu yang jumlahnya 12. Itu sebabnya 7 biasanya lebih sering muncul.'
   }
   root.onclick=e=>{
     const choice=e.target.closest('button')?.dataset.act
@@ -92,7 +199,7 @@ labs.roll=root=>{
 }
 labs.weather=root=>{
   let results=[]
-  setup(root,range('p','Prakiraan hujan',0,100,30,'% ',5)+choose('days','Hari per putaran',[[10,'10'],[50,'50'],[100,'100']],50)+button('test','Simulasikan cuaca')+button('clear','Mulai ulang',''),({p,days},act)=>{
+  setup(root,range('p','Prakiraan hujan',0,100,30,'% ',5)+choose('days','Tambah berapa hari?',[[10,'10'],[50,'50'],[100,'100']],50)+button('test','Undi hari baru')+button('clear','Mulai ulang',''),({p,days},act)=>{
     if(!act||act==='clear')results=[]
     if(act==='test')results.push(...seq(days,()=>Number(Math.random()*100<p)))
     const n=results.length,rain=sum(results)
@@ -100,7 +207,7 @@ labs.weather=root=>{
       const yes=n?results[n-days+i]:i<Math.round(days*p/100)
       return `<span class="weatherDay ${yes?'wet':''}">${yes?'☂':'☀'}</span>`
     }).join('')
-    return [metrics(['Target frekuensi',p+'%'],['Hasil kumulatif',n?pct(rain/n,1):'—'])+`<div class="grid10 ${n?'':'pale'}" aria-hidden="true">${grid}</div><small>${n?'Putaran terakhir · '+sum(results.slice(-days))+' hari hujan':'Ilustrasi rata-rata, dibulatkan ke hari terdekat'}</small>`,
+    return [metrics(['Peluang tiap hari',p+'%'],['Hujan sejauh ini',n?pct(rain/n,1):'—'])+`<div class="grid10 ${n?'':'pale'}" aria-hidden="true">${grid}</div><small>${n?'Putaran terakhir · '+sum(results.slice(-days))+' hari hujan':'Ilustrasi rata-rata, dibulatkan ke hari terdekat'}</small>`,
     n?`Hujan pada <b>${number(rain)} dari ${number(n)} hari</b>. Ulangi dengan prakiraan sama untuk menambah sampel. Satu hari saja belum menguji ketepatan prakiraan.`:`Rata-rata yang diharapkan adalah ${days} × ${p}% = <b>${number(days*p/100)} hari hujan</b> per putaran. Coba bandingkan dengan hasil undian.`]
   })
 }
@@ -108,11 +215,11 @@ const inA=i=>i<=5
 const inB=i=>[5,6,8,9].includes(i)
 const sets=[
   ['A',a=>a,'Di dalam garis utuh.'],['B',(_,b)=>b,'Di dalam garis putus-putus.'],
-  ['A ∪ B',(a,b)=>a||b,'Union mengambil semua yang masuk minimal satu himpunan.'],
-  ['A ∩ B',(a,b)=>a&&b,'Intersection hanya mengambil yang masuk keduanya.'],
-  ['Aᶜ',a=>!a,'Complement mengambil yang berada di luar A.'],
-  ['(A ∪ B)ᶜ',(a,b)=>!a&&!b,'Sama dengan Aᶜ ∩ Bᶜ. Kedua syarat harus gagal.'],
-  ['(A ∩ B)ᶜ',(a,b)=>!a||!b,'Sama dengan Aᶜ ∪ Bᶜ. Cukup satu syarat gagal.'],
+  ['A atau B (∪)',(a,b)=>a||b,'Union mengambil semua yang masuk minimal satu himpunan.'],
+  ['A dan B (∩)',(a,b)=>a&&b,'Intersection hanya mengambil yang masuk keduanya.'],
+  ['Di luar A (Aᶜ)',a=>!a,'Complement mengambil yang berada di luar A.'],
+  ['Di luar keduanya (A ∪ B)ᶜ',(a,b)=>!a&&!b,'Sama dengan Aᶜ ∩ Bᶜ. Kedua syarat harus gagal.'],
+  ['Di luar irisan (A ∩ B)ᶜ',(a,b)=>!a||!b,'Sama dengan Aᶜ ∪ Bᶜ. Cukup satu syarat gagal.'],
   ['Tepat satu',(a,b)=>a!==b,'Ambil yang masuk A atau B, lalu buang irisan.']
 ]
 function pebbleBoard(selected,weight,active){
@@ -125,7 +232,8 @@ function pebbleLab(root,weighted){
   setup(root,(weighted?range('w','Tiket untuk kerikil 5',1,9,2):'')+choose('set','Pilih kejadian',sets.slice(0,weighted?4:8).map(([s],i)=>[i,s]),weighted?0:2),
     ({w=1,set},act)=>{
       if(act)active=+act.slice(1)
-      const [label,accept,note]=sets[set]
+      const [,accept,note]=sets[set]
+      const label=['A','B','A ∪ B','A ∩ B','Aᶜ','(A ∪ B)ᶜ','(A ∩ B)ᶜ','Tepat satu'][set]
       const selected=seq(9,i=>i+1).filter(i=>accept(inA(i),inB(i)))
       const mass=selected.length+(selected.includes(5)?w-1:0)
       const inSet=inA(active)?(inB(active)?'A dan B':'A saja'):(inB(active)?'B saja':'di luar A dan B')
@@ -200,7 +308,7 @@ function records(n,k,order,repeat){
 }
 function countLab(root,all){
   let picked, page=0
-  setup(root,range('n','Banyak label (n)',1,6,3)+range('k','Pengambilan (k)',1,4,2)+(all?yesNo('order','Urutan penting?',0):'')+yesNo('repeat','Dengan pengembalian?',1),({n,k,order=1,repeat},act)=>{
+  setup(root,range('n','Pilihan awal (n)',1,6,3)+range('k','Berapa kali memilih (k)',1,4,2)+(all?yesNo('order','Urutan penting?',1):'')+yesNo('repeat','Boleh memilih lagi yang sama?',all?0:1),({n,k,order=1,repeat},act)=>{
     const groups=records(n,k,order,repeat),keys=[...groups.keys()]
     const total=repeat?n**k:k>n?0:f(n)/f(n-k)
     if(!act){picked=keys[0];page=0}
@@ -213,8 +321,9 @@ function countLab(root,all){
     let picks=keys.slice(page*12,page*12+12).map(x=>`<button data-act="pick${x}" aria-pressed="${x===picked}">${x}</button>`).join('')
     const rows=groups.get(picked)
     const paged=keys.length>12?`<div class="pages"><button aria-label="Sebelumnya" data-act="prev" ${page?'':'disabled'}>←</button>${page+1} / ${Math.ceil(keys.length/12)}<button aria-label="Berikutnya" data-act="next" ${(page+1)*12<keys.length?'':'disabled'}>→</button></div>`:''
-    return [metric('Banyak hasil berbeda',total?desc+' = '+number(groups.size):'0 hasil (k &gt; n)')+`<div class="picks">${picks}</div>`+paged+(rows?`<div class="readout">${rows.join(' · ')}</div>`:''),
-      rows?`Kalau semua label yang tersedia di tiap langkah sama mungkin, <b>P(${picked}) = ${rows.length}/${number(total)}</b>. ${!order&&repeat&&k>1&&n>1?'Bandingkan kelompok yang seluruh labelnya sama dengan kelompok campuran. Banyak urutannya berbeda.':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Ada '+n+' label dan lo perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
+    const how=!total?'':order?repeat?'Setiap langkah punya '+n+' pilihan.':'Pilihan makin sedikit tiap kali satu label diambil.':repeat?'Untuk '+k+' benda dan '+n+' jenis, sisipkan '+(n-1)+' pemisah. Jadi ada '+k+' + '+(n-1)+' = '+(n+k-1)+' tempat. Pilih '+k+' untuk benda.':'C('+n+', '+k+') dibaca “pilih '+k+' dari '+n+' tanpa memperhatikan urutan”.'
+    return [metric('Banyak hasil berbeda',total?number(groups.size):'0 hasil (k &gt; n)',total?desc+' = '+number(groups.size):'')+`<div class="picks">${picks}</div>`+paged+(rows?`<div class="readout">Urutan untuk ${picked} · ${rows.join(' · ')}</div><small>${how}</small>`:''),
+      rows?`Jika setiap pilihan sama mungkin, <b>${picked}</b> muncul lewat ${rows.length} dari ${number(total)} urutan. ${!order&&repeat&&k>1&&n>1?'Bandingkan kelompok yang seluruh labelnya sama dengan kelompok campuran. Banyak urutannya berbeda.':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Ada '+n+' label dan lo perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
   })
 }
 labs.orders=root=>countLab(root,false)
@@ -243,7 +352,7 @@ labs.pepys=root=>{
 }
 labs.stars=root=>{
   let bins
-  setup(root,range('n','Kotak (n)',2,5,4)+range('k','Benda identik (k)',0,9,7)+button('reset','Susun ulang',''),({n,k},act)=>{
+  setup(root,range('n','Kotak (n)',2,5,4)+range('k','Benda identik (k)',0,9,7)+button('reset','Pindahkan semua ke kiri',''),({n,k},act)=>{
     if(!act)bins=n===4&&k===7?[1,2,3,1]:seq(n,i=>Math.floor(k/n)+(i<k%n?1:0))
     else if(act==='reset')bins=seq(n,i=>i?0:k)
     else {
@@ -265,7 +374,7 @@ labs.captain=root=>{
     $('output',input.parentElement).textContent=k
     captain=act?+act.slice(1):Math.min(captain,k-1)
     const names=seq(n,i=>i<k?`<button aria-label="Jadikan ${'ABCDEFGHIJKL'[i]} kapten" aria-pressed="${i===captain}" data-act="c${i}">${i===captain?'★ ':''}${'ABCDEFGHIJKL'[i]}</button>`:`<span>${'ABCDEFGHIJKL'[i]}</span>`).join('')
-    return [`<div class="team">${names}</div><small>Klik nama di dalam tim untuk mengganti kapten.</small>`+metrics(['Kapten dulu',`${n} × ${C(n-1,k-1)}`,'n × C(n−1, k−1)'],['Tim dulu',`${C(n,k)} × ${k}`,'C(n, k) × k']),
+    return [`<div class="team">${names}</div><small>Klik nama di dalam tim untuk mengganti kapten.</small>`+metrics(['Kapten dulu',`${n} × ${C(n-1,k-1)}`,'= '+number(k*C(n,k))],['Tim dulu',`${C(n,k)} × ${k}`,'= '+number(k*C(n,k))]),
      `Kedua jalur menghasilkan <b>${number(k*C(n,k))} tim dengan kapten</b>. Tanpa kapten, memilih ${k} orang sama dengan mencoret ${n-k} orang. Ada ${C(n,k)} pilihan.`]
   })
 }
@@ -273,15 +382,15 @@ labs.vander=root=>{
   setup(root,range('m','Siswa kelas 11',1,7,4)+range('n','Siswa kelas 12',1,7,5)+range('k','Anggota komite',1,7,3),({m,n,k})=>{
     const total=C(m+n,k)
     const row=seq(k+1,j=>C(m,j)*C(n,k-j))
-    return [row.map((v,j)=>`<div class="split"><span>${j} + ${k-j}</span><span>${C(m,j)} × ${C(n,k-j)}</span><b>${v}</b></div>`).join('')+metric('Komite',`${sum(row)} = C(${m+n}, ${k})`),
+    return ['<small>Kelas 11 + kelas 12 · pilihan · jumlah tim</small>'+row.map((v,j)=>`<div class="split"><span>${j} + ${k-j}</span><span>${C(m,j)} × ${C(n,k-j)}</span><b>${v}</b></div>`).join('')+metric('Komite',`${sum(row)} = C(${m+n}, ${k})`),
       total?'Kolom kiri menunjukkan jumlah siswa kelas 11 + kelas 12. Kalikan banyak pilihan di tiap baris, lalu jumlahkan hasil di kanan.':'Jumlah kursi melebihi jumlah siswa. Semua kasus bernilai nol.']
   })
 }
 labs.overlap=root=>{
-  setup(root,range('both','P(A ∩ B)',10,50,20,'%'),({both})=>{
+  setup(root,range('both','Suka teh dan kopi',10,50,20,'%'),({both})=>{
     const cells=seq(100,i=>i<60-both?'a':i<60?'ab':i<110-both?'b':'none')
     const grid=`<div class="grid10 areas" aria-hidden="true">${cells.map(x=>`<i class="${x}"></i>`).join('')}</div>`
-    return [grid+`<div class="legend areas">${['A saja','Keduanya','B saja','Di luar'].map((x,i)=>`<span><i class="${['a','ab','b','none'][i]}"></i>${x} ${[60-both,both,50-both,both-10][i]}%</span>`).join('')}</div>`,
+    return [grid+`<div class="legend areas">${['Teh saja','Keduanya','Kopi saja','Di luar'].map((x,i)=>`<span><i class="${['a','ab','b','none'][i]}"></i>${x} ${[60-both,both,50-both,both-10][i]}%</span>`).join('')}</div>`,
     `<b>P(A ∪ B) = 60% + 50% − ${both}% = ${110-both}%.</b> Irisan minimal 10% agar gabungan tidak melebihi 100%. Irisan maksimal sebesar kejadian terkecil.`]
   })
 }
@@ -300,7 +409,7 @@ function matchChance(n){
 }
 labs.matching=root=>{
   let deck,shown,observed
-  setup(root,choose('size','Jumlah kartu',[[3,'3'],[5,'5'],[8,'8'],[52,'52']],5)+button('deal','Kocok ulang','')+button('flip','Buka satu kartu')+button('open','Buka semua','')+trials()+button('sim','Simulasikan dek',''),({size,n},act,target)=>{
+  setup(root,choose('size','Jumlah kartu',[[3,'3'],[5,'5'],[8,'8'],[52,'52']],5)+button('deal','Kocok ulang','')+button('flip','Buka satu kartu')+'<div class="flipResult" role="status"></div>'+button('open','Buka semua','')+trials()+button('sim','Simulasikan dek','')+'<div class="deckResult" role="status"></div>',({size,n},act,target)=>{
     if(!act&&target?.name==='n')observed=null
     else if(!act||act==='deal'){deck=shuffle(size);shown=0;observed=null}
     else if(act==='flip')shown=Math.min(size,shown+1)
@@ -317,7 +426,18 @@ labs.matching=root=>{
       const face=i<shown
       return `<span class="card"><b class="${!face?'back':v===i+1?'win':''}">${face?v:'?'}</b>${i+1}</span>`
     }).join('')
-    return [`<div class="deck ${size>8?'compact':''}">${cards}</div><small>Posisi di bawah kartu · Hijau berarti cocok</small>`+metrics(['Peluang eksak',pct(matchChance(size))],['Hasil simulasi',observed===null?'—':pct(observed/n),observed===null?'':number(observed)+' dari '+number(n)+' dek']),
+    const flipInfo=$('.flipResult',root)
+    if(flipInfo){
+      const last=deck[shown-1]
+      const count=matches.length
+      flipInfo.textContent=!shown?'Dek baru. Belum ada kartu terbuka.':shown===size?
+        'Semua terbuka · '+(count?count+' cocok di posisi '+matches.join(', '):'Tidak ada yang cocok.'):
+        'Posisi '+shown+' dari '+size+' · Kartu '+last+(last===shown?' cocok!':' tidak cocok.')+' Total cocok '+count+'.'
+    }
+    const result=metrics(['Peluang teori',pct(matchChance(size))],['Dek yang menang',observed===null?'—':pct(observed/n),observed===null?'Belum diundi':number(observed)+' dari '+number(n)+' dek'])
+    const summary=$('.deckResult',root)
+    if(summary)summary.textContent=observed===null?'':number(observed)+' dari '+number(n)+' dek menang · '+number(100*observed/n)+'%'
+    return [result+`<div class="deck ${size>8?'compact':''}">${cards}</div><small>Satu dek contoh · Posisi di bawah kartu · Hijau berarti cocok</small>`,
       `${matches.length?'Menang! Posisi yang cocok sejauh ini <b>'+matches.join(', ')+'</b>.':shown===size?'Dek ini kalah. Tidak ada yang cocok.':'Sudah dibuka '+shown+' dari '+size+' kartu. Belum ada kecocokan.'} Simulasi memakai dek lain yang dikocok terpisah.`]
   })
 }
@@ -411,7 +531,7 @@ for _ in range(trials):
     hits += max(Counter(birthdays).values()) >= target
 print(f"{hits / trials:.2%}")`
     const message=heavy?'Model ilustrasi memberi bobot 4 pada 30 tanggal pertama dan bobot 1 pada 335 sisanya. Totalnya 455.':`Peluang mencapai 50% pertama kali di <b>${t===2?23:88} orang</b>. Setiap tanggal punya peluang 1/365.`
-    return [metrics(['Orang',k],['Target','≥ '+t+' sama'])+(heavy?'':meter('Peluang eksak',p))+(hits===null?'<p class="pending">Jalankan simulasi untuk melihat frekuensi.</p>':meter('Hasil simulasi',hits/n,true))+python(code),
+    return [metrics(['Orang',k],['Target','≥ '+t+' sama'])+(heavy?'':meter('Peluang dari rumus',p))+(hits===null?'<p class="pending">Jalankan simulasi untuk melihat frekuensi.</p>':meter('Hasil simulasi',hits/n,true))+python(code),
       (hits===null?'':`<b>${number(hits)} dari ${number(n)} kelas</b> memenuhi syarat. `)+message]
   })
 }
@@ -454,14 +574,15 @@ function progress(){
   entries.forEach(a=>{
     $('i',a).textContent=done.includes(a)?'✓':''
     if(done.includes(a))$('i',a).setAttribute('aria-label','Selesai')
+    else $('i',a).removeAttribute('aria-label')
   })
   $$('progress').forEach(p=>p.value=done.length)
   $$('.progressText').forEach(p=>p.textContent=done.length+' dari '+entries.length+' halaman selesai')
   const resume=$('#resume')
-  if(resume&&done.length){
+  if(resume){
     const next=entries.find(a=>!done.includes(a))
     resume.href=next?.href||'recap.html'
-    resume.innerHTML=(next?'Lanjut ke §'+next.dataset.progress:'Ulangi rangkuman')+' <span>→</span>'
+    resume.innerHTML=(!done.length?'Mulai belajar':next?'Lanjut ke §'+next.dataset.progress:'Ulangi rangkuman')+' <span>→</span>'
   }
   const end=$('#finish')
   if(end){
@@ -472,6 +593,37 @@ function progress(){
     end.onclick=()=>{save(id,finished?'0':'1');progress()}
   }
 }
+function connectQuiz(question){
+  const answers=$$('.options button',question)
+  const feedback=$('p',question), key=Number(question.dataset.answer)
+  const hint=document.createElement('p')
+  hint.className='nudge'
+  hint.hidden=true
+  hint.setAttribute('role','status')
+  const reveal=document.createElement('button')
+  reveal.className='moreAnswer'
+  reveal.textContent='Lihat pembahasan'
+  reveal.hidden=true
+  question.append(hint,reveal)
+  const wrong=new Set()
+  function show(right){
+    reveal.hidden=hint.hidden=true
+    feedback.hidden=false
+    $('b',feedback).textContent=right?'Tepat.':'Jawaban '+ 'ABC'[key]+'.'
+  }
+  reveal.onclick=()=>show(false)
+  answers.forEach((b,i)=>b.onclick=()=>{
+    answers.forEach(option=>option.setAttribute('aria-pressed',option===b))
+    const right=i===key
+    if(!right)wrong.add(i)
+    question.classList.toggle('miss',!right)
+    if(right||wrong.size>=2)return show(right)
+    feedback.hidden=true
+    hint.textContent='Petunjuk · '+question.dataset.hint
+    hint.hidden=reveal.hidden=false
+  })
+}
+
 function init(){
   const chapters=$('#chapters')
   if(chapters){
@@ -479,17 +631,7 @@ function init(){
     chapters.open=!media.matches
     media.addEventListener('change',()=>chapters.open=!media.matches)
   }
-  for(const question of $$('.question')){
-    const answers=$$('button',question)
-    const feedback=$('p',question)
-    answers.forEach((b,i)=>b.onclick=()=>{
-      answers.forEach(option=>option.setAttribute('aria-pressed',option===b))
-      const right=i===Number(question.dataset.answer)
-      question.classList.toggle('miss',!right)
-      $('b',feedback).textContent=right?'Tepat.':'Coba lagi.'
-      feedback.hidden=false
-    })
-  }
+  for(const question of $$('.question'))connectQuiz(question)
   progress()
   window.addEventListener('pageshow',progress)
   window.addEventListener('storage',progress)

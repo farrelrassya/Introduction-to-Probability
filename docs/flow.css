@@ -1,0 +1,125 @@
+/* Guided examples use the live model. The same experiment also works freely. */
+.lab{overflow:clip}
+.hasExample .walkthrough,.hasExample .peek,.guided .inputs,.guided .source,.lab:has(.guided) .instruction{display:none}
+.lab:has(.guided) .lab-label{padding-bottom:19px}
+.guided .walkthrough{display:flex;flex-flow:column;justify-content:space-between;gap:18px;padding:24px 25px 17px;border-right:1px solid var(--line);background:#f6f9f5;min-width:0}
+.walkthrough h3{font:500 24px/1.18 var(--serif);letter-spacing:-.025em;margin:8px 0 10px;color:var(--ink);text-wrap:balance}
+.walkthrough p{font-size:15px;line-height:1.55;color:#2e494d}
+.exampleNo{display:block;font:600 12px/1.4 var(--mono);letter-spacing:.05em;color:#00695b;text-transform:uppercase}
+.walkActions{display:grid;align-items:center;gap:4px}
+.walkActions .advance{min-height:45px;padding:10px 12px;text-wrap:balance}
+.walkActions .manual,.inputs .restart{border:0;background:transparent;color:var(--green);font-weight:550;font-size:13px;padding-inline:7px}
+.inputs .restart{border-top:1px solid var(--line);border-radius:0;padding-top:15px}
+.guided .insight{font-size:15px}
+.guided .view{padding-block:20px}
+.guided .view>.metric:first-child strong{color:var(--green)}
+.guided .view>.metrics{align-items:start}
+.guided .view>.metrics .metric{flex:1}
+.guided .view>.metrics .metric strong{font-size:clamp(21px,1.9vw,27px)}
+.guided .meter span{font-size:14px}
+.guideLink{display:block;font-weight:600;font-size:14px;margin-top:10px}
+.shortcut{display:flex;margin:0 auto 18px;flex-wrap:wrap;gap:8px 18px;font-size:14px;line-height:1.6}
+.shortcut a{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bed2c8}
+.intro:has(+.shortcut){margin-bottom:16px}
+.moreLesson{max-width:740px;margin:24px auto;border:1px solid #cbdad2;border-radius:12px;background:#fff}
+.moreLesson>summary{display:list-item;padding:16px 19px;font-size:16px;line-height:1.4;color:var(--deep)}
+.moreLesson>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.moreLesson[open]>summary{border-bottom:1px solid var(--line)}
+.moreLesson .prose{margin:0;padding:18px 22px}
+.moreLesson .prose h2{font-size:27px}
+.moreLesson .prose+.prose{padding-top:6px}
+.takehome{margin:34px auto 18px;max-width:740px;padding:5px 0 5px 18px;border-left:3px solid var(--green);line-height:1.65;font-size:17px}
+.takehome b{color:var(--deep)}
+.review .moreAnswer{font-size:14px;margin-top:13px;color:var(--deep)}
+.review .nudge{color:#7c3d23}
+.review .miss p[hidden],.review .nudge[hidden],.review .moreAnswer[hidden]{display:none}
+.view details.whyEqual{padding-top:10px}
+.whyEqual p{font-size:14px;margin-top:8px;line-height:1.55}
+.beforeAfter{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;font-size:13px;border-top:1px solid var(--line);text-align:left;color:var(--quiet)}
+.beforeAfter strong{font-size:15px;color:var(--deep)}
+.noteRoll{margin-top:13px;font-size:14px;color:var(--quiet);line-height:1.55}
+.scoreNote{margin:10px auto 0;max-width:51ch;font-size:14px;text-align:center;line-height:1.55;color:var(--quiet)}
+.scoreNote a{display:block;margin-top:6px;font-weight:600}
+.lab .chart+small{font-size:13px}
+.lab td.emph,.lab th.emph{background:#e4f3e5;color:var(--deep);font-weight:650}
+.guided[data-lab=screen] .marked th,.guided[data-lab=screen] .marked td:not(.emph){background:white}
+.guided[data-lab=screen] .marked td.emph{background:#c5e9d6}
+.bucket{font:14px/1.5 var(--mono);display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;color:var(--deep)}
+.bucket span{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:var(--tint)}
+.bins>div{min-width:0}.bins .beads{overflow-wrap:anywhere}
+.lab .hintline{font-size:14px;color:var(--quiet);line-height:1.55}
+.lab .heat{color:var(--rust);font-weight:600}
+.hero .doorActions,.hero .scoreNote{margin-top:10px}
+.lab .metric strong{overflow-wrap:normal}
+.guided[data-lab=walk] .view,.guided[data-lab=extinct] .view,.guided[data-lab=panel] .view{gap:9px}
+.whyNote{color:var(--quiet);font-size:13px;line-height:1.4}
+@media(max-width:1050px){.guided .walkthrough{padding:20px 18px 14px}.walkthrough h3{font-size:23px}}
+@media(max-width:740px){
+ .lab:has(.guided) .lab-label{padding-bottom:15px}
+ .guided .walkthrough{border:0;border-bottom:1px solid var(--line);padding:16px 18px 14px;gap:13px}
+ .walkthrough p{font-size:14px;line-height:1.55}
+ .walkthrough h3{font-size:22px;margin:6px 0}
+ .walkActions{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .walkActions .advance{font-size:14px;padding:9px 7px}
+ .walkActions .manual{font-size:13px;max-width:100px;line-height:1.25}
+ .guided .view{padding-block:16px;gap:12px}
+ .guided .insight{font-size:14px}
+ .guided .view>.metrics{gap:12px}
+ .guided .diary{max-width:172px}
+ .guided .tree{max-height:205px}
+ .guided .stones{width:min(190px,100%)}
+ .guided .chart{max-width:334px}
+ .guided .view .dicegrid{max-width:220px}
+ .guided .grid10{max-width:194px}
+ .guided .grid10 .weatherDay{font-size:13px}
+ .moreLesson .prose{padding:15px}.moreLesson>summary{padding:14px;font-size:15px}
+ .shortcut{font-size:13px;gap:8px 14px}
+ .hasExample .peek:not(:empty){display:block;position:sticky;top:0;z-index:3;font-size:13px;line-height:1.4;font-weight:600;background:var(--deep);color:white;border-radius:7px;padding:10px 12px}
+ .hasExample .inputs [type=range]{scroll-margin-block:70px}
+ .takehome{font-size:16px}
+ .guided .view>.metrics .metric strong{font-size:21px}
+}
+@media(max-width:380px){.guided .walkthrough{padding:14px}.walkActions{gap:4px}.walkActions .manual{max-width:84px}.guided .view>.metrics .metric strong{font-size:19px}}
+@media print{.walkActions,.shortcut,.peek,.restart{display:none!important}.moreLesson{break-inside:auto}}
+.trace{width:100%;max-width:410px;margin:auto;overflow:visible}
+.trace text{font:12px var(--mono);fill:var(--quiet)}
+.organisms{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;color:var(--rust);font-size:22px}
+.organisms i{width:30px;height:28px;border-radius:45% 60% 41% 57%;background:#c7ead6;border:2px solid var(--green);display:grid;place-items:center}
+.organisms i:after{content:"";display:block;width:9px;height:10px;border-radius:50%;background:var(--green);margin:4px 2px 0 0}
+.scores{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:flex-end}
+.game .score{flex-wrap:wrap;gap:6px}
+.game .scores span{font-size:12px;color:var(--deep);font-weight:550}
+.deckResult:not(:empty){font-size:14px;font-weight:650;line-height:1.5;padding:11px;border-radius:7px;background:#def2e6;color:var(--deep)}
+.lab [hidden]{display:none!important}
+[data-lab=screen] .view tr>*:nth-child(2){background:#e4f3e5;color:var(--deep);font-weight:650}
+[data-lab=screen] .view tr.marked>*:nth-child(2){background:#c1e7d3}
+[data-lab=screen] .view tr.marked>*:not(:nth-child(2)){background:#fff}
+[data-lab=pebbles] .select,[data-lab=family] .select{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-lab=pebbles] .select span,[data-lab=family] .select span{font-size:13px;padding-inline:5px}
+[data-lab=reports] .metric strong{font-size:clamp(19px,2.4vw,27px);overflow-wrap:anywhere}
+[data-lab=reports] .metric{flex:1;min-width:116px}
+.guided[data-lab=reports] details.whyEqual{display:none}
+[data-lab=matching].guided .view{gap:10px}
+.guided .btnTry{justify-self:center;color:var(--green);font-size:14px;max-width:100%}
+[data-lab=family-sim] table th{overflow-wrap:normal}
+[data-lab=decision] .lead{font-size:24px;line-height:1.35}
+@media(max-width:740px){
+  .guided .grid10:not(.areas){gap:2px}.guided .weatherDay{max-height:18px}
+  .game .score{justify-content:center;gap:5px 12px}.scores{justify-content:center}
+  .game .score b{width:100%;text-align:center}
+  .guided .metrics .metric{min-width:110px}
+  [data-lab=pebbles] .select span,[data-lab=family] .select span{padding-inline:5px}
+  [data-lab=family-sim] td{overflow-wrap:normal}
+  .peek{box-shadow:0 2px 0 white}
+}
+
+
+.workspace:not(.guided) .btnTry{display:none}
+.guided .btnTry{margin:8px 14px 12px}
+.guided[data-lab=count] .metric small,.guided[data-lab=orders] .metric small,.guided[data-lab=mystery]:has(.view .readout) .source{display:none}
+.guided[data-lab=stars] .metric strong{font-size:20px}
+.flipResult{background:var(--tint);padding:10px 11px;border-radius:8px;color:var(--deep);font-size:14px;font-weight:550;line-height:1.45}
+.flipResult:empty{display:none}
+
+[data-lab=omission] .inputs .select:has(label:nth-child(3):last-child){grid-template-columns:1fr}
+[data-lab=omission] .select span{justify-content:flex-start;text-align:left;line-height:1.4;padding:10px 12px}

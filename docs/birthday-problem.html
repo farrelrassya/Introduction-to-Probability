@@ -96,18 +96,18 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
   <section class="intro">
     <p class="kicker"><a href="multiplication.html">← §1.4.1 &nbsp; / &nbsp; Multiplication rule</a></p>
     <h1>The <em>Birthday</em> Problem</h1>
-    <p>Di kelas berisi 23 orang, seberapa besar peluang ada dua orang atau lebih yang ulang tahunnya jatuh pada tanggal dan bulan yang sama?</p>
+    <p>Berapa peluang dua teman sekelas punya tanggal dan bulan lahir yang sama? Pasangannya boleh siapa saja. Coba dari 22 orang, lalu tambahkan satu orang.</p>
   </section>
   <div class="panel">
     <div class="experiment">
       <section class="controls" aria-label="Pengaturan simulasi">
         <div class="row"><label for="k">Jumlah orang per kelas</label><output id="people" for="k">23</output></div>
-        <input type="range" id="k" min="1" max="60" step="1" value="23">
+        <input type="range" id="k" min="1" max="60" step="1" value="22">
         <div class="group" role="group" aria-label="Pilih ukuran kelas">
-          <button data-k="22">22</button><button data-k="23" aria-pressed="true">23</button><button data-k="30">30</button><button data-k="57">57</button>
+          <button data-k="22" aria-pressed="true">22</button><button data-k="23">23</button><button data-k="30">30</button><button data-k="57">57</button>
         </div>
         <fieldset>
-          <legend>Jumlah kelas yang disimulasikan</legend>
+          <legend>Berapa kelas yang mau lo undi?</legend>
           <div class="group">
             <label class="choice"><input type="radio" name="n" value="100">100</label>
             <label class="choice"><input type="radio" name="n" value="1000">1.000</label>
@@ -119,7 +119,7 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
       </section>
       <figure class="plot">
         <div class="results" aria-live="polite">
-          <div><div class="series"><i class="dot"></i>Peluang eksak</div><output class="value" id="exact">50,73%</output></div>
+          <div><div class="series"><i class="dot"></i>Peluang teori</div><output class="value" id="exact">50,73%</output></div>
           <div><div class="series"><i class="dot diamond"></i>Hasil simulasi</div><output class="value" id="sim">—</output></div>
         </div>
         <svg id="curve" role="img" aria-label="Peluang kecocokan menurut jumlah orang"></svg>
@@ -241,7 +241,7 @@ function update(){
   $('#people').textContent=k
   $('#exact').textContent=percent(chances[k])
   $('#sim').textContent='—'
-  $('#outcome').textContent='Satu kelas dihitung sekali jika ada yang berulang tahun di tanggal yang sama.'
+  $('#outcome').textContent=k===22?'Untuk 22 orang, peluangnya '+percent(chances[22])+'. Tekan 23 untuk melihat pengaruh satu orang lagi.':k===23?'Dari 22 ke 23 orang, peluangnya naik dari '+percent(chances[22])+' ke '+percent(chances[23])+'. Sekarang coba undi kelasnya.':'Teori menghitung peluang dari rumus. Jalankan simulasi untuk melihat berapa kelas yang benar-benar punya kecocokan.'
   $('#pairs').textContent=fmt(k*(k-1)/2)+' pasangan'
   $('#take').textContent=k===1?'Satu orang belum punya pasangan untuk dibandingkan.':
     k===23?'Di sinilah peluangnya pertama kali melewati 50%. Coba bandingkan dengan 22 orang.':
@@ -269,15 +269,23 @@ $('#simulate').onclick=()=>{
   const k=Number(people.value),n=count(),hits=simulate(k,n)
   observed=hits/n
   $('#sim').textContent=percent(observed)
-  $('#outcome').textContent='Ada kecocokan di '+fmt(hits)+' dari '+fmt(n)+' kelas. Klik lagi untuk mengundi ulang.'
+  $('#outcome').textContent='Ada kecocokan di '+fmt(hits)+' dari '+fmt(n)+' kelas ('+percent(observed)+'). Teori memberi '+percent(chances[k])+'. Klik lagi untuk mengundi ulang.'
   paint()
 }
 people.oninput=update
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{people.value=b.dataset.k;update()})
 document.querySelectorAll('input[name=n]').forEach(b=>b.onchange=update)
+const misses=new Set()
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('[data-a]').forEach(v=>v.setAttribute('aria-pressed',b===v))
-  $('#feedback').textContent=(b.dataset.a==='1'?'Tepat. ':'Coba bandingkan siapa yang boleh jadi pasangan. ')+
+  if(b.dataset.a!=='1'){
+    misses.add(b.dataset.a)
+    if(misses.size===1){
+      $('#feedback').textContent='Petunjuk · Misalkan dua teman lo lahir di hari yang sama, sedangkan lo lahir di bulan lain. Di pilihan mana itu ikut dihitung?'
+      return
+    }
+  }
+  $('#feedback').textContent=(b.dataset.a==='1'?'Tepat. ':'Jawaban B. ')+
     'Di A, lo harus terlibat. Peluangnya 1 − (364/365)²² ≈ '+percent(1-Math.pow(364/365,22))+'. Di B, pasangan mana pun boleh cocok, termasuk dua teman lo. Peluangnya '+percent(chances[23])+'.'
 })
 update()
