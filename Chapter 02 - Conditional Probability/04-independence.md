@@ -1,202 +1,285 @@
 [Chapter guide](README.md) · [← Extra evidence](03-extra-evidence.md) · **04 of 06** · [Next · First steps →](05-first-step.md)
 
-# When does a clue tell you nothing?
+# When does a second observation help?
 
-Imagine I put a coin in your hand without telling you which coin I picked. You watch it land heads. If you already knew exactly how the coin behaves, the result might tell you nothing about its next flip. If you were still deciding which coin you had, that same head might be quite helpful.
+Fred gets two emails saying his test was positive. Did the lab run a second test, or did someone forward the first report? You'd probably want to know before counting those emails as two pieces of evidence.
 
-We'll work out what it means for a clue to be useless. Then we'll see why a second observation sometimes deserves much less weight than the first.
+We can work out how much the second report tells Fred by asking what he could predict about it after reading the first.
 
 ## 2.5 Independence of events
 
-### A test you can run in either direction · Definition 2.5.1
+### A test that works in both directions · Definition 2.5.1
 
-Try this invented experiment. Roll a fair die. Let $A$ mean the result is even and $B$ mean the result is at most four.
+Roll a fair die. Let $A$ mean the result is even and $B$ mean it's at most four. Before you see the result, the even faces are 2, 4 and 6. Then someone tells you the result is at most four. That rules out 5 and 6.
 
-Before hearing anything, three of the six faces are even. Suppose I tell you that $B$ happened. Cross out the last two faces. Of the four that survive, two are even. You lost one favorable outcome, but you lost other outcomes in exactly the right proportion. Your chance of an even number stayed at half.
+Among the four remaining faces, 2 and 4 are even. You lost one even face and one odd face. The fraction of even faces stayed the same.
 
-That's the idea of **independence**. When you can condition on $B$, the equation $P(A\mid B)=P(A)$ says that learning $B$ leaves your assessment of $A$ unchanged. Multiply both sides by the chance of hearing the clue. We get the product test for independence.
+$$
+P(A)=\frac36=\frac12,\qquad P(A\mid B)=\frac24=\frac12.
+$$
+
+We call $A$ and $B$ **independent** when
 
 $$
 P(A\cap B)=P(A)P(B).
 $$
 
-The left side measures the overlap. On the right we multiply the original probabilities of the two events. On our die the overlap consists of the faces two and four. The product is $(3/6)(4/6)=2/6$, which agrees with that count.
+If $P(B)\gt 0$, divide both sides by $P(B)$ to get $P(A\mid B)=P(A)$. Learning $B$ leaves the chance of $A$ unchanged. You can also start from that conditional statement and multiply by $P(B)$ to get the product formula.
 
-The product doesn't change when we swap the letters. Try the reverse question. Among the three even faces, two are at most four. That's the same proportion as four out of six. Independence works in both directions whenever the corresponding conditionals exist.
+On our die, the overlap has two faces, 2 and 4. Its probability is $2/6$, which agrees with $(3/6)(4/6)$. You can check the reverse direction by looking at just the even faces. Two of those three are at most four. That's the same fraction as four of the original six faces.
 
-Why define it with a product when the conditional version seems easier to remember? Suppose $B$ has probability zero. Its overlap with any event also has probability zero because it's a subset of $B$. The product equation still holds. The ratio defining $P(A\mid B)$ would have a zero denominator. The product definition covers that case without requiring us to interpret the ratio.
+The product definition treats $A$ and $B$ alike and still works if one event has probability zero. For instance, if $P(B)=0$, the intersection lies inside $B$ and also has probability zero. Both sides of the product equation are zero, even though $P(A\mid B)$ is undefined.
 
 ### Can independent events be disjoint? · Note 2.5.2
 
-**Disjoint** means the events have no outcomes in common. On one die, getting a two and getting a five are disjoint. Learning you got a two settles the question of whether you got a five. Your chance falls from one sixth to zero.
+On one roll, getting a 2 and getting a 5 are **disjoint** events. They have no outcome in common. If you learn the result was 2, the chance of a 5 falls from $1/6$ to zero. The information settles the other question.
 
-More generally, two disjoint events with positive probabilities have zero overlap and a positive product. They fail the test. Independence usually needs some overlap. The exception for disjoint events is when at least one has probability zero.
+Disjoint events with positive probabilities have a positive product and zero overlap. They can't be independent. For disjoint events to be independent, at least one of them must have probability zero.
 
-Here's a useful check on the multiplication rule from [Lesson 02](02-bayes.md). The rule always lets you multiply $P(B)$ by $P(A\mid B)$ for a possible clue. You can replace the second factor with $P(A)$ only if the events pass the independence test.
+This distinction matters when you use the [multiplication rule](02-bayes.md). As long as $P(B)\gt 0$, you can calculate $P(A\cap B)$ as $P(B)P(A\mid B)$. To replace $P(A\mid B)$ by $P(A)$, you need independence.
 
-### If the clue fails to occur · Proposition 2.5.3
+### What if the clue is false? · Proposition 2.5.3
 
-Return to the even faces. Suppose I only tell you that the result exceeded four. The remaining faces are five and six, still half even. Is that a coincidence?
+Go back to the even faces and suppose the result exceeded four. You're left with 5 and 6, still half even. That follows from the independence we just checked.
 
-The part of $A$ outside $B$ is what's left after removing the overlap. If $A$ and $B$ are independent, the amount left factors neatly.
+The part of $A$ outside $B$ is what remains after you remove the intersection. If $A$ and $B$ are independent, you can replace the intersection probability with a product.
 
 $$
-P(A\cap B^c)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(B^c).
+P(A\cap B^c)=P(A)-P(A\cap B)=P(A)-P(A)P(B).
 $$
 
-The superscript $c$ means complement, so the last factor is the chance that $B$ fails to occur. We have proved that $A$ and $B^c$ are independent. Swap the events to complement $A$ instead. Apply the same argument again to complement both. Knowing which answer you got to one yes-or-no question leaves the other question unchanged in all four combinations.
+Factor out $P(A)$ and use the complement rule.
 
-### Three questions about two tosses · Definitions 2.5.4 and 2.5.6
+$$
+P(A\cap B^c)=P(A)[1-P(B)]=P(A)P(B^c).
+$$
 
-Now toss a fair coin twice, independently. Cover the last column and try to fill it in from just one of the other columns.
+So $A$ and $B^c$ are independent. Switch the roles of the events to get independence of $A^c$ and $B$. Apply the same argument once more to get independence of $A^c$ and $B^c$. In our die example the last pair means “odd” and “above four.” The only overlap is 5, with probability $1/6=(1/2)(1/3)$.
 
-| Outcome | First heads, $A$ | Second heads, $B$ | Same result, $C$ |
+### Pairwise and mutual independence · Definitions 2.5.4 and 2.5.6
+
+Toss a fair coin twice, independently. In Example 2.5.5, we ask three questions about those two tosses.
+
+| Outcome | First toss heads, $A$ | Second toss heads, $B$ | Both tosses agree, $C$ |
 |---|---|---|---|
-| HH | yes | yes | yes |
-| HT | yes | no | no |
-| TH | no | yes | no |
-| TT | no | no | yes |
+| HH | Yes | Yes | Yes |
+| HT | Yes | No | No |
+| TH | No | Yes | No |
+| TT | No | No | Yes |
 
-Each event has probability one half. Each pair overlaps only on HH. So for every pair the intersection has probability one quarter, exactly the product. We call this **pairwise independence**.
+Each event occupies two of the four equally likely rows. Each pair overlaps only on HH. In every pair the probability of the overlap is $1/4=(1/2)(1/2)$. This is **pairwise independence**.
 
-What if you learn both $A$ and $B$? There is only one row left, and on that row $C$ is certain. Each clue alone was useless for predicting agreement. Together the two clues settle it.
+Cover the column for the second toss. Knowing that the first toss was heads leaves HH and HT, so the chance of agreement is still half. Knowing the second toss alone gives the same answer. But if you learn that both tosses were heads, you know they agreed.
 
-This is the chapter's Example 2.5.5. To claim **mutual independence** of three events we need all the pair equations and one more test. Compare the probability of all three happening with the product of all three probabilities.
+For **mutual independence** of three events, all three pairs must pass the product test and the triple must pass too. Here the triple fails.
 
 $$
-P(A\cap B\cap C)=\frac14,\qquad P(A)P(B)P(C)=\frac18.
+P(A\cap B\cap C)=\frac14,\qquad P(A)P(B)P(C)=\frac12\cdot\frac12\cdot\frac12=\frac18.
 $$
 
-The triple fails. The reverse shortcut also fails. A correct triple product alone doesn't guarantee the pairs. For example, take $A$ to be impossible and let $B$ and $C$ both mean heads on a single fair flip. The triple test reads zero equals zero. Meanwhile $B$ and $C$ tell us exactly the same thing.
+Checking just the triple can also mislead you. Suppose $A$ is impossible and $B$ and $C$ both mean heads on the same fair toss. The triple equation reads $0=0$. But $P(B\cap C)=1/2$, while $P(B)P(C)=1/4$.
 
-For a collection of $n$ events, take any group of at least two distinct indices. Call that set of indices $I$. We require the following equality for **every** such group.
+For $n$ events, choose any set $I$ of at least two distinct indices from 1 through $n$. Mutual independence requires the following equation for every such choice.
 
 $$
 P\left(\bigcap_{i\in I}A_i\right)=\prod_{i\in I}P(A_i).
 $$
 
-The big intersection means all the selected events occur. The product multiplies their separate chances. With four events we have six pairs and four triples to check, then the full group. The number of tests grows quickly because each new event can join any existing group. When a model *assumes* independent trials, say so explicitly. If the collection is infinite, the requirement is that every finite subcollection passes.
+The intersection on the left means all the chosen events happen. The product on the right multiplies their individual probabilities. For four events, check six pairs, four triples and the group of four. For infinitely many events, every finite selection must pass.
 
-### Independence inside a group · Definition 2.5.7
+A model can assume independent trials from the start. If you're making that assumption, say which trials it applies to. For two tosses of a randomly chosen coin, it matters whether you know which coin you picked.
 
-Imagine that you have filtered a spreadsheet down to rows satisfying evidence $E$. Do the remaining rows still show an association between $A$ and $B$? **Conditional independence given $E$** means the product test passes within those rows. Assume $P(E)\gt 0$.
+### Independence within a group · Definition 2.5.7 and Note 2.5.8
+
+Imagine filtering a spreadsheet to show only records that meet a condition $E$. Within those rows, does learning $B$ change the chance of $A$?
+
+For $P(E)\gt 0$, we say $A$ and $B$ are **conditionally independent given $E$** if
 
 $$
 P(A\cap B\mid E)=P(A\mid E)P(B\mid E).
 $$
 
-All three probabilities refer to the same restricted world. If you also know $P(B\mid E)\gt 0$, you can divide to see that $P(A\mid B,E)=P(A\mid E)$.
+If $P(B\mid E)\gt 0$, dividing by it gives $P(A\mid B,E)=P(A\mid E)$. Each probability refers to the same group of records.
 
-In Lesson 03 we added evidence to every term of the law of total probability. Why can't we do that to a statement of independence? Total probability is a rule that every probability assignment obeys. Independence describes a particular relationship in a particular population. Filtering rows can change that relationship. The next examples show three different ways this matters.
+In lesson 03 we could add a condition to every term of the law of total probability because the law follows from the probability axioms. Independence is a relationship between particular events in a particular population. That relationship can change when you select a smaller group or combine groups.
 
 ### A class with random grades · Example 2.5.9
 
-In the book's model, $G$ means that the class rewards effort. Write $W$ for working hard and $A$ for earning the top grade. In the other kind of class, $G^c$, the instructor assigns grades at random regardless of effort.
+Let $G$ mean you're in a class where the instructor rewards effort, $W$ mean you work hard and $A$ mean you earn a top grade. In the other kind of class, $G^c$, the instructor assigns grades at random regardless of effort.
 
-In that random-grading group, learning $W$ tells you nothing about $A$. To put numbers on the story, imagine a quarter of the grades are top grades, distributed randomly. Among the students who work hard the chance remains a quarter. In the effort-sensitive class imagine that working hard raises your chance above the class average. The same product test would fail there.
+Try some illustrative numbers. In the random-grading class, suppose a quarter of the grades are A's. Working hard makes no difference there, so
 
-The complement result above lets us replace $W$ by $W^c$ *inside the random-grading group*. It gives us no permission to replace the group itself. Conditioning on $G$ and conditioning on $G^c$ pose separate questions.
+$$
+P(A\mid W,G^c)=P(A\mid G^c)=\frac14.
+$$
 
-### A shared coin · Example 2.5.10
+In the class that rewards effort, suppose half the students work hard. Of those, 80% earn an A, compared with 20% of the rest. Total probability gives the overall A rate.
 
-Take the hidden coin from Lesson 02. With equal chances we picked a fair coin or a coin that lands heads three quarters of the time. We keep it for both flips. Let $A_1$ and $A_2$ denote heads on the respective flips.
+$$
+P(A\mid G)=0.8(0.5)+0.2(0.5)=0.5.
+$$
 
-If I tell you the coin identity, the flips are independent by assumption. For instance, for the biased coin two heads have probability $(3/4)^2$. Without that information each single flip has the same marginal probability, the chance you get after averaging over the hidden choice.
+Here $P(A\mid W,G)=0.8$ exceeds the class rate of 0.5. Effort and grades are independent given $G^c$ and dependent given $G$.
+
+The complement rule lets us replace $W$ with $W^c$ *within* the random-grading class. Switching from $G^c$ to $G$ changes the class itself, so we have to check that relationship separately.
+
+### Two tosses of the same unknown coin · Example 2.5.10
+
+Choose a fair coin or a coin with a $3/4$ chance of heads, each with probability $1/2$. Keep the chosen coin for two flips. Let $A_1$ and $A_2$ mean heads on the first and second flips.
+
+Given either coin, we assume the flips are independent. So two heads have probability $(1/2)^2$ for the fair coin and $(3/4)^2$ for the biased coin. If you don't know the coin, each flip on its own has the following **marginal probability**, the chance after averaging over the choice of coin.
 
 $$
 P(A_1)=P(A_2)=\frac12\cdot\frac12+\frac12\cdot\frac34=\frac58.
 $$
 
-To calculate both heads, first calculate within each coin type and then weight the answers. Each term describes a possible route to HH.
+For the chance of two heads, average the two probabilities of HH.
 
 $$
-P(A_1,A_2)=\frac12\left(\frac12\right)^2+\frac12\left(\frac34\right)^2=\frac{13}{32}.
+P(A_1,A_2)=\frac12\left(\frac12\right)^2+\frac12\left(\frac34\right)^2
+=\frac{4+9}{32}=\frac{13}{32}.
 $$
 
-The product of the single chances is $25/64$. The actual joint probability is $26/64$. That's a small but real discrepancy. If the first flip is heads we now have $(13/32)/(5/8)=13/20$ for a second head. The first result supplies evidence about the unknown coin, and the coin matters to the second result. Choosing a fresh coin independently each time would remove that connection.
+That's $26/64$. Multiplying the marginal probabilities gives $(5/8)^2=25/64$. The difference is small, but it means the two events are dependent before you know the coin.
 
-### One phone call · Example 2.5.11
+You can see the effect on your prediction. A head on the first flip raises the chance of a head on the second from $5/8=0.625$ to
 
-Alice and Bob decide independently whether to call on Friday. Each person can call once and nobody else calls. Suppose each has a chance strictly between zero and one of calling. You get home to a message saying there was exactly one call.
+$$
+P(A_2\mid A_1)=\frac{13/32}{5/8}=\frac{13}{20}=0.65.
+$$
 
-If you learn it was Alice, what is the chance Bob called? Zero. Before identifying the caller, Bob was still a possible source of the one call. These decisions began independently. Filtering to days with exactly one call leaves just the Alice-only and Bob-only possibilities. Knowing which possibility you have rules out the other.
+The first head makes the biased coin more likely, and you still have that coin for the second flip. Choosing a fresh coin independently for each flip would remove the connection.
+
+### Exactly one phone call · Example 2.5.11
+
+Alice and Bob decide independently whether to call you on Friday. Each can call at most once and nobody else calls. Assume each has a chance strictly between 0 and 1 of calling. You get home and see that you missed exactly one call.
+
+Let $A$ mean Alice called, $B$ mean Bob called and $E$ mean there was exactly one call. Bob could have been the caller, so $P(B\mid E)\gt 0$. Then you see Alice's name on the screen. Now $P(B\mid A,E)=0$.
+
+For example, if each friend calls with probability $1/2$, all four possibilities have probability $1/4$. You can rule out the days when both called and the days when neither called. Within the two remaining possibilities, Bob's chance of calling was $1/2$ until you saw Alice's name. Selecting Fridays with exactly one call made the two events dependent.
 
 ### Why is the baby crying? · Example 2.5.12
 
-The chapter gives a simple model with two possible causes. Hunger $H$ and tiredness $T$ occur independently with probabilities $h$ and $t$. The baby cries, event $C$, whenever at least one is present and only then. Assume neither cause is impossible or certain.
+In a simplified model a baby cries if she's hungry, tired or both, and only in those cases. Let $H$ mean hunger, $T$ tiredness and $C$ crying. Assume hunger and tiredness occur independently, with probabilities $h$ and $t$ strictly between 0 and 1.
 
-Add the two chances and subtract their overlap. Independence gives the overlap before we observe anything.
-
-$$
-c=P(C)=h+t-ht.
-$$
-
-Every hungry case survives the crying filter. So does every tired case. The overlap survives as well. All we do to their old probabilities is divide by the same surviving mass $c$.
+First find the probability $c$ of crying. Add the chances of the two causes and subtract the chance of both.
 
 $$
-P(H\mid C)=\frac hc,\qquad P(T\mid C)=\frac tc,\qquad P(H,T\mid C)=\frac{ht}{c}.
+c=P(C)=P(H\cup T)=h+t-ht.
 $$
 
-Try the lab's invented values $h=t=1/2$. The crying group has mass $3/4$. Its three equally likely possibilities are hungry alone, tired alone and both. Two of those three involve hunger. Two involve tiredness. Only one involves both. The joint chance is $1/3$, whereas multiplying the separate conditional chances gives $4/9$.
+Whenever $H$ occurs, $C$ occurs too, so $H\cap C=H$. The same argument holds for $T$ and for $H\cap T$. Divide each probability by $c$ to get
 
-Here's the general reason. Multiplying $h/c$ by $t/c$ divides the numerator by $c$ twice. The correct joint probability divides only once. Since $0\lt c\lt 1$, the product is too large. You can see the dependence even without arithmetic. Once you know the baby is crying, ruling out hunger makes tiredness certain under the model.
+$$
+P(H\mid C)=\frac{h}{c},\qquad P(T\mid C)=\frac{t}{c},\qquad P(H,T\mid C)=\frac{ht}{c}.
+$$
+
+Take the lab's example with $h=t=1/2$. The baby cries with probability $1/2+1/2-1/4=3/4$. Given that she's crying, three equally likely possibilities remain.
+
+| Possible cause | Hungry? | Tired? |
+|---|---|---|
+| Hunger alone | Yes | No |
+| Tiredness alone | No | Yes |
+| Both | Yes | Yes |
+
+Two of the three involve hunger and two involve tiredness. Just one involves both. The joint probability $1/3$ differs from the product $(2/3)(2/3)=4/9$.
+
+In general, multiplying the conditional probabilities gives $ht/c^2$, which exceeds $ht/c$ because $0\lt c\lt 1$. You can also see the dependence from the story. Once you hear the baby cry, ruling out hunger makes tiredness certain under this model.
 
 ## 2.6 Coherency of Bayes’ rule
 
-### Should you wait until Friday?
+### A week of reports
 
-Suppose an experiment produces one report each day. You update your probabilities every evening. A colleague starts with the same information, waits until Friday and uses all the reports at once. Provided you both use the same model and the same evidence, your final probabilities agree. This property is called **coherency**.
+Suppose you receive a report every evening and update your probabilities each time. A colleague starts with the same information, waits until Friday and uses all five reports at once. If you both use the same model and account for the same evidence, you'll agree on Friday. The book calls this property **coherency**.
 
-The key is how you treat each new observation. Its probability must reflect the information already used. That keeps yesterday's evidence from getting counted again.
+To update one report at a time, you need the chance of seeing today's report given what you learned on earlier days. That detail makes a big difference for Fred's two emails.
 
-### Fred's second positive · Example 2.6.1
+### Fred's second positive result · Example 2.6.1
 
-Recall the imaginary conditionitis test. The prior probability of disease $D$ is one percent. Each test is positive with probability $0.95$ in the affected group and $0.05$ in the unaffected group. Call the two positive events $T_1$ and $T_2$.
+In the fictional conditionitis example, let $D$ mean Fred has the disease and $T_1,T_2$ mean his first and second tests are positive. His prior probability of disease is 1%. Each test comes back positive for 95% of people with conditionitis and 5% of those without it.
 
-We assume independent test outcomes within **each** status group. This matters for both parts of the fraction. A second positive is possible even for an unaffected person.
+First suppose the lab ran two tests. Assume the results are independent within the group with conditionitis and also within the group without it. That second assumption matters because two false positives are possible.
 
-Odds compare the probability of disease with the probability of its complement. At the start, the odds are $1/99$. A positive result is $0.95/0.05=19$ times as likely in the affected group. Multiply by that likelihood ratio to get odds of $19/99$ after the first test. To turn odds into a probability, put the favorable weight over the sum of both weights. Here that gives $19/(19+99)=19/118$.
+Fred's prior odds are $0.01/0.99=1/99$. A positive result is $0.95/0.05=19$ times as likely with conditionitis as without it. After the first test, his odds are $19/99$, so his probability is $19/(19+99)=19/118$, about 16.10%.
 
-**Use both results at once.** In each status group we can multiply the positive rates because we assumed conditional independence. The odds form of Bayes' rule lets us skip calculating the overall frequency of double positives.
+#### Using both results at once
 
-$$
-\frac{P(D\mid T_1,T_2)}{P(D^c\mid T_1,T_2)}
-=\frac{1}{99}\frac{0.95^2}{0.05^2}=\frac{361}{99}.
-$$
-
-**Update one day at a time.** Yesterday's odds already include the first result. To see exactly where the assumption enters, write the second likelihood ratio with yesterday's information still present.
+Within each group we can multiply the two positive rates. The chance of two positives is $0.95^2$ with the disease and $0.05^2$ without it. Applying Bayes' rule in odds form gives
 
 $$
 \frac{P(D\mid T_1,T_2)}{P(D^c\mid T_1,T_2)}
-=\frac{19}{99}\frac{P(T_2\mid D,T_1)}{P(T_2\mid D^c,T_1)}
-=\frac{19}{99}\cdot19=\frac{361}{99}.
+=\frac{1}{99}\cdot\frac{0.95^2}{0.05^2}
+=\frac{1}{99}\cdot 19^2=\frac{361}{99}.
 $$
 
-The odds agree. They're greater than one, which is fine for odds. The probability is $361/(361+99)=361/460$, or about 78.48%. That's quite a change from about 16.10% after the first positive. Keep the fractions until the end so rounding the first answer doesn't change the second calculation.
+#### Using one result at a time
 
-### What if the reports are dependent?
+Start with the odds after the first test. The new multiplier compares the chances of the second positive given the first.
 
-Suppose someone forwards an exact copy of Monday's result on Tuesday. Given the first positive, the copy is certain to say positive in either group. The new likelihood ratio is $1/1$. Your odds stay at $19/99$.
+$$
+\frac{P(D\mid T_1,T_2)}{P(D^c\mid T_1,T_2)}
+=\frac{19}{99}\cdot\frac{P(T_2\mid D,T_1)}{P(T_2\mid D^c,T_1)}.
+$$
 
-Coherency still works. The joint likelihood of two identical copies is simply the likelihood of the original. More generally, by the chain rule the likelihood in the affected group factors as $P(T_1\mid D)P(T_2\mid D,T_1)$. The other group has its own factorization. Divide the two products and you recover the successive updates. Independence just simplifies the second factor when it holds.
+Here we use conditional independence. The first result leaves the second positive rate at 0.95 in one group and 0.05 in the other. So the new multiplier is again 19 and the odds become $(19/99)(19)=361/99$.
+
+Both calculations give odds greater than 1. Convert to a probability by dividing the favorable weight by the total.
+
+$$
+P(D\mid T_1,T_2)=\frac{361}{361+99}=\frac{361}{460}\approx 0.7848.
+$$
+
+Keeping $19/118$ as a fraction until the end avoids carrying a rounding error from the first update into the second.
+
+### What if Tuesday's email is a copy?
+
+Once you know Monday's result was positive, an exact copy must be positive too. That holds in either group. The second likelihood ratio is $1/1$, so the odds stay at $19/99$ and the probability stays at $19/118$.
+
+You can also account for uncertainty about the source of the email. Suppose there's a 50% chance the lab copied the report and a 50% chance it ran a fresh independent test. Assume the lab makes that choice independently of Fred's condition and first result. Given the first positive, total probability gives
+
+$$
+P(T_2\mid D,T_1)=0.5(1)+0.5(0.95)=0.975,
+$$
+
+$$
+P(T_2\mid D^c,T_1)=0.5(1)+0.5(0.05)=0.525.
+$$
+
+The multiplier is $0.975/0.525=13/7$. The odds become $(19/99)(13/7)=247/693$, giving a probability of $247/940\approx 0.263$. You get some new information, though much less than you'd get from a confirmed second test.
+
+Coherency holds in all three versions. For either hypothesis $H$ about Fred's condition, the chain rule gives
+
+$$
+P(T_1,T_2\mid H)=P(T_1\mid H)P(T_2\mid H,T_1).
+$$
+
+Write that equation once with $H=D$ and once with $H=D^c$. Dividing the two products gives the first likelihood ratio times the second, exactly the two multipliers you use on successive days. Independence only simplifies the second factor when the model supports it.
 
 ### Check yourself
 
-**1.** You roll two independent fair dice. You learn that the sum is seven. Does knowing the first die now help you predict the second?
+**1.** Roll two fair dice independently. You learn their sum is seven. Does knowing the first face now help you predict the second?
 
 <details>
 <summary>List the possible partners</summary>
 
-Yes. In the group with sum seven, each first face has exactly one possible partner. If the first die shows two, the second must show five. Before you learned the first face, all six second faces were equally likely within that group. This is the same selection effect as the single phone call.
+The possible pairs are $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$ and $(6,1)$. Each is equally likely given the sum. The second die shows 5 in one of the six pairs.
+
+Once you learn the first die shows 2, only $(2,5)$ remains. The chance of a 5 on the second die goes from $1/6$ to 1. As with the one phone call, imposing a condition made the two outcomes dependent.
 
 </details>
 
-**2.** In Fred's model a fresh second test is negative. Where do the odds end up after one positive and one negative?
+**2.** Fred's first test is positive. A fresh second test comes back negative. Assuming conditional independence in both groups, what are the final odds of conditionitis?
 
 <details>
-<summary>Use the likelihood ratio for a negative</summary>
+<summary>Find the likelihood ratio for a negative result</summary>
 
-The negative rate is $0.05$ among the affected and $0.95$ among the unaffected. The ratio is $1/19$. Multiply the first posterior odds of $19/99$ by this ratio to get $1/99$. The probability is back to one percent. This cancellation depends on the particular test rates and on the conditional independence assumption.
+The chance of a negative is $1-0.95=0.05$ with conditionitis and $1-0.05=0.95$ without it. The likelihood ratio is $0.05/0.95=1/19$.
+
+$$
+\frac{19}{99}\cdot\frac{1}{19}=\frac{1}{99}.
+$$
+
+Fred's probability returns to $1/(1+99)=0.01$, or 1%. The two multipliers cancel because of the particular test rates and the assumption of conditional independence.
 
 </details>
 

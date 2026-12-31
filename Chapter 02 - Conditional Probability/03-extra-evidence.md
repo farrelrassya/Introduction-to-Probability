@@ -1,136 +1,196 @@
 [Chapter guide](README.md) · [← Bayes' rule](02-bayes.md) · **03 of 06** · [Next · Independence →](04-independence.md)
 
-# When you already know something
+# Predicting the fourth flip
 
-You flipped a mystery coin three times and saw three heads. What should you expect from the fourth flip? You can't start from scratch, because the first three flips have taught you something about the coin. You need a way to calculate while you hold on to what you already know.
+You picked one of two coins and got three heads in a row. You're about to flip the same coin again. How likely is another head?
 
-The probability rules you already know keep working after an update.
+One coin is fair and the other lands heads three quarters of the time. The first three flips made it more likely that you picked the biased coin. How much should that change your prediction?
 
 ## 2.4 Conditional probabilities are probabilities
 
-### The rules survive an update
+### Keeping the evidence fixed
 
-Fix an event $E$ with $P(E)\gt 0$ and suppose you learn that it happened. Everything outside $E$ is gone. Inside this smaller world, probabilities behave as they always did.
+Recall the [diary of 100 mornings](01-conditioning.md). Of the 30 mornings with dark clouds, 18 led to rain. What's the chance it stayed dry on a morning with dark clouds?
 
-- Every $P(A\mid E)$ lies between 0 and 1.
-- $P(S\mid E)=1$ and $P(\varnothing\mid E)=0$.
-- If $A_1,A_2,\ldots$ are disjoint, the probability of their union given $E$ is the sum of the values $P(A_j\mid E)$.
-- $P(A^c\mid E)=1-P(A\mid E)$.
-- $P(A\cup B\mid E)=P(A\mid E)+P(B\mid E)-P(A\cap B\mid E)$.
-
-In each line, the evidence stays the same from start to finish. That's the part people forget. Go back to the [diary of 100 mornings](01-conditioning.md). With dark clouds, the chance of rain was 0.60. So with dark clouds, the chance of *no rain* is 0.40. What about the chance of rain without dark clouds? The complement rule can't tell you, because now the evidence has changed. The diary said about 0.03.
-
-### Only one event is being asked about · Note 2.4.1
-
-It's easy to read $P(A\mid E)$ as the probability of something called “A given E.” No such event exists. Think of $P$ as a machine. You feed it an event and get a number back. Learning $E$ gives you a second machine, written $P(\cdot\mid E)$. The dot marks the place where the event goes in. Feed the same $A$ into both machines, and you may get two different numbers. The first is $P(A)$, and the second is $P(A\mid E)$.
-
-### Why the rules still hold
-
-Give the second machine a short name. For every event $A$, let $\tilde{P}(A)=P(A\mid E)$. To show that $\tilde{P}$ is a probability function, we check the two axioms from [Chapter 1](https://github.com/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/05-probability.md).
-
-**The first axiom** is about the impossible event and the whole space. Nothing lies in $\varnothing\cap E$, and $S\cap E$ is just $E$.
+You can count the 12 dry days directly, or subtract the chance of rain from 1. The two methods agree because both use the same 30 mornings.
 
 $$
-\tilde{P}(\varnothing)=\frac{P(\varnothing)}{P(E)}=0,\qquad \tilde{P}(S)=\frac{P(E)}{P(E)}=1
+P(R^c\mid C)=\frac{12}{30}=1-\frac{18}{30}=1-P(R\mid C).
 $$
 
-**The second axiom** is about disjoint events $A_1,A_2,\ldots$. Cut each one down to the part inside $E$. The parts $A_j\cap E$ are still disjoint, because shrinking sets can't create an overlap. Together they make up the part of the union that lies inside $E$. So the ordinary second axiom lets us add them.
+Move that little $c$ to the other side of the bar and you get $P(R\mid C^c)$. Now you're asking how often it rained on mornings *without* dark clouds. That takes you to a different row, with two rainy days out of 70.
+
+The complement rule still works after an update. So do the other probability rules you learned in Chapter 1, provided you keep the evidence fixed throughout the calculation.
+
+### One event, two probability functions · Note 2.4.1
+
+Let $E$ be something you've learned, with $P(E)\gt 0$. For every event $A$ define
 
 $$
-\tilde{P}\left(\bigcup_{j=1}^{\infty}A_j\right)=\frac{P\left(\bigcup_{j=1}^{\infty}(A_j\cap E)\right)}{P(E)}=\sum_{j=1}^{\infty}\frac{P(A_j\cap E)}{P(E)}=\sum_{j=1}^{\infty}\tilde{P}(A_j)
+\tilde P(A)=P(A\mid E)=\frac{P(A\cap E)}{P(E)}.
 $$
 
-Both axioms hold. In Chapter 1, the complement rule and the addition rule followed from these axioms alone. They therefore hold for $\tilde{P}$ too, as do the other results that follow directly from the axioms. A particular assumption about the original probabilities, such as independence, needs a separate check.
+The little mark over $P$ reminds us we're using the information in $E$. Both $P$ and $\tilde P$ take an event as input and return a number. Give each of them the event “rain” and the first might return 0.20 while the second returns 0.60.
 
-### Every probability has a background
+You'll also see the second function written $P(\cdot\mid E)$. The dot marks the place where the event goes. The expression $A\mid E$ on its own doesn't name a new event.
 
-You can also read this in the other direction. A plain $P(A)$ always leans on something you know or assume. Think about the chance of rain on November 1. You might use the share of rainy days in past years. Do you count all days, only autumn days or only the first of November? Is the airport's weather station close enough? Each choice puts different information behind the bar.
+### Why the usual rules still hold
 
-If we call the background knowledge $K$, then $P(A)$ is short for $P(A\mid K)$. We leave out $K$ when it stays fixed for the whole problem. Two careful people can choose different backgrounds and start from different priors. Once new evidence arrives, both can update with the same rules.
+We can check the [Chapter 1 axioms](https://github.com/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/05-probability.md) for $\tilde P$ directly. First, $A\cap E$ lies inside $E$, so $0\le P(A\cap E)\le P(E)$. Dividing by $P(E)$ puts $\tilde P(A)$ between 0 and 1.
 
-### Bayes and LOTP with something in hand · Theorems 2.4.2 and 2.4.3
-
-Take Bayes' rule and put $E$ behind every bar. It holds when $P(A\cap E)$ and $P(B\cap E)$ are positive.
+For the empty event and the whole sample space $S$, use $\varnothing\cap E=\varnothing$ and $S\cap E=E$.
 
 $$
-P(A\mid B,E)=\frac{P(B\mid A,E)P(A\mid E)}{P(B\mid E)}
+\tilde P(\varnothing)=\frac{P(\varnothing)}{P(E)}=0,\qquad
+\tilde P(S)=\frac{P(E)}{P(E)}=1.
 $$
 
-Do the same with the law of total probability. The events $A_1,\ldots,A_n$ form a partition, and each $P(A_i\cap E)$ is positive.
+Next suppose $A_1,A_2,\ldots$ are disjoint. Keeping only the part of each event inside $E$ can't create any overlaps. And if an outcome belongs to $E$ and to one of the $A_j$, it belongs to one of those smaller parts. In symbols,
 
 $$
-P(B\mid E)=\sum_{i=1}^{n}P(B\mid A_i,E)P(A_i\mid E)
+\left(\bigcup_{j=1}^{\infty} A_j\right)\cap E
+=\bigcup_{j=1}^{\infty}(A_j\cap E).
 $$
 
-The weights have changed as well. They are now $P(A_i\mid E)$, the probabilities of the cases after you learned $E$.
-
-This settles a question from [lesson 01](01-conditioning.md). You draw two cards, and the second one is red. How likely is it that the first is a heart? It would help to know if the second card is a heart, so use that as your two cases. Half of the red cards are hearts, which makes each case equally likely. If the second card is a heart, 12 hearts remain among the other 51 cards. If it's a diamond, all 13 remain.
+We can add the probabilities of the pieces using the original probability function $P$. Divide their sum by $P(E)$, or divide each term by $P(E)$ before adding. Either way,
 
 $$
-\frac{12}{51}\cdot\frac{1}{2}+\frac{13}{51}\cdot\frac{1}{2}=\frac{25}{102}
+\tilde P\left(\bigcup_{j=1}^{\infty} A_j\right)
+=\frac{\sum_{j=1}^{\infty}P(A_j\cap E)}{P(E)}
+=\sum_{j=1}^{\infty}\tilde P(A_j).
 $$
 
-That's the answer we got from the definition.
+That proves the second axiom, countable additivity. Any rule that follows from the axioms now applies to $\tilde P$. For instance, the complement rule and the addition rule for two events become
+
+$$
+P(A^c\mid E)=1-P(A\mid E),
+$$
+
+$$
+P(A\cup B\mid E)=P(A\mid E)+P(B\mid E)-P(A\cap B\mid E).
+$$
+
+For the second rule, an outcome in both $A$ and $B$ still gets counted twice in the sum, so we subtract the overlap once. An assumption about a particular model, such as independence, needs a separate check after conditioning.
+
+### Choosing a starting probability
+
+Suppose you're estimating the chance of rain on November 1. Should you count every day in the weather record, just the days in autumn, or only past November firsts? And is a weather station at the airport close enough to describe your neighborhood?
+
+Each choice affects your starting probability. If we can describe the background information as an event $K$, we can write $P(A\mid K)$ for the probability we'd often shorten to $P(A)$. Two people might agree on the arithmetic and start with different priors because they chose different records.
+
+### Bayes' rule and total probability given E · Theorems 2.4.2 and 2.4.3
+
+Suppose you've learned $E$ and now you learn $B$. To find $P(A\mid B,E)$, apply the multiplication rule within $E$ in both orders.
+
+$$
+P(A,B\mid E)=P(A\mid B,E)P(B\mid E)=P(B\mid A,E)P(A\mid E).
+$$
+
+Assuming $P(A\cap E)$ and $P(B\cap E)$ are positive, divide by $P(B\mid E)$. You get Bayes' rule with the earlier evidence in every term.
+
+$$
+P(A\mid B,E)=\frac{P(B\mid A,E)P(A\mid E)}{P(B\mid E)}.
+$$
+
+For total probability, take a partition $A_1,\ldots,A_n$ with $P(A_i\cap E)\gt 0$ for each case. Add the separate pieces of $B$ within $E$, then write each piece as a product.
+
+$$
+P(B\mid E)=\sum_{i=1}^{n}P(B,A_i\mid E)
+=\sum_{i=1}^{n}P(B\mid A_i,E)P(A_i\mid E).
+$$
+
+Look at the last factor. Each weight is the chance of a case *after* you learn $E$. If a case has become impossible, leave it out before using the product form.
+
+Take the two cards from [lesson 01](01-conditioning.md). You know the second card is red. What's the chance that the first is a heart? Half of the 26 red cards are hearts and half are diamonds, so each case now gets weight $1/2$.
+
+- If the second card is a heart, 12 of the other 51 cards are hearts.
+- If it's a diamond, all 13 hearts are available for the first position.
+
+Averaging with the updated weights gives the same answer as counting pairs.
+
+$$
+\frac{12}{51}\cdot\frac12+\frac{13}{51}\cdot\frac12=\frac{12+13}{102}=\frac{25}{102}.
+$$
 
 ### The fourth flip · Example 2.4.4
 
-Let's return to the mystery coin. It's either fair or biased with a $3/4$ chance of heads, and you picked it at random. Let $F$ be the event that it's fair and $A$ the event that the first three flips were heads. [Lesson 02](02-bayes.md) found $P(F\mid A)=8/35$. Let $H$ be heads on the fourth flip. What is $P(H\mid A)$?
+Back to your coin. You chose with equal probability between a fair coin and a coin that lands heads with probability $3/4$. Let $F$ mean your coin is fair, $A$ mean the first three flips came up heads and $H$ mean the fourth comes up heads.
 
-If you knew the coin, this would be easy. Use the two coins as cases and keep $A$ behind every bar.
-
-$$
-P(H\mid A)=P(H\mid F,A)P(F\mid A)+P(H\mid F^c,A)P(F^c\mid A)
-$$
-
-Once you know the coin, the earlier flips tell you nothing more about the next one. So $P(H\mid F,A)$ is $1/2$ and $P(H\mid F^c,A)$ is $3/4$.
+[Lesson 02](02-bayes.md) found $P(F\mid A)=8/35$. That leaves $P(F^c\mid A)=27/35$ for the biased coin. Use these two cases to predict the next flip.
 
 $$
-P(H\mid A)=\frac{1}{2}\cdot\frac{8}{35}+\frac{3}{4}\cdot\frac{27}{35}=\frac{97}{140}\approx 0.69
+P(H\mid A)=P(H\mid F,A)P(F\mid A)+P(H\mid F^c,A)P(F^c\mid A).
 $$
 
-Before any flips, the chance of heads was the plain average of $1/2$ and $3/4$, which is 0.625. Three heads raised it to 0.69. The coin itself didn't change and has no memory. You learned which coin you're probably holding, and that shifts the weights.
-
-You can do the same calculation in the language of the second machine. Set $\tilde{P}(B)=P(B\mid A)$ for every event $B$. Then the ordinary law of total probability gives
+For either coin, we assume independent flips once we know which coin it is. That gives $P(H\mid F,A)=1/2$ and $P(H\mid F^c,A)=3/4$.
 
 $$
-\tilde{P}(H)=\tilde{P}(H\mid F)\tilde{P}(F)+\tilde{P}(H\mid F^c)\tilde{P}(F^c).
+P(H\mid A)=\frac12\cdot\frac{8}{35}+\frac34\cdot\frac{27}{35}
+=\frac{16+81}{140}=\frac{97}{140}\approx 0.693.
 $$
 
-This is the same sum in shorter notation. Pick whichever version helps you keep track of what you know.
+Before seeing any flips, you'd give each coin weight $1/2$. Your prediction for heads would be $(1/2)(1/2)+(3/4)(1/2)=5/8$, or 62.5%. After three heads you put more weight on the biased coin, so your prediction rises to about 69.3%. Neither coin's behavior had to change.
 
-### When everyone agrees · Example 2.4.5
-
-The book quotes an article by Lisa Zyga about a rule in ancient Jewish law. In that account, a unanimous vote to convict led to acquittal. Why might complete agreement make someone suspect a problem with the process?
-
-Here is a model with $n$ judges. The suspect is guilty with prior probability $p$. With probability $s$, a systemic error occurs, such as a hopeless defense. In that case every judge votes to convict. The error has nothing to do with whether the suspect is guilty. Without an error, the judges vote independently once the suspect's guilt or innocence is fixed. Each one votes to convict a guilty suspect with probability $c$ and an innocent one with probability $w$. The judges are better than guessing, so $w\lt 1/2\lt c$. We also assume that all four probabilities lie strictly between 0 and 1.
-
-Write $G$ for “the suspect is guilty” and $B$ for “a systemic error occurs.”
-
-**Suppose exactly $k$ judges vote to convict, with $k\lt n$.** Somebody voted to acquit, so there was no systemic error. Ruling out an error leaves the chance of guilt at $p$, because errors and guilt are independent. Now look at one particular group of $k$ judges. For a guilty suspect, they all convict and the rest acquit with probability $c^k(1-c)^{n-k}$. For an innocent suspect, replace $c$ with $w$. The number of possible groups is $\binom{n}{k}$ in both cases, so it cancels in Bayes' rule.
+If you prefer the shorter notation, define $\tilde P(B)=P(B\mid A)$ for every event $B$. The ordinary law of total probability reads
 
 $$
-P(G\mid k\text{ votes})=\frac{pc^k(1-c)^{n-k}}{pc^k(1-c)^{n-k}+(1-p)w^k(1-w)^{n-k}}
+\tilde P(H)=\tilde P(H\mid F)\tilde P(F)+\tilde P(H\mid F^c)\tilde P(F^c).
 $$
 
-**Suppose all $n$ judges vote to convict.** Call this event $U$. Now there are two possible explanations, so use LOTP with the cases “error” and “no error.” An error makes $U$ certain. Without one, a guilty suspect gets $n$ votes with probability $c^n$.
+For example, $\tilde P(H\mid F)$ means $P(H\mid F,A)$. The mark over $P$ keeps track of the first three heads for us.
+
+### A unanimous vote · Example 2.4.5
+
+The book cites Lisa Zyga's account of a rule in ancient Jewish law. In that account, a unanimous vote to convict led to acquittal. Why might unanimous agreement raise doubts about the process? Consider a model in which a single error can affect every judge.
+
+Let $G$ mean the suspect is guilty, with prior probability $p$. A systemic error $B$ occurs with probability $s$, independently of guilt. For instance, all judges might hear the same flawed presentation of the evidence. Our model assumes that whenever this error occurs, all $n$ judges vote to convict.
+
+Without the error, the judges vote independently once we specify guilt or innocence. Each votes to convict with probability $c$ for a guilty suspect and $w$ for an innocent one. Assume $0\lt p,s\lt 1$ and $0\lt w\lt 1/2\lt c\lt 1$.
+
+#### At least one judge votes to acquit
+
+Let $K$ count votes to convict. Suppose $K=k$ with $k\lt n$. A vote to acquit rules out the systemic error. Because we assumed the error was independent of guilt, ruling it out leaves the prior at $p$.
+
+For a guilty suspect, one particular group of $k$ judges votes to convict and the rest vote to acquit with probability $c^k(1-c)^{n-k}$ given no error. There are $\binom{n}{k}$ ways to choose that group. Multiply by $1-s$ for the chance of no error. For an innocent suspect the same count uses $w$ in place of $c$.
 
 $$
-P(U\mid G)=s+(1-s)c^n
+P(K=k\mid G)=(1-s)\binom{n}{k}c^k(1-c)^{n-k},
 $$
 
 $$
-P(U\mid G^c)=s+(1-s)w^n
+P(K=k\mid G^c)=(1-s)\binom{n}{k}w^k(1-w)^{n-k}.
 $$
 
-The weights are $s$ and $1-s$ in both lines, because guilt doesn't affect the chance of an error. Bayes' rule finishes the job.
+The common factor $(1-s)\binom{n}{k}$ cancels in Bayes' rule.
 
 $$
-P(G\mid U)=\frac{p\left(s+(1-s)c^n\right)}{p\left(s+(1-s)c^n\right)+(1-p)\left(s+(1-s)w^n\right)}
+P(G\mid K=k)=\frac{pc^k(1-c)^{n-k}}{pc^k(1-c)^{n-k}+(1-p)w^k(1-w)^{n-k}}.
 $$
 
-**Is a larger unanimous panel always more convincing?** For illustration, try $p=0.5$ and $s=0.05$. Use $c=0.8$ and $w=0.2$ for the votes.
+For instance, take $p=0.5$, $s=0.05$, $c=0.8$ and $w=0.2$. If two of three judges vote to convict, the equal priors cancel too. You get
 
-| Judges, all voting to convict | Chance that the suspect is guilty |
+$$
+\frac{0.8^2(0.2)}{0.8^2(0.2)+0.2^2(0.8)}=\frac{0.128}{0.128+0.032}=0.80.
+$$
+
+#### All the judges vote to convict
+
+Let $U$ mean every judge votes to convict. Now the shared error could explain the vote. If it occurred, $U$ was certain. If it didn't, all judges had to vote to convict independently within the relevant group. Total probability gives
+
+$$
+P(U\mid G)=1\cdot s+c^n(1-s),\qquad
+P(U\mid G^c)=1\cdot s+w^n(1-s).
+$$
+
+The weights $s$ and $1-s$ are the same in both groups because we assumed the error was independent of guilt. Substitution in Bayes' rule gives
+
+$$
+P(G\mid U)=\frac{p[s+(1-s)c^n]}{p[s+(1-s)c^n]+(1-p)[s+(1-s)w^n]}.
+$$
+
+Keep the values from the three-judge example. For a unanimous vote of three, the two likelihoods are $0.05+0.95(0.8)^3=0.5364$ and $0.05+0.95(0.2)^3=0.0576$. With equal priors, $0.5364/(0.5364+0.0576)\approx 0.903$.
+
+| Judges, all voting to convict | Probability of guilt in this model |
 |---:|---:|
 | 1 | 0.77 |
 | 3 | 0.90 |
@@ -138,85 +198,94 @@ $$
 | 10 | 0.75 |
 | 20 | 0.55 |
 
-The answer is no. At first, more votes help. Then the chance of guilt falls back toward the prior of 0.5. Twenty independent judges would hardly ever agree by themselves, even about a guilty suspect. An error makes them agree every time. So a large unanimous panel mostly tells you that an error occurred, and in that case the votes say nothing about guilt. In the formula, $c^n$ and $w^n$ shrink to 0 as $n$ grows. Only $s$ is left in both places, and the fraction approaches $p$.
+With 20 judges, even a guilty suspect has only a $0.8^{20}\approx 0.012$ chance of a unanimous vote if there's no error. A shared error guarantees one. So a unanimous panel of 20 gives you good reason to suspect an error, which on its own tells you nothing about guilt.
 
-### Three ways to use two clues
+As $n$ grows, both $c^n$ and $w^n$ approach zero. Both likelihoods approach $s$, and the posterior approaches $ps/[ps+(1-p)s]=p$. That's the prior we started with.
 
-Suppose you want $P(A\mid B,C)$. You have three routes.
+### Two observations, three ways to calculate
 
-**Treat both clues as one.** Use the definition with the single event $B\cap C$. This works well if the clues are easy to handle together.
-
-$$
-P(A\mid B,C)=\frac{P(A,B,C)}{P(B,C)}
-$$
-
-**Keep $C$ in the background and update on $B$.** This suits a problem where everything takes place in a world where $C$ is known.
+If you know $B$ and $C$ and want the chance of $A$, you can treat both observations as a single event. This works whenever $P(B,C)\gt 0$.
 
 $$
-P(A\mid B,C)=\frac{P(B\mid A,C)P(A\mid C)}{P(B\mid C)}
+P(A\mid B,C)=\frac{P(A,B,C)}{P(B,C)}.
 $$
 
-**Keep $B$ in the background and update on $C$.** The formula is the same with $B$ and $C$ swapped. It's a separate route because one of the two may be much easier to fill in. Decide which clue plays which role before you start plugging in numbers.
+If the observations arrive separately, you may already have a posterior from one of them. Use it as your new prior. Starting with $C$ and adding $B$ gives
 
 $$
-P(A\mid B,C)=\frac{P(C\mid A,B)P(A\mid B)}{P(C\mid B)}
+P(A\mid B,C)=\frac{P(B\mid A,C)P(A\mid C)}{P(B\mid C)}.
 $$
 
-Say the fourth flip also lands heads. Is the coin fair? Start from what you knew after three heads and update on $H$.
+Starting with $B$ and adding $C$ gives
 
 $$
-P(F\mid H,A)=\frac{\frac{1}{2}\cdot\frac{8}{35}}{97/140}=\frac{16}{97}\approx 0.16
+P(A\mid B,C)=\frac{P(C\mid A,B)P(A\mid B)}{P(C\mid B)}.
 $$
 
-Or treat the four heads as one clue. The priors are equal and cancel.
+These Bayes forms also require the events you condition on to have positive probability. Choose the order that uses the numbers you have, and count each observation once.
+
+Suppose the fourth flip was heads. Your previous estimate for the fair coin was $8/35$, and you predicted a head with probability $97/140$. Updating on this one new flip gives
 
 $$
-P(F\mid H,A)=\frac{(1/2)^4}{(1/2)^4+(3/4)^4}=\frac{16}{97}
+P(F\mid H,A)=\frac{(1/2)(8/35)}{97/140}=\frac{16/140}{97/140}=\frac{16}{97}\approx 0.165.
 $$
 
-You get the same number whether the evidence arrives in pieces or all at once.
+Or take all four heads together. Start with the original equal priors, which cancel.
 
-### Common traps
+$$
+P(F\mid H,A)=\frac{(1/2)^4}{(1/2)^4+(3/4)^4}=\frac{16/256}{16/256+81/256}=\frac{16}{97}.
+$$
 
-- **Changing the evidence halfway.** $1-P(A\mid E)$ is $P(A^c\mid E)$. It says nothing about $P(A\mid E^c)$.
-- **Keeping the old weights.** After you learn $E$, LOTP needs $P(A_i\mid E)$.
-- **Counting a clue twice.** Once a clue is part of your prior, don't update on it again.
-- **Treating agreement as proof.** Ask what else could make everyone agree.
+Using the four-flip likelihood with the prior $8/35$ would count the first three heads twice.
+
+### Keeping track of the prior
+
+Write the evidence you've already used next to your starting probability. For instance, $P(F\mid A)=8/35$ says you've already seen three heads. If you predict the next flip with the original equal weights, you've left out those heads. If you multiply by their likelihood again, you've counted them twice.
+
+For any new observation, ask how likely it is given what you know so far. In a vote, that means asking whether one shared error could explain several judges' decisions.
 
 ### Check yourself
 
-**1.** Among the members who visit a gym in the morning, 70% use the pool and 50% use the weights. Of all the morning visitors, 30% use both. Let $E$ be the event that a randomly chosen member visits in the morning. Let $A$ stand for the pool and $B$ for the weights. Find $P(A\cup B\mid E)$ and $P(A^c\cap B^c\mid E)$. Can you find $P(A\mid E^c)$ from this information?
+**1.** Among morning visitors at a gym, 70% use the pool, 50% use the weights and 30% use both. Pick a member at random. Let $E$ mean a morning visit, $A$ use of the pool and $B$ use of the weights. Given $E$, what's the chance of using at least one of the two? What about neither? Can you find $P(A\mid E^c)$?
 
 <details>
-<summary>Stay inside the morning group</summary>
+<summary>Count visits within the morning group</summary>
 
-All three percentages describe morning members, so the usual addition rule applies. $P(A\cup B\mid E)=0.7+0.5-0.3=0.9$.
+The pool and weights counts both include the 30% who use both. Subtract that overlap once.
 
-Using neither is the complement of using at least one. So $P(A^c\cap B^c\mid E)=1-0.9=0.1$.
+$$
+P(A\cup B\mid E)=0.7+0.5-0.3=0.9.
+$$
 
-You can't find $P(A\mid E^c)$. It describes people who don't come in the morning, and none of these numbers are about them. In particular, it doesn't have to be 0.3.
+The remaining morning visitors use neither, so $P(A^c\cap B^c\mid E)=1-0.9=0.1$.
+
+We have no information about members outside the morning group. The 30% who skip the pool in the morning tell us $P(A^c\mid E)$, which doesn't determine $P(A\mid E^c)$.
 
 </details>
 
-**2.** A bag holds one four-sided die and one six-sided die, both fair and numbered from 1. You draw a die at random and roll a 3. You roll the same die again. What is the chance that the second roll is 1 or 2? Compare it with the chance before you rolled at all.
+**2.** A bag holds a fair four-sided die and a fair six-sided die, both numbered from 1. Pick either with equal probability, roll a 3 and roll the same die again. What's the chance of a 1 or 2 next? Compare that with your prediction before the first roll.
 
 <details>
-<summary>Update the weights first</summary>
+<summary>Work out which die you're likely to have</summary>
 
-Let $D$ be the event that you drew the four-sided die and $A$ the event that the first roll is 3. The dice were equally likely, so the priors cancel and $P(D\mid A)=\frac{1/4}{1/4+1/6}=\frac{3}{5}$.
+Let $D$ mean you picked the four-sided die and $A$ mean you rolled a 3. The prior probabilities are equal, so they cancel.
 
-Given the die, the second roll is independent of the first. A 1 or 2 has probability $\frac{2}{4}$ on the four-sided die and $\frac{2}{6}$ on the other.
+$$
+P(D\mid A)=\frac{1/4}{1/4+1/6}=\frac{3/12}{5/12}=\frac35.
+$$
 
-LOTP with $A$ in the background gives $\frac{1}{2}\cdot\frac{3}{5}+\frac{1}{3}\cdot\frac{2}{5}=\frac{13}{30}\approx 0.43$.
+Given the die, assume the rolls are independent. A 1 or 2 has probability $2/4$ on the four-sided die and $2/6$ on the six-sided die. Weight these by $3/5$ and $2/5$.
 
-Before any roll, the weights were equal and the chance was $\frac{1}{2}\cdot\frac{1}{2}+\frac{1}{3}\cdot\frac{1}{2}=\frac{5}{12}\approx 0.42$. Rolling a 3 is a small hint that you hold the four-sided die, so the chance goes up a little.
+$$
+\frac12\cdot\frac35+\frac13\cdot\frac25=\frac{9+4}{30}=\frac{13}{30}\approx 0.433.
+$$
+
+Before the first roll, the prediction was $(1/2)(1/2)+(1/3)(1/2)=5/12\approx 0.417$. A 3 is more likely on the four-sided die. So is a 1 or 2, which explains the small increase.
 
 </details>
 
-### Summary
+### What changed after the first roll?
 
-Once you learn that $E$ happened, $P(\cdot\mid E)$ is a probability function like any other. You can use every rule you know, as long as $E$ stays behind every bar. The same idea lets you add clues one at a time, with the posterior from one step serving as the prior for the next.
-
-In the coin example, knowing the coin made the earlier flips irrelevant for the next one. The next lesson gives that situation a name.
+In both the coin and die examples, the first results helped you predict the next one. If you knew which coin or die you'd picked, those same results would add nothing. The next lesson looks at this distinction.
 
 [Chapter guide](README.md) · [← Bayes' rule](02-bayes.md) · [Next · Independence →](04-independence.md)

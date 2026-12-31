@@ -1,82 +1,91 @@
 [Chapter guide](README.md) · [← First steps](05-first-step.md) · **06 of 06** · [Next · Python lab →](02_Conditional_Probability.ipynb)
 
-# When the right fraction answers the wrong question
+# Which cases belong in the denominator?
 
-Imagine that you find a number in a report and can reproduce it exactly. You have checked the arithmetic. There's a second question to ask before you use it. Who went into the denominator, and is that the group you care about?
+Of ten marked parts at a factory, nine came from a good batch. Does that mean 90% of the parts in the good batch have a mark?
 
-In the next three examples we'll turn a probability around, recover a missing clue and put back information that was lost when two groups were combined.
+We know how many marked parts came from the good batch. We have no idea how many unmarked parts came from it. To answer the second question, we'd need that count too.
 
 ## 2.8 Pitfalls and paradoxes
 
 ### The prosecutor's fallacy · 2.8.1
 
-Suppose someone tells you that your evidence would be extraordinarily unusual if an explanation were true. Does that make the explanation extraordinarily unlikely now that you've seen the evidence?
+Suppose a prosecutor argues that the evidence would be rare if the defendant were innocent. What can you conclude about the chance of innocence given the evidence?
 
-Write $I$ for innocence and $E$ for the evidence. Read the two quantities aloud.
+Let $I$ mean the defendant is innocent and $E$ represent the evidence. Compare the groups you'd have to count for each question.
 
-| Expression | Start by considering… | Ask… |
+| Expression | Which cases do you start with? | What fraction do you want? |
 |---|---|---|
-| $P(E\mid I)$ | Situations where the person is innocent | How often would we see this evidence? |
-| $P(I\mid E)$ | Situations with this evidence | How often is the person innocent? |
+| $P(E\mid I)$ | Cases with an innocent defendant | The fraction with this evidence |
+| $P(I\mid E)$ | Cases with this evidence | The fraction with an innocent defendant |
 
-The **prosecutor's fallacy** is treating the first answer as the second. Think back to the red card. Swapping the two sides leaves the overlap unchanged, but the denominator changes. In an argument about a person's guilt the consequences of that swap can be enormous.
+The **prosecutor's fallacy** is treating the first probability as if it answered the second question. As in the two-card problem, the numerator refers to the same overlap. Switching the condition changes the denominator.
 
-#### Two separate problems in one argument
+#### Two assumptions behind a very small number
 
-The chapter describes the case of Sally Clark, whose two sons died in infancy. In the chapter's account an expert used a chance of about one in 8,500 for a newborn dying of sudden infant death syndrome. Squaring that chance gave a figure of roughly one in 73 million. The fallacy in the argument presented in the chapter is to take this figure as the probability that Clark was innocent. Let's separate the two steps that would need justification.
+The book describes the case of Sally Clark, whose two sons died in infancy. In the chapter's account, an expert used a rate of about one death from sudden infant death syndrome (SIDS) per 8,500 infants. The argument quoted a figure of roughly one in 73 million for two deaths in the same family.
 
-**First, can we square the rate?** Let $S_1$ and $S_2$ describe the two deaths from the proposed cause. The product rule always gives the following expression when the first event has positive probability.
+Using the rounded input of one in 8,500, the arithmetic gives
 
 $$
-P(S_1,S_2)=P(S_1)P(S_2\mid S_1).
+\left(\frac{1}{8500}\right)^2=\frac{1}{72250000}.
 $$
 
-Replacing the second factor by the original rate makes an independence assumption as well as an equal-rate assumption. Children in the same family can share risk factors. Learning what happened to one child may tell us something about the risks faced by the other. A population average by itself can't justify using it a second time.
+Before interpreting that number, we need to ask two questions.
 
-You saw the same mathematical structure in the [hidden coin](04-independence.md). Flips can be independent once we know the coin and dependent when we don't. Mixing families with different risks could also make two outcomes dependent even if they were independent within each risk group. This identifies a missing assumption. It doesn't tell us what the correct rate would be.
+**What would justify squaring the rate?** Let $S_1$ and $S_2$ denote the two deaths from the proposed cause. The multiplication rule gives
 
-**Second, even if the likelihood were known, which quantity would we have?** Suppose for the sake of the argument that we know the chance of the evidence under innocence. We still have to compare the ways the same evidence could arise under the alternatives. For a model with $I$ and its complement, Bayes' rule gives
+$$
+P(S_1,S_2)=P(S_1)P(S_2\mid S_1)
+$$
+
+when $P(S_1)\gt 0$. To use the same population rate twice, you'd need to justify assigning it to both children and treating the two outcomes as independent. Children in the same family can share risk factors. Learning what happened to the first child might change your assessment of the second child's risk.
+
+Recall the [hidden coin](04-independence.md). Tosses can be independent given the coin yet dependent when you mix the two kinds of coin. Families could also have different underlying risks. Even if outcomes were independent within each risk group, averaging across the groups could introduce dependence. This possibility explains why the population rate alone leaves the second factor uncertain.
+
+**Even if we knew the likelihood, what could we conclude?** Suppose we knew $P(E\mid I)$ for the evidence under consideration. To find $P(I\mid E)$ we would still need a prior and a way to account for the evidence under the alternative. For a model with $I$ and $I^c$, Bayes' rule gives
 
 $$
 P(I\mid E)=\frac{P(E\mid I)P(I)}
 {P(E\mid I)P(I)+P(E\mid I^c)P(I^c)}.
 $$
 
-The first term in the denominator is also the numerator. If the second term is tiny compared with the first, the fraction is close to one. That can happen even if the first term is small. Both explanations may involve rare events. Their relative contributions are what matter.
+The first term in the denominator is also the numerator. If the second term is much smaller than the first, the fraction is close to 1. That can happen even when the first term is tiny. A rare observation might be rare under both explanations.
 
-For an invented comparison free of courtroom assumptions, imagine a factory where a particular mark is rare even on good parts. In a day's production, suppose nine marked parts came from the good batch and one from the defective batch. Among the marked parts the chance of coming from the good batch is $9/10$. You'd need to know the size of the good batch to work out the opposite conditional. There could have been millions of good parts without the mark.
+Return to the factory. Suppose the good batch contains 900,000 parts, of which nine have a mark. One other marked part comes from the defective batch. Among good parts, the mark occurs only once in 100,000. Among marked parts, nine in ten are good.
 
-The chapter recounts that Clark spent more than three years in prison before her conviction was overturned and that other cases were reviewed. The calculation above explains two flaws in an argument. It supplies no numerical verdict about the case.
+$$
+P(\text{mark}\mid\text{good})=\frac{9}{900000}=0.00001,
+\qquad P(\text{good}\mid\text{mark})=\frac{9}{9+1}=0.9.
+$$
+
+The factory counts let us calculate both directions. The figures quoted in the Clark example don't give us the numbers we'd need to calculate a probability of innocence. The book recounts that Clark spent more than three years in prison before her conviction was overturned and that other cases came under review.
 
 ### The defense attorney's fallacy · 2.8.2
 
-The next story is a hypothetical probability exercise. All the inputs below belong to its model. They aren't estimates to apply to an actual person.
+In this hypothetical exercise a woman has been murdered and her husband is on trial. The court learns that he had abused her. The defense argues that only one in 10,000 husbands who abuse their wives later murder them, so the history of abuse adds little information.
 
-A woman has been murdered. Her husband is on trial. The court learns that he had abused her. The defense argues that among husbands who have abused their wives, only one in ten thousand subsequently murders his wife. Why should the history matter if the probability is so small?
+Take the numbers as assumptions for a probability puzzle. They aren't estimates about actual families or evidence about any particular person.
 
-Give the events short names.
+Let $A$ mean the husband previously abused his wife, $M$ mean his wife was murdered and $G$ mean he committed the murder.
 
-- $A$ means the husband previously abused his wife.
-- $M$ means the wife was murdered.
-- $G$ means the husband committed the murder.
+The defense's figure is $P(G\mid A)=1/10000$. That denominator includes families where no murder occurred. Here we already know $M$. The **defense attorney's fallacy** in this example is leaving that fact out of the calculation. We want $P(G\mid A,M)$.
 
-The defense's number is $P(G\mid A)$. That group includes families in which no murder happened at all. We already know $M$. The **defense attorney's fallacy** here is to lose that information. The question asks for $P(G\mid A,M)$.
+#### Start with the known murders
 
-#### Stay in the group where a murder occurred
+The model says that among wives who were murdered, one in five was killed by her husband. Among those husbands, half had previously abused their wives. When someone else committed the murder, assume the fraction of husbands with an abuse history equals the model's overall rate of one in ten.
 
-Read the chapter's assumptions one at a time. Within the group where $M$ is known, one fifth of the murders were committed by the husband. That's the prior for this stage. Within that fifth, half of the husbands had an abuse history. In the remainder, assume the abuse rate equals the model's overall rate of one tenth.
+Imagine 100 known murders to make the proportions easier to count. The husband committed 20, and $20(0.5)=10$ of those involved prior abuse. In the 80 remaining cases, $80(0.1)=8$ involved prior abuse by the husband.
 
-Imagine 100 cases with $M$ as a convenient way to work through the proportions.
-
-| Among the known murders | Cases | History of abuse | No such history |
+| Among known murders | Cases | History of abuse | No such history |
 |---|---:|---:|---:|
-| Husband committed it | 20 | 10 | 10 |
-| Somebody else committed it | 80 | 8 | 72 |
+| Husband committed the murder | 20 | 10 | 10 |
+| Someone else committed the murder | 80 | 8 | 72 |
 | Total | 100 | 18 | 82 |
 
-Before using the history, look down the first numeric column. After learning $A$, move to the second one. Ten of the eighteen cases there are in the first row. So we get $10/18=5/9$.
+Before you learn the history, the husband's share is $20/100=1/5$. After you learn of prior abuse, look only at the 18 cases in that column. The husband committed the murder in ten of them, so the share is $10/18=5/9$.
 
-Here's the same calculation with Bayes' rule. Read every factor with $M$ still in the background.
+To write the same calculation with Bayes' rule, keep $M$ in every term. Each row gives the rate of prior abuse for one group of husbands. We weight that rate by the group's share of the 100 cases.
 
 $$
 P(G\mid A,M)=
@@ -84,48 +93,49 @@ P(G\mid A,M)=
 {P(A\mid G,M)P(G\mid M)+P(A\mid G^c,M)P(G^c\mid M)}.
 $$
 
-Substituting the assumed rates recovers exactly the count from the table.
+The numerator accounts for ten of the 100 cases. Adding the other eight in the denominator gives the same fraction we found by counting.
 
 $$
-P(G\mid A,M)=\frac{0.5\cdot0.2}{0.5\cdot0.2+0.1\cdot0.8}=\frac59.
+P(G\mid A,M)=\frac{0.5(0.2)}{0.5(0.2)+0.1(0.8)}
+=\frac{0.10}{0.10+0.08}=\frac59.
 $$
 
-The result is over five thousand times the number quoted by the defense. That comparison exposes how different the two questions are. To measure how much the abuse history adds in this model, the useful comparison starts at $P(G\mid M)=1/5$. Adding $A$ raises it to $5/9$. We never needed the one-in-ten-thousand input.
+This answer is over 5,000 times the figure the defense quoted. The two numbers describe different populations. To measure what the abuse history adds, compare the chance given the murder alone, $1/5$, with the chance given both facts, $5/9$. We didn't need the one-in-10,000 figure for either calculation.
 
-In practice, choosing the population would require care. Which place and time are relevant? How are unreported incidents or unsolved cases counted? Do the rates describe the people in question? The arithmetic assumes those issues have already been settled. The example shows why known information belongs in the calculation.
+Outside the exercise, you'd have to decide which population and time period to use. Unreported abuse and unsolved cases would complicate the counts. The arithmetic here takes the specified groups and rates as given.
 
 ### Simpson's paradox · Example 2.8.3
 
-Two fictional doctors perform heart surgery and remove Band-Aids. Suppose you get just their overall records. Dr. Hibbert succeeded in 80 of 100 cases. Dr. Nick succeeded in 83 of 100. You might conclude that Nick has the higher success rate for the procedure you need. Look at what happens when we recover the type of procedure.
+Two fictional doctors perform heart surgery and remove Band-Aids. Dr. Hibbert reports 80 successes in 100 cases. Dr. Nick reports 83 in 100. Which doctor has the higher success rate for heart surgery? What about Band-Aid removal?
 
-<p align="center"><img src="https://raw.githubusercontent.com/farrelrassya/Introduction-to-Probability/main/Figure/02.%20chapter%2002/figure%202.6.png" width="1068" alt="Two columns of cases split by procedure. The larger block for Dr. Hibbert is heart surgery, while the larger block for Dr. Nick is Band-Aid removal."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/farrelrassya/Introduction-to-Probability/main/Figure/02.%20chapter%2002/figure%202.6.png" width="1068" alt="Each column shows 100 cases. Hibbert succeeded in 70 of 90 heart operations and 10 of 10 Band-Aid removals. Nick succeeded in 2 of 10 heart operations and 81 of 90 Band-Aid removals."></p>
 
-<p align="center"><em>The size of each block shows the number of cases. The share of open dots gives its success rate.</em></p>
+<p align="center"><em>Each dot represents one case. Open dots are successes and filled dots are failures.</em></p>
 
-Every dot is one case (figure 2.6). An open dot is a success. A filled dot is a failure. The left column is Hibbert and the right is Nick. The upper blocks are heart surgery. The lower blocks are Band-Aid removal. A full line holds ten cases. The position of a dot within its block has no further meaning.
+Start at the top left (figure 2.6). Hibbert's heart operations fill nine rows of ten dots. Seven rows show successes, so his heart surgery rate is $70/90$. To the right, Nick has two successes in ten operations.
 
-Look across the upper blocks. Hibbert has seven full lines of successes out of nine lines of cases. Nick has just two open dots in a line of ten. Across the lower blocks, Hibbert has an entirely open line. Nick has nine failures in his much larger block.
+In the lower blocks, Hibbert has one row of ten successes. Nick has 90 cases with nine failures, leaving 81 successes. The position of a dot inside its block doesn't matter.
 
 | Procedure | Hibbert | Nick | Higher observed rate |
 |---|---:|---:|---|
-| Heart | 70/90 ≈ 77.78% | 2/10 = 20% | Hibbert |
-| Band-Aid | 10/10 = 100% | 81/90 = 90% | Hibbert |
+| Heart surgery | 70/90 ≈ 77.78% | 2/10 = 20% | Hibbert |
+| Band-Aid removal | 10/10 = 100% | 81/90 = 90% | Hibbert |
 | All cases | 80/100 = 80% | 83/100 = 83% | Nick |
 
-This reversal when groups are combined is **Simpson's paradox**. All the counts can be right at the same time. The overall rates describe two different mixes of procedures.
+Hibbert has the higher observed rate for each procedure. Nick has the higher rate overall. This reversal when you combine groups is **Simpson's paradox**.
 
-#### Find the weights that changed
+#### Which procedure gets more weight?
 
-Use the book's event names. Let $A$ mean success, $B$ mean Nick was the doctor and $C$ mean heart surgery. Then $B^c$ means Hibbert and $C^c$ means Band-Aid removal.
+Pick a case at random from the records. Let $A$ mean success, $B$ mean Nick was the doctor and $C$ mean heart surgery. Then $B^c$ identifies Hibbert and $C^c$ identifies Band-Aid removal.
 
-Within each type, Nick has the smaller observed rate. Write those two comparisons first.
+The first two rows of the table say
 
 $$
 P(A\mid B,C)\lt P(A\mid B^c,C),\qquad
 P(A\mid B,C^c)\lt P(A\mid B^c,C^c).
 $$
 
-When the procedure is left unspecified, the direction flips to $P(A\mid B)\gt P(A\mid B^c)$. Expand each side by the law of total probability.
+The last row says $P(A\mid B)\gt P(A\mid B^c)$. To see how that can happen, use total probability to separate each doctor's cases by procedure.
 
 $$
 P(A\mid B)=P(A\mid B,C)P(C\mid B)+P(A\mid B,C^c)P(C^c\mid B).
@@ -135,85 +145,125 @@ $$
 P(A\mid B^c)=P(A\mid B^c,C)P(C\mid B^c)+P(A\mid B^c,C^c)P(C^c\mid B^c).
 $$
 
-You can read each line as “heart success rate times heart share, plus Band-Aid success rate times Band-Aid share.” The shares come from that doctor's own column. Watch which rate gets the large weight.
+Each term multiplies the success rate for a procedure by its share of that doctor's workload. Nick performs ten heart operations and 90 Band-Aid removals, so his weights are 0.1 and 0.9.
 
 $$
-P(A\mid B)=\frac{2}{10}(0.1)+\frac{81}{90}(0.9)=0.83.
+P(A\mid B)=\frac{2}{10}(0.1)+\frac{81}{90}(0.9)=0.02+0.81=0.83.
+$$
+
+Hibbert performs 90 heart operations and ten Band-Aid removals, so his weights go the other way.
+
+$$
+P(A\mid B^c)=\frac{70}{90}(0.9)+\frac{10}{10}(0.1)=0.70+0.10=0.80.
+$$
+
+Both doctors have more success at removing Band-Aids. Nick performs that easier procedure in nine out of ten cases, and Hibbert performs it in only one out of ten. The overall comparison reflects both the success rates and how often each doctor does each procedure.
+
+A factor that influences both which group a case enters and how the case turns out can act as a **confounder**. Here we'd want to know how the type of procedure affects both the choice of doctor and the chance of success.
+
+#### Give both doctors the same mix
+
+Suppose both doctors performed equal numbers of each procedure and kept their recorded rates within each type. Give the two rates equal weights.
+
+$$
+\text{Hibbert}\quad \frac12\left(\frac{70}{90}+\frac{10}{10}\right)=\frac89\approx 0.889,
 $$
 
 $$
-P(A\mid B^c)=\frac{70}{90}(0.9)+\frac{10}{10}(0.1)=0.80.
+\text{Nick}\quad \frac12\left(\frac{2}{10}+\frac{81}{90}\right)=0.55.
 $$
 
-For Nick, nine tenths of the weight lands on the easier procedure. For Hibbert that much weight lands on the harder one. The type of procedure is associated both with the doctor and with success. A difference in case mix can distort a comparison. When a third factor influences both group membership and the outcome, it can act as a **confounder**.
+Now Hibbert leads, about 88.89% to 55%. Would a different common mix change that ranking?
 
-#### Compare the same mix
+Let $w$ be the share of heart operations for both doctors, between 0 and 1. The share of Band-Aid removals is $1-w$. Subtract Nick's weighted rate from Hibbert's.
 
-Imagine that each doctor performs the two procedures equally often and keeps the recorded rate on each. Averaging Hibbert's rates gives about 88.89%. Averaging Nick's gives 55%. Those are hypothetical results under a common case mix. They answer a different question from the observed totals.
+$$
+w\left(\frac{70}{90}-\frac{2}{10}\right)
++(1-w)\left(\frac{10}{10}-\frac{81}{90}\right)
+=w\frac{26}{45}+(1-w)\frac{1}{10}.
+$$
 
-You could choose another common fraction of heart cases. Call it $w$, between zero and one. Multiply both heart rates by $w$ and both Band-Aid rates by $1-w$. Hibbert's lead in each procedure gets a nonnegative weight. At least one weight is positive, so the sum still favors Hibbert. The graph in the [lab](02_Conditional_Probability.ipynb) shows the entire range of choices.
+Both differences are positive. The weights are nonnegative and at least one is positive, so Hibbert leads for any common mix. In the [lab](02_Conditional_Probability.ipynb), compare the two lines at the same horizontal position to see this for yourself. The dots on those lines show the doctors' actual, different case mixes.
 
-This example doesn't tell us which adjustment to make in every study. The combined rate can be useful if you want to describe the actual workload. A rate for a particular procedure answers a more specific question. And if the cases within a procedure also differ in difficulty, a comparison of observed rates alone can't establish the causal effect of switching doctors.
+Which rate should you use? To describe the cases each doctor actually handled, use the observed totals. For a question about one procedure, look at that row. Even within a procedure, patients may differ in how difficult their cases are. These records alone can't establish what would happen to a particular patient if they switched doctors.
 
-#### Look for the hidden grouping
+#### Other places to look for different weights
 
-For each of the chapter's other examples, try to name the outcome, the groups and the missing weights.
+**Graduate admissions.** In the book's Berkeley example, the overall admission rate was higher for men. In many individual departments, the rate was higher for women. Women applied more often to departments with lower admission rates. To reconstruct each group's overall rate, weight each department by its share of that group's applications. The overall comparison alone can't settle a question about decisions within departments.
 
-- **Graduate admissions.** In the book's Berkeley example, the overall admission rate favored men, while many individual departments favored women. The outcome is admission. The comparison is between applicant groups. Each group's distribution of applications across more and less selective departments supplies the weights. The pooled rate alone cannot settle a question about the admissions process within departments.
-- **Baseball.** A batting average divides hits by at-bats. Compare two players separately in the first and second halves of a season. A player can lead in both halves but have more of their at-bats in the lower-scoring half. The combined average weights each half by its share of that player's at-bats.
-- **Smoking and mortality.** The chapter describes Cochran's comparison of cigarette and cigar smokers. The direction of the mortality comparison within age groups reversed in the pooled data. The cigarette group was younger on average, so the age groups had different weights. This is an example of how an aggregate comparison can mislead.
+**Baseball.** A batting average divides hits by at-bats. Imagine one player gets 4 hits in 10 at-bats in the first half of the season and 18 in 90 in the second. Another gets 27 in 90 and then 1 in 10. The first player leads in both halves, 40% to 30% and 20% to 10%. Yet the second player leads for the season, 28 hits out of 100 against 22. Most of the first player's at-bats came in the lower-scoring half.
+
+**Smoking and mortality.** In Cochran's comparison as described in the chapter, cigarette smokers had a higher mortality rate than cigar smokers within each age group. The overall rate was lower for cigarette smokers. The cigarette smokers were younger on average, so younger age groups carried more weight in their overall rate.
 
 ## 2.9 Recap
 
-### Follow one probability across two days
+### Updating the same probability over two days
 
-Imagine we're tracking an event $A$. We learn $B$ on Monday and $C$ on Tuesday. Read the diagram across each row, then down to the next day (figure 2.7).
+You're interested in event $A$. On Monday you learn $B$. On Tuesday you learn $C$. The diagram (figure 2.7) keeps the observations on the left and the probabilities you assign on the right.
 
-<p align="center"><img src="https://raw.githubusercontent.com/farrelrassya/Introduction-to-Probability/main/Figure/02.%20chapter%2002/figure%202.7.png" width="1086" alt="The Monday row updates A after B. The Tuesday row starts with that posterior and adds C, keeping B in every conditional probability."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/farrelrassya/Introduction-to-Probability/main/Figure/02.%20chapter%2002/figure%202.7.png" width="1086" alt="Monday starts with a prior for A and updates it after learning B. Tuesday uses Monday's posterior as the new prior, then updates on C while retaining B."></p>
 
-<p align="center"><em>Monday's last probability is the one you start with on Tuesday.</em></p>
+<p align="center"><em>Monday's posterior is Tuesday's starting probability.</em></p>
 
-The left boxes describe events and what we have observed. The arrows labeled $P$ lead to the right boxes, where we assign numbers. On Monday morning we have $P(A)$. Once $B$ arrives we restrict attention to $B$. We measure how much of its mass also belongs to $A$.
+Read across the top row. Before Monday's news, your prior is $P(A)$. Once you learn $B$, ask what share of $B$ also belongs to $A$. You can calculate that share from the intersection or use Bayes' rule.
 
 $$
 P(A\mid B)=\frac{P(A,B)}{P(B)}=\frac{P(B\mid A)P(A)}{P(B)}.
 $$
 
-On Tuesday morning we already know $B$. The new evidence $C$ has to be evaluated in that world. Read the lower right box with yesterday's posterior as today's prior.
+In the bottom row, you already know $B$. To add $C$, ask how likely Tuesday's news was given Monday's information. That's why the last denominator is $P(C\mid B)$.
 
 $$
 P(A\mid B,C)=\frac{P(A,B,C)}{P(B,C)}
 =\frac{P(C\mid A,B)P(A\mid B)}{P(C\mid B)}.
 $$
 
-Use the mystery coin as a concrete example. On Monday morning the chance of a fair coin was one half. Monday's three heads brought it to $8/35$. Tuesday's next head has probability $97/140$ given Monday's observations. For a fair coin it has probability one half. The new chance of a fair coin is therefore $(1/2)(8/35)/(97/140)=16/97$. Keep that fraction for the next observation.
+For the mystery coin, let $A$ mean the coin is fair, $B$ mean Monday's three flips were heads and $C$ mean Tuesday's next flip is heads. You chose between the coins with equal probability, so you started at $1/2$. Monday's three heads brought the probability of a fair coin down to $8/35$.
 
-### A short checklist for a new problem
+Tuesday morning, the fair coin gets weight $8/35$ and the biased coin gets $27/35$. Your prediction for heads is
 
-1. **State the question and the evidence separately.** Put all known facts on the right of the bar. Check that the evidence has positive probability.
-2. **Describe how the evidence arrived.** A child picked at random, a family selected by a rule and a host acting on inside information produce different weights.
-3. **Choose a way to calculate.** Use the overlap directly when you can count it. When the reverse conditional is easier, use Bayes' rule. Split the evidence across disjoint cases with the law of total probability to find the denominator.
-4. **Check before multiplying.** Independence means learning one event leaves the probability of the other alone. Test it in the population you actually use. Conditional and unconditional independence can each hold without the other.
-5. **Look for a repeated problem.** If one step returns you to the same question with a new starting point, write down the first-step equation and its boundary conditions.
-6. **Read the answer back in words.** Did you use the right prior? Did you swap the question and the clue? Did you forget an earlier observation or pool groups that needed different weights?
+$$
+P(C\mid B)=\frac12\cdot\frac{8}{35}+\frac34\cdot\frac{27}{35}=\frac{97}{140}.
+$$
+
+You flip and see another head. Given the fair coin, that flip had probability $1/2$ even after the first three heads. Update once more.
+
+$$
+P(A\mid B,C)=\frac{(1/2)(8/35)}{97/140}=\frac{16}{97}.
+$$
+
+If you keep flipping, start the next calculation with $16/97$ for the fair coin. That number already accounts for all four heads.
+
+### Questions to ask on a new problem
+
+1. What am I trying to find out, and what do I already know? Put the question on the left of the bar. Check that the evidence on the right has positive probability.
+2. How did I get this information? Picking a child at random and checking a family record give different chances of seeing the same clue.
+3. Can I count the overlap directly? If the reverse conditional is easier to find, use Bayes' rule. For the denominator, split the evidence into cases that cover it once each.
+4. What justifies multiplying these probabilities? The chain rule keeps earlier observations in the later factors. Dropping them requires independence in the group you're using.
+5. After the first step, am I facing the same question again? Write down the possible next states and identify the ones where you know the answer.
+6. Which group does my answer describe? Read it back in words. If you've combined groups, check how much each contributed to the total.
 
 ### Check yourself
 
-**1.** In the fictional abuse example, start from the 100 known murders. You now learn there was no previous abuse. Which column belongs in the denominator, and what fraction of those cases involved the husband as perpetrator?
+**1.** In the fictional defense example, start with the 100 known murders. Suppose you learn there was no history of abuse. Which column should you use? In what fraction of those cases did the husband commit the murder?
 
 <details>
-<summary>Move to a different column</summary>
+<summary>Compare cases with no history of abuse</summary>
 
-The last column contains 82 cases. Ten involve the husband as perpetrator. The answer is $10/82=5/41$. Check the split by putting both columns back together. Their guilty counts sum to twenty, giving the original one fifth of all cases.
+The last column has 82 cases. In ten of them the husband committed the murder, so $P(G\mid A^c,M)=10/82=5/41$.
+
+Check both columns together. The ten cases here and the ten with prior abuse give 20 out of 100, the original $1/5$.
 
 </details>
 
-**2.** Imagine two players who each have exactly half their at-bats in each half of the season. One has a higher batting average in both halves. Can the other lead overall?
+**2.** Two baseball players each have half their at-bats in the first half of the season and half in the second. One player has the higher batting average in both halves. Can the other player lead overall?
 
 <details>
-<summary>Check which weights each player uses</summary>
+<summary>Compare the weights for the two halves</summary>
 
-No. Each player uses the same weights of one half and one half. Adding the two positive leads with those weights leaves a positive overall lead. They can have different total numbers of at-bats without changing this conclusion.
+No. Let $d_1$ and $d_2$ be the first player's leads in the two halves. Since both players use the same weights, the overall lead is $(1/2)d_1+(1/2)d_2$. Both terms are positive.
+
+The players can have different total numbers of at-bats. What matters here is that each divides their own at-bats equally between the two halves.
 
 </details>
 
