@@ -2,51 +2,58 @@
 
 # 1.5 Story proofs
 
-A club has seven members. You need a committee of three. You count 35 committees. A friend counts 105 possibilities. Who is right?
+Your club has seven members. You count 35 possible committees of three. A friend gets 105. Before checking the arithmetic, compare one entry from each list.
 
-Ask each of you to **write down one finished result**. You might write “Ana, Bo, Cal.” Your friend might write “Ana, Bo, Cal, with Bo as captain.” Those are different tasks. Once you agree on what has to appear on the page, different ways of making that same page must give the same count.
+You wrote “Ana, Bo, Cal.” Your friend wrote “Ana, Bo, Cal, with Bo as captain.” On your list those three names appear together once. On your friend's list they appear together three times, once for each possible captain.
 
-A **story proof** gives a mathematical expression a concrete meaning and counts the objects it describes in two ways. It proves an identity when each method reaches every possible object exactly once, or corrects for any repeated counting. Trying a small example helps you find the story. Explaining why it works for arbitrary sizes is the proof.
+A **story proof** gives two mathematical expressions a common meaning. Pick a set of objects and explain how each expression counts those objects. If both methods include every object exactly once, after any corrections for overcounting, the expressions must agree. A small example can help you find the two methods. To prove an identity, explain why they work for any allowed group size.
 
 ## Choosing the complement · Example 1.5.1
 
-Suppose your club lists the three people who will be at a meeting. Another organizer lists the four who will stay home. If you have the membership list, either message is enough to reconstruct the other.
+Three people from your club will attend a meeting. You send the organizer their names. Someone else sends the names of the four staying home. With the membership list in hand, the organizer can use either message to find out who's coming.
 
-There's no ambiguity. Given a team, cross every name on it off the membership list. The uncrossed names form its **complement**. If you cross those names off a fresh copy of the list instead, you recover exactly the original team.
+Cross off the three attending. The four names left over form the **complement** of the group attending. Cross those four names off a fresh list and you get the original three back.
 
-The count is $\binom{7}{3}=35$. Leaving four people out gives $\binom{7}{4}=35$ as well.
+Each list of three corresponds to exactly one list of four, and the reverse holds too. The counts agree.
 
-This pairing works for any club size. Let $n$ be the membership and $k$ the number selected, with $0\le k\le n$. Choosing the people who are in gives the same number of possibilities as choosing the people who are out.
+$$
+\binom{7}{3}=\frac{7\cdot6\cdot5}{3\cdot2\cdot1}
+=35=\binom{7}{4}.
+$$
+
+In a club of $n$ members, choosing $k$ to attend leaves $n-k$ at home. The same pairing of lists works for every $0\le k\le n$, which proves
 
 $$
 \binom{n}{k}=\binom{n}{n-k}.
 $$
 
-Each side counts subsets. On the right we record the $n-k$ names absent from the selection. As an extreme case, choosing nobody leaves everybody out. There's exactly one way to make either of those lists.
+Even $k=0$ works. There's one empty attendance list, and its complement lists everyone in the club.
 
 ## The team captain · Example 1.5.2
 
-Go back to the page that includes a captain. Keep the team unordered, but mark one name with a star. Ana with a star and Bo without one is a different result from Bo with the star on the same team.
+Now use your friend's rule. Write the three team members in any order and put a star beside the captain. Moving the star from Bo to Ana changes the result. Moving Ana's name and her star to the top of the list changes nothing.
 
-**Captain first.** In the example club, the star can go to any of seven people. Choose two more people from the six remaining. There are $\binom{6}{2}=6\cdot5/2=15$ choices for each captain. This gives $7\cdot15=105$ completed pages.
+**Pick the captain first.** Any of the seven members can lead. For each captain you need two teammates from the remaining six. That gives $\binom{6}{2}=6\cdot5/2=15$ choices of teammates and $7\cdot15=105$ results.
 
-**Team first.** There are $\binom{7}{3}=(7\cdot6\cdot5)/(3\cdot2\cdot1)=35$ teams. Each has three possible captains. This gives $35\cdot3=105$ pages as well.
+**Pick the team first.** You have $\binom{7}{3}=35$ teams. On each team you can put the star beside any of the three names. That gives $35\cdot3=105$ results again.
 
-For a team of size $k$ from $n$ members, the argument gives
+Both methods produce every team with a captain once. For example, take Ana, Bo and Cal with Bo as captain. The first method must pick Bo and then the pair Ana and Cal. The second must pick those three people and then mark Bo.
+
+For a team of size $k$ from $n$ members, choosing the captain first leaves $k-1$ seats and $n-1$ candidates. Choosing the team first leaves $k$ choices for the star. So
 
 $$
 n\binom{n-1}{k-1}=k\binom{n}{k},\qquad 1\le k\le n.
 $$
 
-On the left you remove the captain from the pool and fill the remaining seats. On the right you first choose the whole team and then select the captain from that team. Requiring a nonempty team matters here. There's nobody to mark on an empty list.
+The lower bound matters. An empty team has nobody to mark. And multiplying the number of teams by $n$ would let you choose someone outside the team as captain. In the club of seven that would mean four invalid choices for each team of three.
 
-**A useful diagnostic.** If you multiplied the team count by $n$, you would allow a captain who never made the team. Asking what a single outcome looks like exposes the extra cases immediately.
+## Vandermonde's identity · Example 1.5.3
 
-## Vandermonde’s identity · Example 1.5.3
+A student organization has four juniors and five seniors. How many three-person committees can it form?
 
-A student organization has juniors and seniors. You need one committee. You could ignore the year labels and choose from the whole membership. Or you could sort the committees by the number of juniors.
+You could pick any three of the nine students. That gives $\binom{9}{3}=9\cdot8\cdot7/6=84$. You can also sort the committees by the number of juniors they include.
 
-Try a new example with four juniors and five seniors. We want three members. If the committee has exactly one junior, choose one of the four juniors. Then choose two of the five seniors. Each junior can join any of those senior pairs, so multiply within this case.
+For a committee with exactly one junior, choose one of the four juniors and a pair of seniors. There are $\binom{5}{2}=10$ senior pairs. Each junior can join any of them, so this case gives $4\cdot10=40$ committees.
 
 | Juniors on the committee | Seniors needed | Ways to form the committee |
 |---:|---:|---:|
@@ -55,57 +62,63 @@ Try a new example with four juniors and five seniors. We want three members. If 
 | 2 | 1 | $\binom{4}{2}\binom{5}{1}=6\cdot5=30$ |
 | 3 | 0 | $\binom{4}{3}\binom{5}{0}=4\cdot1=4$ |
 
-No committee can occupy two different rows. Each has some definite number of juniors, so the rows also cover every possibility. That lets us **add across the rows**.
+A committee has exactly one junior count, so it belongs to one row. The rows cover every possibility. Multiply within each row and add across the rows.
 
 $$
 10+40+30+4=84=\binom{9}{3}.
 $$
 
-Now replace the group sizes with $m$ juniors and $n$ seniors. We need a committee of size $k$. Write $j$ for how many of its members are juniors. A choice of those juniors leaves exactly $k-j$ places for seniors. Counting all committees by these cases gives **Vandermonde’s identity**.
+Now suppose there are $m$ juniors and $n$ seniors. To fill a committee of $k$ seats with exactly $j$ juniors, choose $j$ of the $m$ juniors and $k-j$ of the $n$ seniors. The number of committees in that row is $\binom{m}{j}\binom{n}{k-j}$. Add one row for each $j$ from 0 to $k$ to get **Vandermonde's identity**.
 
 $$
 \binom{m+n}{k}=\sum_{j=0}^{k}\binom{m}{j}\binom{n}{k-j}.
 $$
 
-The large sigma means to add one product for each allowed value of $j$. A binomial coefficient is zero when you ask for more people than the group contains. That rule makes the formula work even when some rows are impossible.
+The $\sum$ sign tells you to add the row counts. If a row asks for more people than a group contains, that binomial coefficient is zero. For example, with only two juniors, the row for three juniors contributes $\binom{2}{3}\binom{5}{0}=0$.
 
-If you know only the total size and want the number of committees, the left side is quicker. If the problem requires at least one member from each year, the right side gives you a way to leave out the two single-year cases. The next time a sum of products looks intimidating, see whether each term counts one row of a table.
+Use the left side if you only need the total. The right side helps when you have a restriction. If both years must have a seat in the original example, keep the middle two rows. You get $40+30=70$ committees.
+
+The Python notebook uses three juniors and four seniors. Try rebuilding the table with those numbers. The rows should give $4+18+12+1=35$, which agrees with $\binom{7}{3}=35$.
 
 ## Partnerships · Example 1.5.4
 
-Imagine six students looking for lab partners. Everyone needs exactly one partner. The result is a set of pairs. Switching the names within a pair changes nothing. Reading the pairs in a different order also changes nothing.
+Six students need lab partners. Each person must belong to one pair. Swapping the two names in a pair changes nothing, and neither does reading the three pairs in a different order.
 
-**Line up and divide.** Arrange everyone in a line and put neighbors into pairs, working from the left. A particular partnership list can be read in $3!$ orders. Each of its three pairs can also be read forwards or backwards. For every final list, the same set of reorderings produces different lines.
+**Line everyone up.** There are $6!=720$ lines. Pair the first two students, the next two and the last two. How many lines produce a given set of pairs?
+
+The three pairs can appear in $3!=6$ orders. Within each pair either student can stand first, giving $2\cdot2\cdot2=2^3=8$ choices for each order of pairs. Each set of partnerships comes from $6\cdot8=48$ lines. Divide by 48.
 
 $$
 \frac{6!}{2^3\cdot3!}=\frac{720}{48}=15.
 $$
 
-**Give the first available student a partner.** Number the students. The smallest unused number has five possible partners. Cross both names off. The smallest remaining number has three possible partners. The last pair is forced. Multiplying gives $5\cdot3\cdot1=15$.
+**Choose partners one at a time.** Number the students. Student 1 has five possible partners. Cross both names off. The student with the smallest remaining number has three possible partners. The last two must work together, so you get $5\cdot3\cdot1=15$.
 
-Why insist on the smallest unused number? We need one fixed rule for who chooses next. If we could begin with any remaining person, several sequences of decisions would give us the same set of pairs.
+Why use the smallest remaining number? It fixes who chooses next. Given a finished list, you can retrace the choices in just one order. If any student could start, different sequences could give the same partnerships.
 
-For $2n$ distinct people and $n$ partnerships, the two methods yield
+For $2n$ distinct people forming $n$ pairs, with $n\ge1$, there are $(2n)!$ lines. Divide by $2^n$ for the swaps inside pairs and by $n!$ for the order of the pairs. With the second method, the first person has $2n-1$ choices. Each new pair removes two people, so the next count is $2n-3$, and the last is 1. Both methods count the same partnerships.
 
 $$
-\frac{(2n)!}{2^n n!}=(2n-1)(2n-3)\cdots 3\cdot1.
+\frac{(2n)!}{2^n n!}=(2n-1)(2n-3)\cdots3\cdot1.
 $$
 
-The power of two removes the swaps inside pairs. The factorial removes the choices for the order of the pairs. On the right we lose two available people after each decision. If you had labeled workstations and needed to assign each pair to one, the order of the pairs would take on meaning. You would keep the workstation assignments.
+What if each pair needs a numbered workstation? Assign the first pair in line to station 1, the second to station 2 and so on. The order of the pairs now matters. Keep the $n!$ arrangements and divide only by $2^n$. For six students at three stations that gives $720/8=90$ assignments.
 
 ## Check yourself
 
-Eight students are forming pairs. How many partnership lists can they make? How many remain if Ana and Bo must work together?
+Eight students are forming pairs. How many sets of partnerships can they make? How many remain if Ana and Bo must work together?
 
 <details>
-<summary>Compare two ways of using the same story</summary>
+<summary>Start with Ana's choice of partner</summary>
 
-With everyone free, the first student has seven choices. Each choice leaves the six-person problem, with 15 solutions. So there are $7\cdot15=105$ lists.
+Ana has seven possible partners. Each choice leaves the six-person problem with 15 solutions. That gives $7\cdot15=105$ sets of partnerships.
 
-If Ana and Bo must be partners, set their pair aside before counting. The six other students have 15 possibilities. In a uniformly chosen partnership list, the chance that Ana gets Bo is $15/105=1/7$. That agrees with the fact that Ana has seven possible partners and no reason to favor any of them.
+If Ana and Bo must work together, set that pair aside first. The other six students can form pairs in 15 ways.
+
+Suppose all 105 sets of partnerships are equally likely. Then the probability that Ana gets Bo is $15/105=1/7$. That agrees with the symmetry of Ana's seven possible partners.
 
 </details>
 
-A story proof tells you how many outcomes there are. It doesn't tell you how often a particular outcome will occur. To answer that, we need a rule for assigning probability to each event.
+The count of 105 tells you how many arrangements are possible. To turn it into a probability, we made an assumption about how the students pair up. The next lesson looks at what happens when some outcomes have more weight than others.
 
 [Chapter guide](README.md) · [← Overcounting](03-overcounting.md) · [Next · Probability beyond counting →](05-probability.md)

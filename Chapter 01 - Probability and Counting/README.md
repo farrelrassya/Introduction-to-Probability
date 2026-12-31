@@ -4,71 +4,87 @@
 
 [![Open the Python lab in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/01_Probability_and_Counting.ipynb) · [Read the notebook with outputs](01_Probability_and_Counting.ipynb)
 
-Ask two people if they share a birthday. Now ask an entire class if *any* two people share one. You might expect both questions to have similar answers. In the second experiment, every new person brings several new chances for a match.
+Pick two classmates before you ask about birthdays. If birthdays are independent and all 365 dates are equally likely, the chance they share one is 1 in 365. Ask a class of 23 whether *any* two people share a date and the chance rises above half.
 
-This chapter teaches you how to describe those chances, decide which outcomes deserve equal weight and check an answer by running the experiment in Python.
+Each of the 23 people has 22 possible partners. Since that counts each pair twice, there are $23\cdot22/2=253$ different pairs. Some classes have several matches, so adding up the chances for all those pairs would count the same class more than once. In [lesson 2](02-multiplication.md) you'll work out the probability by counting classes with *no* matches first.
 
-## Interactive edition
+## Reading the chapter in English
 
-[**Buka Chapter 1 dalam bahasa Indonesia →**](https://farrelrassya.github.io/Introduction-to-Probability/)
+Start with [From a question to a probability](01-sample-spaces.md) and follow the links at the end of each lesson. Try the questions before opening the worked answers. You can read all five lessons without running any code.
 
-[1.1](https://farrelrassya.github.io/Introduction-to-Probability/why.html) · [1.2](https://farrelrassya.github.io/Introduction-to-Probability/pebbles.html) · [1.3](https://farrelrassya.github.io/Introduction-to-Probability/naive.html) · [1.4.1](https://farrelrassya.github.io/Introduction-to-Probability/multiplication.html) · [1.4.2](https://farrelrassya.github.io/Introduction-to-Probability/overcounting.html) · [1.5](https://farrelrassya.github.io/Introduction-to-Probability/proofs.html) · [1.6](https://farrelrassya.github.io/Introduction-to-Probability/probability.html) · [1.7](https://farrelrassya.github.io/Introduction-to-Probability/recap.html) · [1.8](https://farrelrassya.github.io/Introduction-to-Probability/lab.html)
-
-## Reading guide
-
-Start with [From a question to a probability](01-sample-spaces.md). Each lesson ends with questions you can try before opening the answers. You can read the lessons without running any code.
-
-| Book section | Lesson | Question to keep in mind |
+| Book section | Lesson | Question to try |
 |---|---|---|
-| 1.1–1.3 | [01 · Sample spaces and events](01-sample-spaces.md) | What exactly counts as a success, and when is it safe to divide counts? |
-| 1.4–1.4.1 | [02 · The multiplication rule](02-multiplication.md) | How can we count a tree of choices without drawing every branch? |
-| 1.4.2 | [03 · Adjusting for overcounting](03-overcounting.md) | Do all the outcomes appear the same number of times? |
-| 1.5 | [04 · Story proofs](04-story-proofs.md) | Can two different procedures produce exactly the same set of results? |
-| 1.6–1.7 | [05 · Probability beyond counting](05-probability.md) | How do we handle unequal weights and overlapping ways to win? |
-| 1.8 | [Python lab](01_Probability_and_Counting.ipynb) | How close do repeated experiments come to the exact probabilities? |
+| 1.1–1.3 | [01 · Sample spaces and events](01-sample-spaces.md) | When can you find a probability by dividing two counts? |
+| 1.4–1.4.1 | [02 · The multiplication rule](02-multiplication.md) | How many five-card deals are possible if you record the order? |
+| 1.4.2 | [03 · Adjusting for overcounting](03-overcounting.md) | If you ignore the order, how many deals give you the same hand? |
+| 1.5 | [04 · Story proofs](04-story-proofs.md) | Does it matter whether you pick the captain or the team first? |
+| 1.6–1.7 | [05 · Probability beyond counting](05-probability.md) | How do you count a single win when several cards match? |
+| 1.8 | [Python lab](01_Probability_and_Counting.ipynb) | How close does a simulation come to the exact probability? |
 
-## A question to try before you read
+## Guided examples in Indonesian
 
-You roll two independent fair dice. A friend offers you a choice between winning on a total of 11 and winning on a total of 12. They say there is just one way to make either sum. Which would you choose?
+[**Buka Bab 1 dalam bahasa Indonesia →**](https://farrelrassya.github.io/Introduction-to-Probability/)
+
+Try the [two-dice example](https://farrelrassya.github.io/Introduction-to-Probability/naive.html) on GitHub Pages with the question below. Follow the arrows to compare totals, then choose **Atur sendiri** to set your own target.
+
+To find a formula, open [**Rumus dan penurunan**](https://farrelrassya.github.io/Introduction-to-Probability/naive.html#rumus) near the top of a lesson and choose the formula's name. Open **Dari mana rumusnya?** beneath the equation to see the derivation step by step.
+
+In [the birthday experiment](https://farrelrassya.github.io/Introduction-to-Probability/birthday-problem.html), change the class size from 22 to 23. Scroll down to see why the 23rd person has 343 dates left if everyone is to have a different birthday.
+
+| Book section | On GitHub Pages |
+|---|---|
+| 1.1 | [Weather forecasts](https://farrelrassya.github.io/Introduction-to-Probability/why.html) |
+| 1.2 | [Pebble World and coin flips](https://farrelrassya.github.io/Introduction-to-Probability/pebbles.html) |
+| 1.3 | [Equally likely outcomes](https://farrelrassya.github.io/Introduction-to-Probability/naive.html) |
+| 1.4.1 | [Choice trees and sampling](https://farrelrassya.github.io/Introduction-to-Probability/multiplication.html) |
+| 1.4.2 | [Combinations and repeated draws](https://farrelrassya.github.io/Introduction-to-Probability/overcounting.html) |
+| 1.5 | [Teams, captains and committees](https://farrelrassya.github.io/Introduction-to-Probability/proofs.html) |
+| 1.6 | [Weighted outcomes and the matching game](https://farrelrassya.github.io/Introduction-to-Probability/probability.html) |
+| 1.7 | [Chapter review](https://farrelrassya.github.io/Introduction-to-Probability/recap.html) |
+| 1.8 | [Simulations and Python](https://farrelrassya.github.io/Introduction-to-Probability/lab.html) |
+
+## Would you bet on 11 or 12?
+
+You roll two fair six-sided dice independently. Your friend offers the same prize for a total of 11 or 12, but you have to choose one before the roll. They think there's only one way to make each total. Which would you choose?
 
 <details>
-<summary>Check the argument with two different colors</summary>
+<summary>Try giving each die a color</summary>
 
-Call the first die green and the second orange. The order in each pair below follows the colors.
+Read the green die first and the orange die second. Each of the six green results goes with six orange results. That gives $6\cdot6=36$ equally likely pairs.
 
-| Total | Possible rolls | Probability |
+| Total | Possible rolls (green, orange) | Probability |
 |---|---|---|
 | 11 | (5, 6) or (6, 5) | $2/36=1/18$ |
 | 12 | (6, 6) | $1/36$ |
 
-Choose 11. The dice can exchange roles on that sum. The two sixes look exactly the same after the exchange. Your friend grouped outcomes that have different chances.
+Choose 11. Either die can show the 5 while the other shows 6. To make 12, both dice must show 6. Swapping them gives the same pair.
 
-This is why we keep labels while counting. [Lesson 03](03-overcounting.md) shows you when you can drop them safely.
+Your friend counted a 5 and a 6 as one result. [Lesson 3](03-overcounting.md) explains when it's safe to group outcomes that way.
 
 </details>
 
-## How to use the Python lab
+## Running the original Python notebook in English
 
-Open the Colab badge and choose **Runtime → Run all**. The notebook uses a CPU, NumPy and Matplotlib. You don't need a GPU, a key, a dataset or a previous notebook. A seed makes the random experiments repeatable in the same environment.
+Use the Colab badge at the top and select **Runtime → Run all**. You can also [read the saved results on GitHub](01_Probability_and_Counting.ipynb). The notebook uses NumPy and Matplotlib on a CPU. You can start here without a GPU, an API key, a dataset or an earlier notebook.
 
-The early sections turn the book's examples into small, executable checks. Section 1.8 follows the book's R examples in Python. The section keeps the original heading so you can find it alongside the book.
+The first sections check the chapter examples. Section **1.8 R** keeps the book's heading so you can follow along. You'll run those examples in Python.
 
-| If you're reading about… | In the notebook, look for… | Try changing… |
+| Topic | Notebook heading | Try this |
 |---|---|---|
-| Vectors and indexing | **Vectors** | The indices you keep. Predict the entries first. |
-| Factorials and combinations | **Factorials and binomial coefficients** | The group size while keeping the population fixed. |
-| Sampling | **Sampling and simulation** | Whether each ticket goes back into the bag. |
-| Shuffled cards | **Matching problem simulation** | The deck size. Check a tiny deck by listing its orders. |
-| Shared birthdays | **Birthday problem calculation and simulation** | The room size or the number of trials. Change one at a time. |
+| Vectors and indexing | **Vectors** | Change the indices. Predict which entries you'll keep. |
+| Factorials and combinations | **Factorials and binomial coefficients** | Change the group size and keep the population fixed. |
+| Sampling | **Sampling and simulation** | Put each ticket back after you draw it, then try keeping it out. |
+| Shuffled cards | **Matching problem simulation** | Use a deck small enough to list all the orders by hand. |
+| Shared birthdays | **Birthday problem calculation and simulation** | Change the room size or the number of trials, one at a time. |
 
-**One result worth investigating.** The lab's starting seed gives a birthday match in 4,994 of 10,000 rooms. That's 49.94%. The exact chance for a room of 23 is about 50.73%. The two answers fall on opposite sides of half. A simulation estimates a probability. The exact calculation decides which room size first crosses the threshold.
+In **From one room to many**, the saved run found a match in 4,994 of 10,000 rooms of 23 people. That's 49.94%, just below half. The exact probability rounds to 50.73%, just above half. A simulation can land on either side, so use the formula to find the first room size that crosses 50%.
 
-Try a different seed. Which numbers change? Which ones must stay the same? If an exact answer moves when only the seed changes, trace where a random draw entered the calculation.
+The seed in **Setup** lets you repeat the random draws in the same environment. Change `SEED` from `110` to `111` and run the notebook again. Which results moved? If an exact answer changed too, check where a random draw entered the calculation.
 
-## What comes next
+## Next chapter
 
-Imagine that you learn the first two cards in a shuffled deck missed their positions. How should this change your estimate of a later match? Chapter 2 studies how to use information like that through conditional probability.
+Suppose you turn over the first two cards in the matching game and both miss. How does that change the chance of a match later in the deck? [Chapter 2](../Chapter%2002%20-%20Conditional%20Probability/README.md) uses conditional probability to answer questions like this.
 
 ---
 
-The examples and numbered figures follow Chapter 1 of *Introduction to Probability* by Joseph K. Blitzstein and Jessica Hwang. The practice questions and Python experiments are designed for this guide.
+The examples and numbered figures follow Chapter 1 of *Introduction to Probability* by Joseph K. Blitzstein and Jessica Hwang. This guide adds practice questions and Python experiments.

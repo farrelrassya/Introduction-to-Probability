@@ -2,133 +2,155 @@
 
 # When outcomes have different chances
 
-In the first lesson, the center pebble belonged to both A and B. Imagine making that pebble twice as heavy as each of the others. The outlines don't move. The sets don't change. Should the probability of drawing the center pebble stay the same?
-
-This lesson gives you a way to handle unequal chances and a way to count a win even when several things can make you win at once.
+In the first lesson you had a $1/9$ chance of drawing the center pebble. Suppose you double its weight and leave the other eight alone. You still have nine pebbles, and the center still belongs to both $A$ and $B$. What's your chance of drawing it now?
 
 ## 1.6 Non-naive definition of probability
 
-### Replace the count with a share of the mass
+### From pebble counts to probability mass
 
-Use the nine pebbles from [the first lesson](01-sample-spaces.md). Label them across each row, starting at the top left. In this example every pebble has one unit of mass except the center pebble, which has two. That makes ten units altogether.
+Use the bag from [the first lesson](01-sample-spaces.md). Number the pebbles across each row from the top left. Each pebble has one unit of mass except the center pebble, 5, which has two. The total mass is $8\cdot1+2=10$ units.
 
-| Part of the bag | Labels | Units of mass | Chance of landing there |
+In this model a pebble's chance of coming out is its share of the total mass. Pebble 5 now has probability $2/10=1/5$. Each of the others has probability $1/10$.
+
+| Part of the bag | Labels | Units of mass | Probability |
 |---|---|---:|---:|
-| A alone | 1, 2, 3, 4 | 4 | $4/10$ |
-| Both A and B | 5 | 2 | $2/10$ |
-| B alone | 6, 8, 9 | 3 | $3/10$ |
+| $A$ alone | 1, 2, 3, 4 | 4 | $4/10$ |
+| Both $A$ and $B$ | 5 | 2 | $2/10$ |
+| $B$ alone | 6, 8, 9 | 3 | $3/10$ |
 | Neither | 7 | 1 | $1/10$ |
 
-The rows form a **partition**. Each pebble belongs to one row. To find the chance of A, add the first two rows. They carry six units, so $P(A)=6/10=3/5$. Simply dividing the number of pebbles in A by the number in the bag would give $5/9$. That calculation describes the equal-mass bag we started with.
+Each pebble appears in one row, so the rows form a **partition**. To find the chance of $A$, take the first two rows. They hold five pebbles with six units of mass between them.
 
-The change is subtle. You can still use counting if you make ten equally likely tickets, put the center pebble's label on two of them, and put each other label on one. The tickets are equally likely. The labels you read from those tickets have different chances. This trick is useful for simple weights, but we want rules that also work when no finite pile of tickets can represent the model exactly.
+$$
+P(A)=\frac{4+2}{10}=\frac{3}{5}.
+$$
 
-### What a probability function has to do
+Dividing the pebble counts would give $5/9$, the answer for the original bag.
 
-A **probability function** $P$ accepts an event and assigns it a real number between zero and one, inclusive. The event is a set. Its probability is a number. You can take the union of two sets, and you can add two numbers. The next rules tell you when those two operations describe the same calculation.
+For a finite bag, let $w_s$ be the weight of pebble $s$. Assume the weights are nonnegative and at least one is positive. Add the weights of the pebbles inside $A$, then divide by the total weight of the bag.
 
-An **axiom** is a rule we take as a starting point. For this chapter a probability space consists of a sample space $S$ together with a function $P$ on its events satisfying two axioms.
+$$
+P(A)=\frac{\sum_{s\in A}w_s}{\sum_{s\in S}w_s}.
+$$
 
-**First, give the impossible event no mass and the whole sample space all the mass.**
+The symbol $\sum$ means to add one weight for each label in the indicated set. If every weight is 1, the two sums count the pebbles and we recover the naive definition.
+
+You could model the new bag with ten equally likely tickets. Write 5 on two tickets and each other label on one ticket. If you draw one ticket, you have two ways to see a 5. This works for weights you can represent with a finite pile of tickets. The rules below also cover probabilities you can't represent that way.
+
+### What a probability function does
+
+An event is a set of outcomes. A **probability function** $P$ assigns a number between 0 and 1, inclusive, to each event. For example, $A\cap B$ is the set $\lbrace5\rbrace$, and $P(A\cap B)$ is the number $1/5$.
+
+An **axiom** is a rule we use as a starting point. A probability space specifies the sample space $S$, the events we're considering and a probability function $P$. In this chapter we use two axioms, with $0\le P(A)\le1$ already part of the definition.
+
+**1. The impossible event has probability 0 and the whole sample space has probability 1.**
 
 $$
 P(\varnothing)=0,\qquad P(S)=1.
 $$
 
-The symbol $\varnothing$ means the empty set. It has no possible outcomes. The sample space includes every outcome the experiment can produce.
+No outcome belongs to the empty set $\varnothing$. Every possible outcome belongs to $S$.
 
-**Second, add the chances of events that cannot occur together.** Suppose the events $A_1,A_2,\ldots$ are pairwise disjoint. That means no outcome belongs to two different events on the list. Then
+**2. Add the probabilities of events that can't happen together.** Suppose $A_1,A_2,\ldots$ are pairwise disjoint. That means no outcome belongs to two different events on the list. Then
 
 $$
-P\left(\bigcup_{j=1}^{\infty} A_j\right)=
-\sum_{j=1}^{\infty} P(A_j).
+P\left(\bigcup_{j=1}^{\infty}A_j\right)
+=\sum_{j=1}^{\infty}P(A_j).
 $$
 
-The big union on the left asks whether at least one listed event occurred. The sum on the right adds their individual probabilities. The index $j$ runs down the list. You can use the same rule for a finite list by filling the remaining positions with empty events. This rule is called **countable additivity**.
+The union on the left means at least one of the events occurs. On the right, the index $j$ runs down the list as you add their probabilities. This rule is **countable additivity**. It covers finite lists too. Fill any remaining places with empty events, each with probability 0.
 
-Why require disjointness? In the bag, adding the masses of A and B directly gives eleven units, even though the entire bag contains only ten. The center pebble made two appearances in that sum. Add the separate rows of the table instead, and no mass is repeated.
+Try adding the masses of $A$ and $B$ in the table. You get $6+5=11$ units in a bag with only ten. Both counts included pebble 5. The four rows have no overlap, so you can add $4+2+3+1=10$ without repeating any mass.
 
 ### Beyond a finite bag
 
-Imagine a numbered list of possible outcomes. Put half the total mass on the first, half of what remains on the second, and keep going. The first three outcomes carry $1/2+1/4+1/8=7/8$. The unassigned mass after $m$ steps is $1/2^m$. As the list grows, that remainder approaches zero. The whole list therefore has mass one.
+Flip a fair coin independently until the first head. You could see `H` on your first flip, `TH` on the first two flips or `TTH` on the first three. Each successive outcome has half the probability of the previous one. The first three probabilities add to
 
-Could you use the same positive mass for *every* outcome on an infinite list? Take enough outcomes and you would exceed one. Using zero for each outcome would give zero for the entire list by countable additivity. These two failures explain why counting equally weighted pebbles cannot handle this experiment.
+$$
+\frac{1}{2}+\frac{1}{4}+\frac{1}{8}=\frac{7}{8}.
+$$
 
-For a point chosen uniformly on a sheet of paper, picture a thin layer of material spread evenly over the surface. A region covering half the sheet receives half the mass. A single point has zero area even though the experiment returns a point somewhere. The axiom above adds a finite or countably infinite list of events. It doesn't instruct you to sum over every point of a continuous region.
+The remaining $1/8$ is the probability of starting with `TTT`. Each additional flip halves the chance of getting only tails. After $m$ flips, the chance of still waiting for a head is $1/2^m$. The chance of seeing a head by then is $1-1/2^m$. As $m$ grows, the remainder tends to zero, so the probabilities on this infinite list add up to 1.
 
-### Two ways to read the number
+Could you give every outcome on a countably infinite list the same probability? Any positive value would eventually put the sum above 1. For instance, a probability of $1/100$ each would give the first 101 outcomes a total of $101/100$. If each outcome had probability 0, countable additivity would give the whole list probability 0.
 
-A **frequentist** interpretation connects probability to the proportion of repetitions on which an event occurs under the same conditions. Imagine tossing the same fair coin again and again. The claim that heads has probability one half describes what fraction of flips you expect to see come up heads over a long run. It doesn't promise a perfectly balanced short run.
+Now choose a point uniformly on a sheet of paper. Imagine spreading a thin layer of material evenly over the sheet. A region covering half the sheet has half the mass. Any single point has zero area and probability 0, even though you do pick a point. The points on the sheet form an uncountable set. Countable additivity covers lists of events, so it doesn't tell you to add the probabilities of all those individual points.
 
-A **Bayesian** interpretation expresses how strongly the information you have supports a proposition. You could assign a chance to a particular candidate winning tomorrow's election, even though you can't repeat that very election under identical conditions. New information could change the assessment.
+### Two ways to interpret a probability
 
-The axioms don't pick an interpretation for you. The following arguments depend on the rules for combining events, so you can use them under either reading.
+A **frequentist** interpretation connects probability to the fraction of times an event occurs in repeated trials under the same conditions. For a fair coin tossed independently, a probability of $1/2$ for heads describes the long-run fraction of heads. You could still see seven heads in ten flips.
+
+A **Bayesian** interpretation expresses how strongly the available information supports a proposition. You might assign a probability to a candidate winning tomorrow's election, even though you can't repeat that election under identical conditions. A new poll could change your assessment.
+
+Both interpretations use the same rules for combining events.
 
 ### Three consequences of the axioms
 
-#### 1. Find the chance of the opposite event
+#### 1. The complement rule
 
-Every draw lands in $A$ or in its complement $A^c$. These events are disjoint and cover the bag. Add their probabilities and use the first axiom.
+Every outcome belongs to $A$ or its complement $A^c$. The two sets are disjoint and together cover $S$, so
 
 $$
 P(A)+P(A^c)=P(S)=1.
 $$
 
-Subtract the probability of the event to obtain
+Subtract $P(A)$ from both sides.
 
 $$
 P(A^c)=1-P(A).
 $$
 
-In the weighted example, A has six of the ten units. The remaining four units lie outside it. The shortcut that helped us count birthday matches works even with unequal chances. What changes is the calculation of the chance of *no* match.
+For the weighted bag, $P(A^c)=1-6/10=4/10$. You can check by adding the last two rows of the table. The same rule lets you subtract the chance of *no* birthday match from 1 even when dates have different probabilities. You'd need to recalculate the chance of no match under the new calendar.
 
-#### 2. A more restrictive event cannot be more likely
+#### 2. A more restrictive event can't be more likely
 
-Suppose $A\subseteq B$. For this argument, imagine a small circle entirely inside a larger circle. Split the larger circle into the inside of the small one and the ring that remains. The ring is $B\cap A^c$. Those parts are disjoint, so
+Suppose $A\subseteq B$. Picture a small circle inside a larger one. The larger circle consists of $A$ and the part of $B$ outside $A$, which we write as $B\cap A^c$. Those parts are disjoint, so
 
 $$
 P(B)=P(A)+P(B\cap A^c)\ge P(A).
 $$
 
-The inequality follows because the extra part has nonnegative probability. This property is called **monotonicity**. For a card draw, “ace of hearts” implies “heart.” The other hearts supply the extra probability. The inequality is strict only if the extra part has positive probability.
+The extra part has a nonnegative probability. This property is **monotonicity**. The inequality is strict exactly when the extra part has positive probability.
 
-#### 3. Correct for the shared part
+For example, draw a card from a well-shuffled 52-card deck. Let $A$ mean the ace of hearts and $B$ any heart. The ace of hearts has probability $1/52$. The twelve other hearts contribute $12/52$, giving $P(B)=13/52=1/4$.
 
-Now let the events overlap. To find the probability of their union, take all of A and add just the part of B outside A. The two contributions are disjoint.
+#### 3. The addition rule for overlapping events
+
+Return to the original outlines in the weighted bag. To get $A\cup B$, take all of $A$ and add only the part of $B$ outside $A$. These pieces are disjoint.
 
 $$
 P(A\cup B)=P(A)+P(B\cap A^c).
 $$
 
-How do we find the second quantity from information we already have? Split B at the boundary of A. Each outcome in B lies either inside A or outside it, which gives
+To find the second term, split $B$ into the part it shares with $A$ and the part it doesn't.
 
 $$
 P(B)=P(A\cap B)+P(B\cap A^c).
 $$
 
-Solve the second equality for the part outside A and put it into the first. The result is the **addition rule** for two events.
+Subtract the shared part to get $P(B\cap A^c)=P(B)-P(A\cap B)$. Substitute this into the first equation. This gives the **addition rule**.
 
 $$
 P(A\cup B)=P(A)+P(B)-P(A\cap B).
 $$
 
-Try it with the weighted bag. A carries six units and B carries five. The two shared units must be removed once.
+In the bag, $A$ has six units and $B$ has five. Adding them counts the center pebble twice. Remove one copy of its two units.
 
 $$
 P(A\cup B)=\frac{6}{10}+\frac{5}{10}-\frac{2}{10}=\frac{9}{10}.
 $$
 
-Look at the last row of the table. It gives another check. The one unit outside both events accounts for exactly the missing tenth.
+You can check the result against the last row of the table. Only pebble 7 lies outside both outlines, and it has the missing tenth.
 
-### Inclusion–exclusion for three events
+### Inclusion–exclusion for three or more events
 
-Add a third event C. Picture three overlapping circles. Choose an outcome in the very center and follow how often you count it.
+Add an event $C$. For an outcome that belongs to all three events, follow its contribution to the sum.
 
-- Adding the three individual probabilities uses its mass three times.
-- Subtracting every pairwise overlap takes its mass away three times. At this point you've lost it completely.
-- Adding the triple overlap restores its mass once.
+1. Adding $P(A)$, $P(B)$ and $P(C)$ counts it three times.
+2. Subtracting the three pairwise overlaps removes all three copies.
+3. Adding the triple overlap puts back one copy.
 
-An outcome in exactly two events gets counted twice and subtracted once. An outcome in just one event is already correct after the first step. That's why **inclusion–exclusion** alternates between adding and subtracting.
+An outcome in exactly two events gets counted twice and subtracted once. An outcome in just one event contributes once from the start. This gives **inclusion–exclusion** for three events.
 
 ```math
 \begin{aligned}
@@ -139,9 +161,13 @@ P(A\cup B\cup C)
 \end{aligned}
 ```
 
-For a concrete check, make a third event in the weighted bag that contains **only the center pebble**. It lies in both existing events, so the union should stay exactly the same. Adding C puts in two units. Subtracting the two new pair intersections removes four units. Restoring the triple overlap puts two back. The net change is zero.
+Try $C=\lbrace5\rbrace$ in the weighted bag. Since 5 already belongs to both $A$ and $B$, adding $C$ should leave the union unchanged. The new event adds two units. The two new pairwise intersections remove two units each. The triple intersection restores two.
 
-For $n$ events, add the singles, subtract all distinct pairs, add all distinct triples and continue through the intersection of the entire list.
+$$
+P(A\cup B\cup C)=\frac{9+2-2-2+2}{10}=\frac{9}{10}.
+$$
+
+For $n$ events, add the individual probabilities, subtract the pairwise intersections, add the triple intersections and keep alternating until you've used the intersection of all $n$ events.
 
 ```math
 \begin{aligned}
@@ -153,17 +179,25 @@ P\left(\bigcup_{i=1}^{n} A_i\right)
 \end{aligned}
 ```
 
-The indices $i,j,k$ identify events. The condition $i \lt j$ keeps each pair once, and the same idea keeps each triple once. The last sign is positive for an odd number of events and negative for an even number.
+The indices $i,j,k$ label events from 1 to $n$. Requiring $i\lt j$ counts each pair once, and $i\lt j\lt k$ does the same for triples. Stop at the term for your number of events. The last sign is positive for odd $n$ and negative for even $n$.
 
-This can be a long calculation. First ask whether the complement is easier. Then ask whether different intersections of the same size have the same probability. The next example shows why symmetry can save so much work.
+Why do the signs work for any number of events? Suppose an outcome belongs to exactly $m\ge1$ of them. Of those $m$ events, you can choose two in $\binom{m}{2}$ ways, three in $\binom{m}{3}$ ways and so on. In the alternating sum the outcome counts
 
-## De Montmort’s matching problem · Example 1.6.4
+$$
+\sum_{r=1}^{m}(-1)^{r+1}\binom{m}{r}
+$$
 
-The chapter traces this game to a question Pierre Rémond de Montmort posed in 1708. Write the numbers from one through $n$ on separate cards. Shuffle so that every order has the same chance. Turn the cards over while calling the positions aloud. You win as soon as a label agrees with the position you call.
+times. The binomial theorem gives $(1-1)^m=\sum_{r=0}^{m}(-1)^r\binom{m}{r}=0$. The term with $r=0$ is 1, so the rest sum to $-1$. Reversing their signs gives 1, exactly the contribution we want. Outcomes outside the union contribute zero.
 
-### Play with a tiny deck
+Before you calculate all the intersections, see if you can count the complement more easily. If intersections of the same size have the same probability, you can also group them, as in the next game.
 
-For three cards, every possible order fits in a small table. Compare each row with the reference order `1 2 3`.
+## De Montmort's matching problem · Example 1.6.4
+
+In 1708 Pierre Rémond de Montmort posed a question about a matching game. Number $n$ cards from 1 to $n$ and shuffle them so that every order is equally likely. Turn them over one at a time while calling out the positions. You win if any card agrees with the position you call. How often do you win?
+
+### Play with three cards
+
+Compare each shuffle with the order `1 2 3`.
 
 | Order | Matching positions | Result |
 |---|---|---|
@@ -174,29 +208,31 @@ For three cards, every possible order fits in a small table. Compare each row wi
 | `3 1 2` | None | Lose |
 | `3 2 1` | Second | Win |
 
-Four of the six shuffles win. That gives $4/6=2/3$. An order with no matches is called a **derangement**. Notice the top row. It contains three matches but contributes one win. Any calculation that counts it three times is answering a different question.
+Four of the six shuffles win, so the probability is $4/6=2/3$. An order with no matches is a **derangement**. There are two here.
 
-Is it possible to match exactly two positions in this table? Once two cards are in their proper places the last card has nowhere else to go. It must also match. This is a warning against treating the position tests as unrelated coin flips.
+The top row has three matching positions and earns one win. And no row has exactly two matches. Once you place two cards in their own positions, the third must go in its own position too. Knowing which cards match can change the chance of another match.
 
-### Look at one position, then at several
+### Fix one position, then several
 
-Let $A_i$ mean that card $i$ appears at position $i$. The win event is the union of these events. There are $n!$ equally likely orders. For one particular match, fix its card and arrange all the remaining cards freely. That gives
+Let $A_i$ mean that card $i$ appears at position $i$. The event of winning is $A_1\cup\cdots\cup A_n$.
+
+There are $n!$ equally likely orders. Fix card $i$ at position $i$ and you can arrange the remaining cards in $(n-1)!$ ways. Since $n!=n(n-1)!$,
 
 $$
 P(A_i)=\frac{(n-1)!}{n!}=\frac{1}{n}.
 $$
 
-You could also see this by symmetry. The card is equally likely to occupy any position. For two specified matches at distinct positions, fix two cards. That leaves two fewer cards to arrange.
+This agrees with symmetry. Card $i$ has the same chance of occupying any of the $n$ positions. For two specified positions $i\ne j$, fix both cards and arrange the other $n-2$.
 
 $$
 P(A_i\cap A_j)=\frac{(n-2)!}{n!}=\frac{1}{n(n-1)}.
 $$
 
-For three specified matches, the numerator becomes $(n-3)!$. The pattern continues. If you insist on $r$ particular matches, you can still permute the $n-r$ remaining cards freely. Other matches are allowed. This is a count of orders with *at least those specified matches*.
+Three specified matches leave $(n-3)!$ arrangements. For any $r$ specified positions, with $1\le r\le n$, you can arrange the remaining $n-r$ cards in $(n-r)!$ ways. This allows extra matches. For example, fixing cards 1 and 2 in the three-card game includes the all-matching row.
 
 ### Combine the overlaps
 
-There are $\binom{n}{r}$ ways to choose the positions to fix. Every such choice leaves the same number of arrangements. The total contribution at that stage, before choosing the sign, is
+There are $\binom{n}{r}$ ways to choose $r$ positions. Each choice gives an intersection with probability $(n-r)!/n!$. Multiply to add up all intersections of that size, before applying the sign.
 
 $$
 \binom{n}{r}\frac{(n-r)!}{n!}
@@ -204,60 +240,81 @@ $$
 =\frac{1}{r!}.
 $$
 
-This cancellation is the payoff for using symmetry. Instead of visiting each group of positions separately, we need one number for each group size. Apply the alternating signs and we get the exact probability of winning.
+The factors $n!$ and $(n-r)!$ cancel. For instance, in a four-card deck there are six pairs of positions and each pair matches with probability $1/12$. Together they contribute $6/12=1/2=1/2!$, which we subtract.
+
+Apply the alternating signs from inclusion–exclusion. For a deck of $n$ cards, the exact probability is
 
 $$
 P(\text{win})=\sum_{r=1}^{n}\frac{(-1)^{r+1}}{r!}
 =1-\frac{1}{2!}+\frac{1}{3!}-\cdots+\frac{(-1)^{n+1}}{n!}.
 $$
 
-For the small deck the sum stops after the third term. It gives $1-1/2+1/6=2/3$, the same answer as the table. For four cards we subtract one more term. That gives $2/3-1/24=5/8$, the fraction the Python lab finds by listing all the shuffles.
+For three cards, stop at $1-1/2+1/6=2/3$. That agrees with the table. For four cards, subtract one more term. You get $2/3-1/24=15/24=5/8$. The Python lab checks this by listing all 24 shuffles.
 
-### Why doesn't the chance approach certainty?
+### Why doesn't a large deck make winning certain?
 
-A larger deck offers more positions to match. At the same time the chance at any single position shrinks. The sum of the individual chances stays at one. It counts a shuffle once for *each* match, so it cannot by itself tell you the probability of a win.
+A bigger deck gives you more positions to match, and each position has a smaller chance of matching. The individual probabilities add up to $n\cdot(1/n)=1$ for every deck size. That sum counts a shuffle once for each match, even though a shuffle with several matches earns just one win.
 
-The correction terms explain where the probability settles. Each new term has a factorial in the denominator, so the changes get small very quickly. Compare the expression above with the following series for the reciprocal of $e$, the base of natural logarithms.
+Each new correction is the previous one divided by the next integer, with the sign reversed. Going from four cards to five adds just $1/5!=1/120$. To see where the probability settles, compare the winning sum with the series for $1/e$, where $e$ is the base of natural logarithms.
 
 $$
 e^{-1}=1-\frac{1}{1!}+\frac{1}{2!}-\frac{1}{3!}+\cdots.
 $$
 
-Subtract that series from one. What remains is the winning sum continued indefinitely. The probability therefore approaches $1-1/e$, about 0.6321. The finite sum is the exact answer for a given deck. The limit is a convenient approximation for a large deck.
+Subtract this series from 1. The first 1 cancels and each remaining sign reverses. You get the winning sum continued indefinitely, so
+
+$$
+\lim_{n\to\infty}P(\text{win with }n\text{ cards})=1-\frac{1}{e}\approx0.6321.
+$$
+
+The finite sum gives the exact answer for a particular deck. For a large deck, about 63.21% is a close approximation.
 
 ## 1.7 Recap
 
 <p align="center"><img src="https://raw.githubusercontent.com/farrelrassya/Introduction-to-Probability/main/Figure/01.%20chapter%2001/figure%201.7.png" width="1064" alt="An arrow labeled P connects descriptions of events to their probabilities, including the complement and union rules."></p>
 
-<p align="center"><em>Start with a description on the left. Apply the probability rule to reach a number on the right.</em></p>
+<p align="center"><em>Read each row from the event on the left to its probability on the right.</em></p>
 
-The note on the left of the diagram (figure 1.7) stands for the question you ask about the outcome. The calculator on the right stands for the number you assign. The arrow between them applies the probability function. The 3.14 on the calculator is decoration. A probability can never exceed one.
+In figure 1.7 the note on the left stands for a question about the outcome. The arrow applies $P$ and the calculator stands for the resulting number. The 3.14 on the display is decoration. A probability can't exceed 1.
 
-Follow the rows with the matching game in mind. Take A to mean a match in the first position and B a match in the second. The first row asks for $P(A)$ whether or not B also happens. The next gives the chance that the first card misses. The intersection asks for both matches. The union accepts either match and subtracts the shared cases once. Finally, some order must appear, so the whole sample space gets probability one.
+Try the rows with the three-card game. Let $A$ mean a match in position 1 and $B$ a match in position 2.
 
-Here is a practical order for solving a new question.
+| Event | Probability | How to check it in the table |
+|---|---|---|
+| $A$, whether or not $B$ occurs | $P(A)=2/6=1/3$ | Two rows start with 1. |
+| The first card misses | $P(A^c)=1-1/3=2/3$ | Four rows start with 2 or 3. |
+| Both match | $P(A\cap B)=1/6$ | Only `1 2 3` qualifies. |
+| At least one of the first two matches | $P(A\cup B)=2/6+2/6-1/6=3/6$ | Count the all-matching row once. |
+| Some order appears | $P(S)=1$ | All six rows qualify. |
 
-1. **Name one outcome.** Write down what information you need to keep. Label objects before you decide which distinctions can safely be removed.
-2. **Define the event.** Translate “at least one,” “both,” or “neither” into a test. Try its complement if the test creates many overlapping cases.
-3. **Check equal chances.** Symmetry or the sampling design may justify counting. Otherwise add the appropriate probability masses.
-4. **Choose a counting method.** Multiply along a path, add disjoint alternatives, or divide out a known repetition factor. When overlaps vary, check whether inclusion–exclusion simplifies.
-5. **Test a small case.** List all the outcomes or simulate the experiment. Check that you scored the event once per trial.
+For a new problem, try these questions in order.
+
+1. What does one outcome look like? Label the objects and write down a complete result.
+2. Which outcomes count as a success? Translate words like “at least one,” “both” or “neither.” Consider the complement if the successful cases overlap.
+3. Do the outcomes have equal chances? Check the symmetry or the sampling method. For unequal chances, add the relevant probability masses.
+4. How can you count the results? Multiply along a tree with equal numbers of choices at each stage, add disjoint cases or divide by a known repetition factor. For overlapping cases, try inclusion–exclusion.
+5. Can you check a small case? List all the outcomes or simulate the experiment. Make sure a trial with several matches earns just one win if that's the rule.
 
 ### Check yourself
 
-A game pays a single point if either of the first two cards in a shuffled four-card deck matches its own position. How often do you earn a point?
+Shuffle four numbered cards so that every order is equally likely. You earn one point if at least one of the first two cards matches its own position. You still earn just one point if both match. How often do you score?
 
 <details>
 <summary>Work through the overlap</summary>
 
-Each position matches with probability $1/4$. To match both, fix the first two cards and let the others trade places freely. There are two favorable orders among 24. The intersection therefore has probability $1/12$.
+Each of the first two positions matches with probability $1/4$. For both to match, fix the first two cards. The last two can go in either order, so the intersection has probability $2!/4!=2/24=1/12$.
 
-This gives $P(A_1\cup A_2)=\frac{1}{4}+\frac{1}{4}-\frac{1}{12}=\frac{5}{12}$.
+Add the chances for the two positions and subtract the shared cases once.
 
-A point is less likely than when the whole deck counts. The restricted win event is a subset of the full win event, exactly as monotonicity predicts.
+$$
+P(A_1\cup A_2)=\frac{1}{4}+\frac{1}{4}-\frac{1}{12}
+=\frac{3+3-1}{12}=\frac{5}{12}.
+$$
+
+That's 10 of 24 shuffles. If all four positions counted, 15 shuffles would win. Every shuffle that wins the restricted game also wins the full game. By monotonicity the restricted game can't have a higher chance of winning.
 
 </details>
 
-The [Python lab](01_Probability_and_Counting.ipynb) now lets you run this reasoning at a scale where exhaustive lists become impractical. Start with the small deck. Only after you understand what earns a win should you increase the deck size.
+In the [Python lab](01_Probability_and_Counting.ipynb), start with four cards and check that the full game gives 15 wins in 24 shuffles. Then try a larger deck and compare the simulated fraction of wins with the exact sum.
 
 [Chapter guide](README.md) · [← Story proofs](04-story-proofs.md) · [Python lab →](01_Probability_and_Counting.ipynb)
