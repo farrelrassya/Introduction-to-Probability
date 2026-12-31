@@ -8,6 +8,14 @@ You choose a door. The host opens a different one and shows you a goat. Two door
 
 It matters whether the host knew where the car was. It also matters which doors he was allowed to open. This chapter teaches you to reconstruct how a clue was generated, keep the possibilities that fit it and work out how much weight each should receive.
 
+## Interactive edition
+
+[**Buka Chapter 2 dalam bahasa Indonesia →**](https://farrelrassya.github.io/Introduction-to-Probability/chapter-02.html)
+
+Play Monty Hall, follow the same piece of evidence through Bayes’ rule, and test your reasoning with two questions per lesson. Progress is saved in your browser when local storage is available.
+
+[2.1](https://farrelrassya.github.io/Introduction-to-Probability/conditioning.html) · [2.2](https://farrelrassya.github.io/Introduction-to-Probability/conditional-probability.html) · [2.3](https://farrelrassya.github.io/Introduction-to-Probability/bayes.html) · [2.4](https://farrelrassya.github.io/Introduction-to-Probability/evidence.html) · [2.5](https://farrelrassya.github.io/Introduction-to-Probability/independence.html) · [2.6](https://farrelrassya.github.io/Introduction-to-Probability/updating.html) · [2.7.1](https://farrelrassya.github.io/Introduction-to-Probability/monty-hall.html) · [2.7.2](https://farrelrassya.github.io/Introduction-to-Probability/first-step.html) · [2.8](https://farrelrassya.github.io/Introduction-to-Probability/paradoxes.html) · [2.9](https://farrelrassya.github.io/Introduction-to-Probability/recap-02.html) · [2.10](https://farrelrassya.github.io/Introduction-to-Probability/lab-02.html)
+
 ## Reading guide
 
 Start with [How evidence changes a probability](01-conditioning.md). Each lesson works through the mathematics and ends with two practice questions. Try each one before opening its answer. You can read all six lessons without Python.
