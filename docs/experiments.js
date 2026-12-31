@@ -170,7 +170,7 @@ function die(n,second=false){
 }
 labs.roll=root=>{
   let n=0,hist=Array(11).fill(0)
-  root.innerHTML=`<div class="minihead"><b>Dua dadu adil</b><span id="total"></span></div><div class="pair"></div><div class="hist"></div><div class="legend"><span>Garis tipis = peluang eksak</span><span>Batang = frekuensi</span></div><div class="btns">${button('one','Lempar sekali')}${button('many','+100 kali','')}${button('clear','Ulang','')}</div><p class="noteRoll"></p>`
+  root.innerHTML=`<div class="minihead"><b>Dua dadu seimbang</b><span id="total"></span></div><div class="pair"></div><div class="hist"></div><div class="legend"><span>Garis tipis = peluang eksak</span><span>Batang = frekuensi</span></div><div class="btns">${button('one','Lempar sekali')}${button('many','+100 kali','')}${button('clear','Ulang','')}</div><p class="noteRoll"></p>`
   function show(a,b){
     $('#total',root).textContent=number(n)+' lemparan'
     $('.pair',root).innerHTML=`${die(a)}<span>+</span>${die(b,true)}<span>=</span><strong>${a+b}</strong>`
@@ -238,14 +238,14 @@ function pebbleLab(root,weighted){
       const mass=selected.length+(selected.includes(5)?w-1:0)
       const inSet=inA(active)?(inB(active)?'A dan B':'A saja'):(inB(active)?'B saja':'di luar A dan B')
       return [pebbleBoard(selected,w,active)+`<div class="readout">${label} = {${selected.join(', ')}}</div>`+metrics(['Peluang',mass+' / '+(8+w),pct(mass/(8+w))],['Kerikil '+active,inSet,selected.includes(active)?'Terpilih':'Di luar kejadian']),
-       weighted?`Kerikil ${active} punya ${active===5?w:1} tiket dari ${w+8}. <b>P(A) = ${w+4}/${8+w}</b> dan <b>P(B) = ${w+3}/${8+w}</b>. Nomor 5 termasuk keduanya.`:note+' Bagian berwarna hijau tua adalah hasilnya. Setiap kerikil sama mungkin di sini.']
+       weighted?`Kerikil ${active} punya ${active===5?w:1} tiket dari ${w+8}. <b>P(A) = ${w+4}/${8+w}</b> dan <b>P(B) = ${w+3}/${8+w}</b>. Nomor 5 termasuk keduanya.`:note+' Hijau tua menandai kerikil yang sesuai. Semua kerikil punya peluang yang sama untuk terambil.']
     })
 }
 labs.pebbles=root=>pebbleLab(root,false)
 labs.mass=root=>pebbleLab(root,true)
 labs.coins=root=>{
   let flips=[...'HHHTHHTTHT']
-  setup(root,button('random','Lempar semua')+button('tails','Semua tails',''),(_,act)=>{
+  setup(root,button('random','Lempar semua')+button('tails','Semua T',''),(_,act)=>{
     if(act==='random')flips=seq(10,()=>randomInt(2)?'H':'T')
     if(act==='tails')flips=Array(10).fill('T')
     if(act.startsWith('f')){let i=+act.slice(1);flips[i]=flips[i]==='H'?'T':'H'}
@@ -321,9 +321,9 @@ function countLab(root,all){
     let picks=keys.slice(page*12,page*12+12).map(x=>`<button data-act="pick${x}" aria-pressed="${x===picked}">${x}</button>`).join('')
     const rows=groups.get(picked)
     const paged=keys.length>12?`<div class="pages"><button aria-label="Sebelumnya" data-act="prev" ${page?'':'disabled'}>←</button>${page+1} / ${Math.ceil(keys.length/12)}<button aria-label="Berikutnya" data-act="next" ${(page+1)*12<keys.length?'':'disabled'}>→</button></div>`:''
-    const how=!total?'':order?repeat?'Setiap langkah punya '+n+' pilihan.':'Pilihan makin sedikit tiap kali satu label diambil.':repeat?'Untuk '+k+' benda dan '+n+' jenis, sisipkan '+(n-1)+' pemisah. Jadi ada '+k+' + '+(n-1)+' = '+(n+k-1)+' tempat. Pilih '+k+' untuk benda.':'C('+n+', '+k+') dibaca “pilih '+k+' dari '+n+' tanpa memperhatikan urutan”.'
+    const how=!total?'':order?repeat?'Setiap langkah punya '+n+' pilihan.':'Setiap kali kita memilih, pilihan yang tersisa berkurang satu.':repeat?'Untuk '+k+' benda dan '+n+' jenis, sisipkan '+(n-1)+' pemisah. Jadi ada '+k+' + '+(n-1)+' = '+(n+k-1)+' tempat. Pilih '+k+' untuk benda.':'C('+n+', '+k+') dibaca “pilih '+k+' dari '+n+' tanpa memperhatikan urutan”.'
     return [metric('Banyak hasil berbeda',total?number(groups.size):'0 hasil (k &gt; n)',total?desc+' = '+number(groups.size):'')+`<div class="picks">${picks}</div>`+paged+(rows?`<div class="readout">Urutan untuk ${picked} · ${rows.join(' · ')}</div><small>${how}</small>`:''),
-      rows?`Jika setiap pilihan sama mungkin, <b>${picked}</b> muncul lewat ${rows.length} dari ${number(total)} urutan. ${!order&&repeat&&k>1&&n>1?'Bandingkan kelompok yang seluruh labelnya sama dengan kelompok campuran. Banyak urutannya berbeda.':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Ada '+n+' label dan lo perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
+      rows?`Jika setiap pilihan sama mungkin, <b>${picked}</b> muncul lewat ${rows.length} dari ${number(total)} urutan. ${!order&&repeat&&k>1&&n>1?'Coba bandingkan hasil yang hurufnya sama semua dengan yang hurufnya berbeda. Berapa urutan yang menghasilkan masing-masing pilihan?':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Ada '+n+' label dan lo perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
   })
 }
 labs.orders=root=>countLab(root,false)
@@ -342,7 +342,7 @@ function pepys(r,p){
   return 1-sum(seq(r,j=>C(6*r,j)*p**j*(1-p)**(6*r-j)))
 }
 labs.pepys=root=>{
-  setup(root,range('six','Bobot angka 6 dari 60',0,60,10)+button('fair','Kembali ke dadu adil',''),({six},act)=>{
+  setup(root,range('six','Bobot angka 6 dari 60',0,60,10)+button('fair','Pakai dadu seimbang',''),({six},act)=>{
     if(act){six=10;$('input',root).value=six;$('output',root).textContent=six}
     const p=six/60,values=[1,2,3].map(r=>pepys(r,p))
     const best=values.indexOf(Math.max(...values))
@@ -466,12 +466,12 @@ function save(k,v){
 labs.mastery=root=>{
   const prompts=[
     ['1.1','why','Menilai prakiraan lewat banyak pengamatan.'],
-    ['1.2','pebbles','Membedakan sebuah outcome, event, dan sample space.'],
+    ['1.2','pebbles','Memberi contoh hasil, kejadian, dan ruang sampel.'],
     ['1.3','naive','Menjelaskan kapan semua hasil sama mungkin.'],
     ['1.4.1','multiplication','Menghitung pilihan dan memakai komplemen untuk ulang tahun.'],
-    ['1.4.2','overcounting','Menentukan kapan tiap hasil punya jumlah wakil yang sama.'],
+    ['1.4.2','overcounting','Memeriksa berapa kali tiap pilihan terhitung.'],
     ['1.5','proofs','Membuktikan identitas lewat dua cara memilih kapten.'],
-    ['1.6','probability','Mengoreksi irisan dan menghitung peluang kartu cocok.'],
+    ['1.6','probability','Menghitung peluang ada kartu yang cocok tanpa menghitung satu urutan dua kali.'],
     ['1.8','lab','Membedakan hasil simulasi dan peluang eksak.']
   ]
   root.innerHTML=`<div class="checks">${prompts.map(([num,file,title])=>`<div><label><input type="checkbox" name="${num}" ${read('skill.'+num)==='1'?'checked':''}>${title}</label><a href="${file}.html">§${num} ↗</a></div>`).join('')}<p role="status"></p></div>`
@@ -530,7 +530,7 @@ for _ in range(trials):
     birthdays = rng.choices(range(1, 366), weights=weights, k=k)
     hits += max(Counter(birthdays).values()) >= target
 print(f"{hits / trials:.2%}")`
-    const message=heavy?'Model ilustrasi memberi bobot 4 pada 30 tanggal pertama dan bobot 1 pada 335 sisanya. Totalnya 455.':`Peluang mencapai 50% pertama kali di <b>${t===2?23:88} orang</b>. Setiap tanggal punya peluang 1/365.`
+    const message=heavy?'Pada contoh ini, 30 tanggal pertama punya peluang masing-masing 4/455. Untuk tiap tanggal lain, peluangnya 1/455.':`Peluangnya baru mencapai setidaknya 50% saat ada <b>${t===2?23:88} orang</b> di kelas. Setiap tanggal punya peluang 1/365.`
     return [metrics(['Orang',k],['Target','≥ '+t+' sama'])+(heavy?'':meter('Peluang dari rumus',p))+(hits===null?'<p class="pending">Jalankan simulasi untuk melihat frekuensi.</p>':meter('Hasil simulasi',hits/n,true))+python(code),
       (hits===null?'':`<b>${number(hits)} dari ${number(n)} kelas</b> memenuhi syarat. `)+message]
   })
@@ -564,7 +564,7 @@ weights = np.array([${w.join(', ')}])
 p = weights / weights.sum()
 print(rng.choice(list("ABC"), size=2, replace=${repeat?'True':'False'}, p=p))`
     const left=w.map((val,i)=>!repeat&&pair[0]==='ABC'[i]?0:val)
-    return [`<div class="tickets">${pair.map(x=>'<b>'+x+'</b>').join('')}</div>`+metric('Peluang pengulangan',pct(repeat?sum(w.map(x=>(x/sum(w))**2)):0))+python(code),
+    return [`<div class="tickets">${pair.map(x=>'<b>'+x+'</b>').join('')}</div>`+metric('Peluang huruf yang sama',pct(repeat?sum(w.map(x=>(x/sum(w))**2)):0))+python(code),
       act?'Setelah '+pair[0]+', peluang tiket kedua adalah '+left.map((x,i)=>'ABC'[i]+' '+pct(x/sum(left),1)).join(' · ')+'.':'Dengan pengembalian, peluang mendapat label sama adalah P(A)² + P(B)² + P(C)². Tanpa pengembalian, setiap label hanya tersedia sekali.']
   })
 }

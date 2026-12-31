@@ -86,6 +86,7 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
 @media(max-width:510px){nav a:first-child{display:none}.brand{font-size:16px}.brand svg{width:25px}nav a{font-size:13px}.controls,.plot{padding:18px 16px}h1{font-size:clamp(36px,9.8vw,46px)}.series{font-size:12px}.value{font-size:28px}.steps td,.steps th{padding-right:6px}.steps td:last-child{font-size:15px}.formula{padding:17px 6px}.intro p:last-child{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="flow.css?v=4.0">
 </head>
 <body>
 <header>
@@ -96,7 +97,7 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
   <section class="intro">
     <p class="kicker"><a href="multiplication.html">← §1.4.1 &nbsp; / &nbsp; Multiplication rule</a></p>
     <h1>The <em>Birthday</em> Problem</h1>
-    <p>Berapa peluang dua teman sekelas punya tanggal dan bulan lahir yang sama? Pasangannya boleh siapa saja. Coba dari 22 orang, lalu tambahkan satu orang.</p>
+    <p>Di kelas berisi 22 orang, peluang ada dua orang yang ulang tahunnya sama masih di bawah 50%. Coba tambahkan satu orang dan lihat apa yang berubah.</p>
   </section>
   <div class="panel">
     <div class="experiment">
@@ -107,7 +108,7 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
           <button data-k="22" aria-pressed="true">22</button><button data-k="23">23</button><button data-k="30">30</button><button data-k="57">57</button>
         </div>
         <fieldset>
-          <legend>Berapa kelas yang mau lo undi?</legend>
+          <legend>Berapa kelas yang mau dicoba?</legend>
           <div class="group">
             <label class="choice"><input type="radio" name="n" value="100">100</label>
             <label class="choice"><input type="radio" name="n" value="1000">1.000</label>
@@ -132,24 +133,24 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
     <section>
       <p class="kicker">01 &nbsp; Intuisi</p>
       <h2>Siapa yang dibandingkan?</h2>
-      <p>Kalau lo mencari teman yang ulang tahunnya sama dengan lo, cukup bandingkan tanggal lo dengan setiap teman. Di kelas berisi 23 orang, ada 22 perbandingan seperti itu.</p>
-      <p>Sekarang bayangin Rani dan Dito ternyata sama-sama lahir pada 8 Juli. Ulang tahun lo sendiri di bulan Mei. Kelas ini tetap punya kecocokan. Cukup ada <strong>pasangan mana pun</strong> yang cocok.</p>
-      <p>Dari 23 orang, tiap orang punya 22 calon pasangan. Karena Rani–Dito dan Dito–Rani adalah pasangan yang sama, bagi dua. Hasilnya <strong>23 × 22 ÷ 2 = 253 pasangan</strong>.</p>
+      <p>Misalkan kita mencari teman yang ulang tahunnya sama dengan Rani. Di kelas berisi 23 orang, kita cukup membandingkan tanggal Rani dengan 22 teman lainnya.</p>
+      <p>Kalau Dito dan Ana sama-sama lahir pada 8 Juli sedangkan Rani lahir pada bulan Mei, apakah ada yang cocok? Itu tergantung siapa yang dicari. Rani belum menemukan pasangan, tetapi di kelasnya sudah ada dua orang dengan tanggal ulang tahun yang sama.</p>
+      <p>Sekarang setiap orang bisa dipasangkan dengan 22 teman. Dito–Ana dan Ana–Dito adalah pasangan yang sama, jadi bagi dua. Hasilnya <strong>23 × 22 ÷ 2 = 253 pasangan</strong>.</p>
       <p>Jangan langsung menjumlahkan peluang tiap pasangan. Kalau tiga teman lahir pada hari yang sama, satu kelas sudah menyumbang tiga pasangan sekaligus. Menjumlahkan semuanya akan menghitung kelas itu berulang kali.</p>
     </section>
     <section>
-      <p class="kicker">02 &nbsp; Complement rule</p>
-      <h2>Mulai dari kelas tanpa kecocokan</h2>
+      <p class="kicker">02 &nbsp; Aturan komplemen</p>
+      <h2>Mulai dari kelas yang semua tanggalnya berbeda</h2>
       <p>Anggap tiap orang lahir pada salah satu dari 365 tanggal dengan peluang yang sama. Tanggal lahir antarorang saling independen. Kita abaikan 29 Februari.</p>
       <p>Masukkan satu orang setiap kali. Selama semua ulang tahun sebelumnya berbeda, berapa tanggal yang masih tersedia agar semuanya tetap berbeda?</p>
       <table class="steps">
-        <thead><tr><th>Orang ke-</th><th>Yang harus dihindari</th><th>Peluang lolos</th></tr></thead>
+        <thead><tr><th>Orang ke-</th><th>Yang harus dihindari</th><th>Peluang tanggalnya berbeda</th></tr></thead>
         <tbody><tr><td>1</td><td>Belum ada tanggal terpakai</td><td>365 / 365</td></tr>
         <tr><td>2</td><td>Tanggal orang pertama</td><td>364 / 365</td></tr>
         <tr><td>3</td><td>Dua tanggal sebelumnya</td><td>363 / 365</td></tr>
         <tr><td>23</td><td>Semua 22 tanggal sebelumnya</td><td>343 / 365</td></tr></tbody>
       </table>
-      <p>Kalikan semua peluang lolos itu untuk mendapatkan peluang semua tanggal berbeda. Kurangi hasilnya dari satu. Sisanya mencakup semua kelas dengan setidaknya satu kecocokan.</p>
+      <p>Kalikan peluang di kolom terakhir untuk mendapatkan peluang semua tanggal berbeda. Kurangi hasilnya dari satu. Sisanya mencakup semua kelas dengan setidaknya satu kecocokan.</p>
       <div class="formula">
         <math display="block" aria-label="Peluang ada kecocokan sama dengan satu dikurangi perkalian dari i sama dengan nol hingga k kurang satu, dari 365 kurang i dibagi 365">
           <mi>P</mi><mo>(</mo><mtext>ada yang sama</mtext><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo>
@@ -161,9 +162,9 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
       <p>Di sini <em>k</em> adalah jumlah orang dan <em>i</em> adalah jumlah orang yang sudah masuk. Simbol ∏ berarti kalikan setiap faktor. Dengan tiga orang, peluang kecocokan adalah 1 − (364/365)(363/365), sekitar 0,82%.</p>
     </section>
     <section>
-      <p class="kicker">03 &nbsp; Monte Carlo simulation</p>
+      <p class="kicker">03 &nbsp; Simulasi Monte Carlo</p>
       <h2>Kenapa hasil simulasi bisa beda?</h2>
-      <p>Coba jalankan simulasi dengan 100 kelas, lalu dengan 10.000 kelas. Tiap kali lo klik, browser mengundi tanggal baru. Dua simulasi bisa memberi hasil berbeda meski ukuran kelasnya tetap.</p>
+      <p>Coba jalankan simulasi dengan 100 kelas, lalu dengan 10.000 kelas. Setiap kali kita mengulang, komputer mengundi tanggal baru. Dua simulasi bisa memberi hasil berbeda meski ukuran kelasnya tetap.</p>
       <p>Titik bulat pada grafik menunjukkan peluang eksak. Belah ketupat menunjukkan proporsi kelas yang punya kecocokan pada percobaan terakhir. Makin banyak kelas, biasanya makin kecil selisihnya. Satu percobaan yang lebih besar masih bisa meleset lebih jauh.</p>
       <details><summary>Lihat eksperimen yang sama dalam Python</summary>
         <p>Pengaturan jumlah orang dan kelas di atas ikut mengubah kode ini. Set menyimpan tanggal unik. Kalau panjang set lebih kecil dari ukuran kelas, ada tanggal yang berulang.</p>
@@ -179,7 +180,7 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
         <button data-a="1">B. Ada pasangan mana pun dengan ulang tahun yang sama.</button>
         <button data-a="2">C. Keduanya punya peluang yang sama.</button>
       </div>
-      <p role="status" id="feedback"></p>
+      <p role="status" id="feedback"></p><details class="coverMath"><summary>Bandingkan kedua peluang</summary><div class="equation" id="rumus-1" tabindex="-1"><h3>Kalau satu orang sudah ditentukan</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>364</mn></mrow><mrow><mn>365</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>22</mn></mrow></msup></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><ol><li>A berarti setidaknya ada satu teman yang ulang tahunnya sama dengan kita. Anggap semua tanggal sama mungkin dan tanggal lahir setiap orang saling bebas. Misalkan tanggal ulang tahun kita sudah diketahui. Setiap teman punya 364 kemungkinan tanggal lain.</li><li>Kalikan peluang 364/365 sebanyak 22 kali. Hasilnya adalah peluang tidak seorang pun dari 22 temanmu punya tanggal ulang tahun yang sama dengan kita.</li><li>Kurangi hasil itu dari satu. Peluangnya sekitar 5,86%. Kalau siapa saja boleh jadi pasangan, peluangnya sekitar 50,73%.</li></ol></details></div></details>
     </section>
     <a href="#k">↑ Ubah ukuran kelas</a> &nbsp; · &nbsp; <a href="lab.html">Uji triple di §1.8 →</a>
   </article>

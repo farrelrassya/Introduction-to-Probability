@@ -194,7 +194,7 @@ labs.sky=root=>{
       return '<i class="'+(!take?'excluded':rain?'rain':'dry')+'"></i>'
     }).join('')
     return [`<div class="diary" aria-hidden="true">${cells}</div><small>Hijau berarti hujan · Krem berarti kering · Abu-abu disisihkan</small>`+metrics(['Hujan',wet+' / '+n],['Peluang',pct(wet/n)]),
-      `Tiga baris pertama berisi 30 pagi mendung. ${sky?'Setelah disaring, penyebutnya <b>'+n+'</b>. Dari jumlah itu, '+wet+' hari berakhir hujan.':'Semua hari masuk, jadi (18 + 2)/100 = 20%.'}`]
+      `Tiga baris teratas menunjukkan 30 hari yang paginya mendung. ${sky?'Dari <b>'+n+' hari</b> yang sesuai dengan pilihanmu, '+wet+' hari berakhir hujan.':'Kalau semua hari dihitung, ada 18 + 2 hari hujan dari 100 hari, yaitu 20%.'}`]
   })
 }
 const familyLabels=['PP','PL','LP','LL']
@@ -205,13 +205,13 @@ function familyWeights(mode){
 labs.family=root=>{
   setup(root,pick('family','Cara mendapatkan petunjuk',['Kakaknya perempuan','Minimal satu perempuan','Anak yang ditemui perempuan','Tantangan · lahir musim dingin'],1),({family})=>{
     const counts=familyWeights(family),total=sum(counts)
-    const note=['Kakak harus perempuan. Coret kedua keluarga yang dimulai dengan L.','Satu keluarga dihitung sekali jika setidaknya ada satu anak perempuan.','Pilih keluarga secara merata, lalu satu anak secara acak. PP punya dua cara untuk memperlihatkan anak perempuan.','Anggap empat musim sama mungkin untuk tiap anak dan saling bebas dari jenis kelamin serta musim kelahiran saudaranya. Petunjuknya ada anak perempuan yang lahir di musim dingin. Untuk PP, kalau kakak lahir saat musim dingin, adik bisa lahir di 4 musim. Jika adik yang lahir saat musim dingin, kakak bisa lahir di 4 musim. Kurangi satu karena kedua anak lahir saat musim dingin terhitung dua kali. Jadi ada 7 cara dari PP, ditambah 4 dari PL dan 4 dari LP, totalnya 15.'][family]
+    const note=['Kakak harus perempuan. Sisihkan LP dan LL karena kakaknya laki-laki.','Satu keluarga dihitung sekali jika setidaknya ada satu anak perempuan.','Pilih keluarga secara merata, lalu satu anak secara acak. Dalam keluarga PP, siapa pun yang terpilih pasti perempuan.','Anggap empat musim sama mungkin untuk tiap anak dan saling bebas dari jenis kelamin serta musim kelahiran saudaranya. Petunjuknya ada anak perempuan yang lahir di musim dingin. Untuk PP, kalau kakak lahir saat musim dingin, adik bisa lahir di 4 musim. Jika adik yang lahir saat musim dingin, kakak bisa lahir di 4 musim. Kurangi satu karena kedua anak lahir saat musim dingin terhitung dua kali. Jadi ada 7 cara dari PP, ditambah 4 dari PL dan 4 dari LP, totalnya 15.'][family]
     const cards=counts.map((v,i)=>`<div class="familyTile ${!v?'muted':i===0?'target':''}"><b>${familyLabels[i]}</b><span>${v} cara</span></div>`).join('')
-    return [`<div class="families">${cards}</div><small>P = perempuan · L = laki-laki · Kakak ditulis di kiri</small>`+metrics(['Dua perempuan dari yang cocok',counts[0]+' / '+total],['Peluang dua perempuan',pct(counts[0]/total),ratio(counts[0],total)]),note]
+    return [`<div class="families">${cards}</div><small>P = perempuan · L = laki-laki · Kakak ditulis di kiri</small>`+metrics(['Hasil dengan dua anak perempuan',counts[0]+' / '+total],['Peluang dua perempuan',pct(counts[0]/total),ratio(counts[0],total)]),note]
   })
 }
 labs.pebble2=root=>{
-  setup(root,pick('given','Bukti',['Tanpa bukti','B terjadi','B tidak terjadi'],1)+range('weight','Bobot nomor 5',1,6,1),({given,weight})=>{
+  setup(root,pick('given','Bukti',['Tanpa bukti','B terjadi','B tidak terjadi'],1)+range('weight','Tiket untuk nomor 5',1,6,1),({given,weight})=>{
     let denom=0,num=0
     const nodes=seq(9,j=>{
       const i=j+1,b=[5,6,8,9].includes(i),a=i<=5
@@ -220,7 +220,7 @@ labs.pebble2=root=>{
       return `<span class="${b?'inB':''} ${!take?'dim':a?'keep':''}">${i}${w>1?'<sup>×'+w+'</sup>':''}</span>`
     }).join('')
     return [`<div class="peb2">${nodes}</div><small>Garis putus-putus = B · Hijau = anggota A yang masih mungkin</small>`+metric(['P(A)','P(A | B)','P(A | Bᶜ)'][given],num+' / '+denom+' ≈ '+pct(num/denom)),
-      `A = {1, 2, 3, 4, 5} dan B = {5, 6, 8, 9}. Bobot awal semua kerikil ${weight+8}. Bukti menyisakan ${denom} bagian. Bagi setiap bobot yang tersisa dengan ${denom} agar totalnya kembali satu.`]
+      `Awalnya ada ${weight+8} tiket. ${['Kita menghitung semua nomor.','Hanya nomor 5, 6, 8, dan 9 yang masuk B.','Kita sisihkan nomor 5, 6, 8, dan 9.'][given]} Dari ${denom} tiket yang masih mungkin terambil, <b>${num}</b> mewakili nomor di A. Jadi peluangnya ${num}/${denom}.`]
   })
 }
 labs.cards=root=>{
@@ -228,7 +228,7 @@ labs.cards=root=>{
     const joint=13*(25+replace),total=(cards?26:13)*(51+replace)
     return [`<div class="playing"><span class="playingCard">♥<small>Hati</small></span><b>∩</b><span class="playingCard">♥ ♦<small>Merah</small></span></div>`+
       metric(cards?'Peluang pertama hati jika kedua merah':'Peluang kedua merah jika pertama hati',ratio(joint,total),pct(joint/total))+readout(`${number(joint)} dari ${number(total)} pasangan`),
-      `Untuk kedua syarat sekaligus ada 13 × ${25+replace} urutan. Penyebutnya ${cards?'26 kartu merah untuk posisi kedua':'13 hati untuk posisi pertama'} × ${51+replace} kemungkinan untuk posisi lain. ${replace?'Setelah dikembalikan dan dikocok ulang, hasil kedua independen dari yang pertama.':''}`]
+      `${cards?'Ada 26 pilihan kartu merah untuk posisi kedua':'Ada 13 pilihan kartu hati untuk posisi pertama'}. Untuk tiap pilihan, posisi lainnya bisa diisi ${51+replace} kartu. Dari ${number(total)} urutan itu, ada 13 × ${25+replace} yang diawali kartu hati dan diikuti kartu merah. ${replace?'Kita mengembalikan kartu pertama sehingga seluruh 52 kartu tersedia lagi.':''}`]
   })
 }
 function tests(prior,sense,spec){
@@ -245,7 +245,7 @@ labs.screen=root=>{
     }
     const {prior,sens,spec}=v,{tp,fp,fn,tn,post}=tests(prior,sens,spec)
     return [grid(['Dari 10.000','Positif','Negatif'],[['Dengan D',number(tp),number(fn)],['Tanpa D',number(fp),number(tn)],['Total',number(tp+fp),number(fn+tn)]],2)+metric('Punya D di antara yang positif',stat(post),post===null?'Tidak ada hasil positif':number(tp)+' / '+number(tp+fp)),
-    post===null?'Peluang bukti nol, jadi pecahannya tidak terdefinisi. Geser parameter sampai ada hasil positif.':`Dari ${number(tp+fp)} hasil positif, <b>${number(tp)} positif benar</b> dan ${number(fp)} positif palsu. Tingkat positif palsu sebesar 100% − ${spec}% = ${100-spec}%.`]
+    post===null?'Tidak ada hasil positif untuk dibandingkan. Ubah salah satu pengaturan sampai setidaknya satu orang mendapat hasil positif.':`Dari ${number(tp+fp)} hasil positif, <b>${number(tp)} orang punya D</b> dan ${number(fp)} tidak. Di antara orang tanpa D, yang mendapat hasil positif sebesar 100% − ${spec}% = ${100-spec}%.`]
   })
 }
 function coin(h,t,prior=.5){
@@ -271,7 +271,7 @@ labs.mystery=root=>{
 labs.unique=root=>{
   setup(root,range('suspects','Jumlah tersangka',2,201,101)+range('inn','Kecocokan jika tak bersalah',1,40,1,'%')+range('guilty','Kecocokan jika pelaku',45,99,80,'%'),({suspects,inn,guilty})=>{
     const a=inn/guilty,b=(100-guilty)/(100-inn)
-    return [meter('Satu kecocokan diketahui',1/(1+(suspects-1)*a))+meter('Terbukti satu-satunya',1/(1+(suspects-1)*a*b),true),`Model cerita menganggap ada satu pelaku dan prior tiap orang sama. Setiap pesaing berbobot ${number(a)} relatif terhadap orang yang cocok. Sesudah semua pesaing diperiksa dan tidak cocok, kalikan lagi dengan ${number(b)}.`]
+    return [meter('Baru satu orang yang diperiksa',1/(1+(suspects-1)*a))+meter('Hanya orang itu yang cocok',1/(1+(suspects-1)*a*b),true),`Anggap hanya ada satu pelaku. Awalnya masing-masing dari ${suspects} orang punya peluang yang sama. Pada hitungan pertama, kita belum tahu apakah ${suspects-1} orang lain juga punya ciri itu. Pada hitungan kedua, kita sudah tahu bahwa tidak satu pun dari mereka memilikinya.`]
   })
 }
 labs.predict=root=>{
@@ -288,7 +288,7 @@ labs.panel=root=>{
   setup(root,range('judges','Jumlah penilai',1,50,3)+range('error','Peluang gangguan bersama',0,25,5,'%'),({judges,error})=>{
     const s=error/100,values=seq(51,i=>panelChance(i,s)),p=values[judges]
     return [metric('Peluang bersalah jika suara bulat',p===1?'&gt;99,99%':pct(p))+landscape(values,'Peluang setelah keputusan bulat menurut banyak penilai',[[judges,p]])+'<small>Jumlah penilai · 0 menunjukkan prior</small>',
-      `Dalam model fiktif ini priornya 50%. Gangguan memaksa semua memilih hukuman. Tanpa gangguan, suara independen dengan peluang 80% jika bersalah dan 20% jika tidak. ${s?'Saat jumlah penilai membesar, persetujuan bulat makin didominasi gangguan itu.':'Tanpa gangguan bersama, suara bulat makin mendukung hipotesis bersalah.'}`]
+      `Sebelum pemungutan suara, peluang bersalah kita anggap 50%. Tanpa gangguan, tiap penilai memutuskan sendiri. Peluang memilih “bersalah” sebesar 80% kalau terdakwa bersalah dan 20% kalau tidak. ${s?'Kalau terjadi gangguan, semua penilai memilih “bersalah”. Coba bandingkan 3 penilai dengan 20.':'Dengan meniadakan gangguan, setiap suara tambahan yang sependapat memperkuat dugaan bersalah.'}`]
   })
 }
 labs.pairs=root=>{
@@ -297,7 +297,7 @@ labs.pairs=root=>{
     const flags=rows.map(r=>[r[0]==='H',r[1]==='H',r[0]===r[1]])
     const ok=flags.map(a=>which.every(i=>a[i]))
     return [grid(['Urutan','A','B','C','Lolos'],flags.map((a,i)=>[rows[i],...a.map(x=>x?'✓':'·'),ok[i]?'Ya':'—']))+metrics(['Lolos semua syarat',ratio(ok.filter(Boolean).length,4)],['Hasil kali','1/'+2**which.length]),
-    events===3?'Hanya HH memenuhi ketiganya. Semua pasangan independen, tetapi ketiganya tidak independen bersama.':'Tepat satu dari empat urutan memenuhi kedua syarat. Peluang irisannya sama dengan ½ × ½. Coba pilih ketiganya.']
+    events===3?'Hanya HH yang memenuhi ketiganya. Peluangnya ¼. Hasil kali tiga peluangnya hanya ⅛, jadi ketiganya tidak saling bebas.':'Tepat satu dari empat urutan memenuhi kedua syarat. Peluang irisannya sama dengan ½ × ½. Coba pilih ketiganya.']
   })
 }
 labs.hidden=root=>{
@@ -311,7 +311,7 @@ labs.cry=root=>{
   setup(root,range('h','Peluang lapar',5,95,50,'%',5)+range('t','Peluang lelah',5,95,50,'%',5),({h,t})=>{
     const c=1-(1-h/100)*(1-t/100),joint=h*t/10000/c
     return [metric('Peluang menangis',pct(c))+meter('Lapar dan lelah di antara yang menangis',joint)+meter('Jika keduanya tetap bebas setelah disaring',joint/c,true),
-    `Dalam model ini, lapar dan lelah awalnya independen. Di antara yang menangis, peluang lelah ${pct(t/100/c)}. Kalau diketahui juga lapar, peluang lelah kembali ke ${t}% karena lapar sendiri sudah menjelaskan tangisan.`]
+    `Sebelum kita mendengar tangisan, lapar dan lelah saling bebas. Di antara yang menangis, peluang lelah ${pct(t/100/c)}. Kalau diketahui juga lapar, peluang lelah kembali ke ${t}% karena lapar sendiri sudah menjelaskan tangisan.`]
   })
 }
 
@@ -326,11 +326,11 @@ labs.reports=root=>{
     const how=step===null?'':`<details class="whyEqual"><summary>Kenapa dua cara hitungnya sama?</summary>
       <p>Sesudah hasil positif pertama, bayangkan 95 orang dengan D dan 495 tanpa D. Untuk laporan kedua, pakai bagian yang sesuai di tiap kelompok.</p>
       ${grid(['Peluang laporan kedua','Dengan D','Tanpa D'],[[negative?'Negatif':'Positif',pct(a),pct(b)]])}
-      <p><b>Bertahap</b> · Mulai dari 95/590. Ambil ${pct(a)} dari 95 dan ${pct(b)} dari 495. Bagian kelompok D dari total yang lolos adalah ${stat(step)}.</p>
+      <p><b>Bertahap</b> · Mulai dari 95/590. Ambil ${pct(a)} dari 95 dan ${pct(b)} dari 495. Di antara orang dengan kedua hasil tadi, yang punya D sebesar ${stat(step)}.</p>
       <p><b>Sekaligus</b> · Dari awal, peluang dua laporan ini pada kelompok D adalah 95% × ${pct(a)}. Pada kelompok tanpa D, 5% × ${pct(b)}. Setelah memperhitungkan porsi awal 1% dan 99%, hasilnya ${stat(direct)}. Dua cara mengelompokkan hitungan yang sama memberi hasil sama.</p></details>`
     return [compare(['Setelah laporan 1',19/118],['Setelah laporan 2',step])+readout('Positif → '+(negative?'Negatif':'Positif'))+how,
       step===null?'Salinan hasil positif tidak mungkin negatif. Tidak ada kasus yang sesuai. Turunkan peluang disalin untuk melihat perhitungan.':
-      'Setelah positif pertama, peluang D sebesar 19/118 ≈ 16,10%. '+(negative?'Hasil negatif memastikan tes kedua baru. Pengali 1/19 menetralkan pengali 19 dari laporan pertama.':r===100?'Salinan pasti sama di kedua kelompok, jadi peluang tidak berubah.':`Pengali odds berikutnya adalah ${number(a)} / ${number(b)} ≈ ${number(a/b)}. Coba naikkan peluang disalin hingga 100%.${r===0?' Dua tes positif independen bersyarat memberi hasil 361/460.':''}`)]
+      'Setelah positif pertama, peluang D sebesar 19/118 ≈ 16,10%. '+(negative?'Hasil negatif memastikan tes kedua baru. Pengali 1/19 membatalkan pengali 19 dari laporan pertama. Kita kembali ke 1%.':r===100?'Salinan pasti sama di kedua kelompok, jadi peluang tidak berubah.':`Pengali odds berikutnya adalah ${number(a)} / ${number(b)} ≈ ${number(a/b)}. Coba naikkan peluang disalin hingga 100%.${r===0?' Dua tes positif independen bersyarat memberi hasil 361/460.':''}`)]
   })
 }
 // Monty never opens the player's door or the car.
@@ -388,11 +388,11 @@ function hostOdds(b,door){
 labs.host=root=>{
   setup(root,range('b','Buka 2 jika bebas memilih',0,100,50,'%',5)+pick('observed','Pintu yang dibuka',['Pintu 2','Pintu 3']),({b,observed})=>{
     const door=2+observed,{k,stay,swap}=hostOdds(b/100,door)
-    return [grid(['Mobil di','Peluang buka '+door,'Bobot bersama'],[1,2,3].map(i=>{
+    return [grid(['Mobil di','Monty buka '+door,'Peluang keduanya'],[1,2,3].map(i=>{
       const p=i===1?k:i===door?0:1
       return [i,pct(p),pct(p/3)]
     }))+compare(['Tetap di 1',stay],['Pindah ke '+(5-door),swap]),
-      `Bagi 1/3 dengan (${number(k)} + 1)/3 untuk mendapat peluang menang kalau pindah, yaitu <b>${pct(swap)}</b>. Ini khusus saat pintu ${door} dibuka. Di seluruh putaran, selalu pindah tetap menang dengan peluang 2/3.`]
+      `Perhatikan kolom terakhir. Mobil bisa ada di pintu 1 atau ${5-door}. Kalau kita pindah, kita menang hanya saat mobil di pintu ${5-door}. Bagi peluang baris itu dengan jumlah kedua baris. Hasilnya <b>${pct(swap)}</b> untuk putaran saat Monty membuka pintu ${door}.`]
   })
 }
 
@@ -500,13 +500,13 @@ labs.walk=root=>{
 labs.reverse=root=>{
   setup(root,range('good','Total barang bagus',9,1000,900),({good})=>[
     meter('P(bertanda | bagus) · 9 / '+number(good),9/good)+meter('P(bagus | bertanda) · 9 / 10',.9,true),
-    `Ada ${number(good-9)} barang bagus tanpa tanda. Mereka masuk penyebut pertama. Penyebut kedua tetap 10 karena kelompok bertanda tidak berubah.`])
+    `Ada ${number(good-9)} barang bagus tanpa tanda. Jadi kita membandingkan 9 dengan ${number(good)} kalau memilih dari barang bagus. Kalau memilih dari barang bertanda, kita tetap membandingkan 9 dengan 10.`])
 }
 labs.omission=root=>{
   setup(root,pick('subset','Syarat yang dipakai',['Semua kasus pembunuhan (M)','Ada riwayat kekerasan (M dan A)','Tanpa riwayat kekerasan (M tanpa A)'],1),({subset})=>{
     const counts=[[20,80],[10,8],[10,72]], [a,b]=counts[subset]
     return [grid(['Kasus M','G','Bukan G','Total'],[['Semua',20,80,100],['Ada A',10,8,18],['Tanpa A',10,72,82]],subset)+metric('Suami pelakunya',pct(a/(a+b)),a+' dari '+(a+b)+' kasus · '+['P(G | M)','P(G | M,A)','P(G | M,Aᶜ)'][subset]),
-      `Baris terpilih memuat ${a+b} kasus. ${a} di antaranya memiliki suami sebagai pelaku (G). Angka 1/10.000 berasal dari kelompok A yang juga mencakup orang di luar tabel.`]
+      `Dari ${a+b} kasus di baris ini, suami adalah pelakunya dalam ${a} kasus. Angka 1/10.000 berasal dari kelompok A yang juga mencakup orang di luar tabel.`]
   })
 }
 function simpson(h,n){
@@ -534,15 +534,15 @@ labs.days=root=>{
 }
 labs.mastery=root=>{
   const prompts=[
-    ['2.1','conditioning','Menyebut siapa yang masih masuk penyebut sesudah ada bukti.'],
-    ['2.2','conditional-probability','Menjelaskan mengapa cara petunjuk diperoleh berpengaruh.'],
-    ['2.3','bayes','Menghitung posterior dari prior dan likelihood.'],
-    ['2.4','evidence','Memprediksi hasil baru dengan membawa bukti lama.'],
+    ['2.1','conditioning','Menentukan hari mana yang dihitung setelah tahu paginya mendung.'],
+    ['2.2','conditional-probability','Menjelaskan kenapa dua petunjuk tentang anak perempuan bisa memberi jawaban berbeda.'],
+    ['2.3','bayes','Menghitung peluang Fred punya D setelah tesnya positif.'],
+    ['2.4','evidence','Memperkirakan hasil lemparan keempat setelah tiga H.'],
     ['2.5','independence','Membedakan independensi berpasangan dan bersama.'],
-    ['2.6','updating','Mendeteksi laporan yang menghitung bukti dua kali.'],
+    ['2.6','updating','Menjelaskan kapan laporan kedua memberi informasi baru.'],
     ['2.7.1','monty-hall','Menjelaskan pengaruh aturan Monty.'],
-    ['2.7.2','first-step','Menulis persamaan dari langkah pertama beserta batasnya.'],
-    ['2.8','paradoxes','Menelusuri pembalikan tren lewat bobot kelompok.'],
+    ['2.7.2','first-step','Menghitung peluang menang dari jumlah token setelah satu ronde.'],
+    ['2.8','paradoxes','Menjelaskan kenapa peringkat dua dokter bisa berbalik saat pasien digabung.'],
     ['2.10','lab-02','Menguji dua strategi pada sampel yang sama.']
   ]
   root.innerHTML=`<div class="checks">${prompts.map(([num,file,title])=>`<div><label><input type="checkbox" name="${num}" ${read('skill.'+num)==='1'?'checked':''}>${title}</label><a href="${file}.html">§${num} ↗</a></div>`).join('')}<p role="status"></p></div>`
@@ -573,7 +573,7 @@ pp = (kakak == 1) & (adik == 1)
 ada_p = (kakak == 1) | (adik == 1)
 for syarat in [kakak == 1, ada_p]:
     print(pp[syarat].mean() if syarat.any() else None)`),
-    `Di sampel baru berisi ${number(n)} keluarga ini, ada ${number(pp)} keluarga PP. Saat syarat diperluas, ${number(either-older)} keluarga LP ikut masuk. Dengan 100 keluarga, hasil undian bisa jauh dari teori. Ulangi dengan 10.000 untuk melihat proporsi yang biasanya lebih stabil.`]
+    `Dari ${number(n)} keluarga, ${number(pp)} punya dua anak perempuan. Kalau syaratnya cukup satu anak perempuan, kita ikut menghitung ${number(either-older)} keluarga dengan kakak laki-laki dan adik perempuan. ${n<10000?"Hasil sampel kecil bisa jauh dari teori. Coba ulangi dengan 10.000 keluarga.":"Coba ulangi untuk melihat seberapa banyak persentasenya berubah."}`]
   })
 }
 function stayWins(n){
