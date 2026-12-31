@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recap · Introduction to Probability</title>
+<meta name="description" content="Lo sudah belajar menyaring hasil, membalik pertanyaan, dan memecah persoalan. Sekarang ikuti satu peluang saat bukti baru datang satu per satu.">
+<link rel="icon" href="die.svg" type="image/svg+xml">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="conditional.css?v=2.1">
+<script defer src="conditional.js?v=2.1"></script>
+</head>
+<body data-section="2.9">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+<nav aria-label="Sumber belajar"><a href="chapter-02.html#daftar">Daftar isi</a><a href="https://github.com/farrelrassya/Introduction-to-Probability" class="gh">GitHub ↗</a><a class="outline" href="https://colab.research.google.com/github/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2002%20-%20Conditional%20Probability/02_Conditional_Probability.ipynb">Buka Colab ↗</a></nav></div></header>
+<noscript>Aktifkan JavaScript untuk menjalankan eksperimen dan kuis. Materi di bawah tetap bisa dibaca.</noscript>
+
+<div class="wrap layout">
+<aside><details open id="chapters"><summary>Chapter 02 <small>Daftar isi</small></summary>
+<div class="links"><a href="conditioning.html" data-progress="2.1"><span>2.1</span>Informasi baru<i></i></a><a href="conditional-probability.html" data-progress="2.2"><span>2.2</span>Definisi & intuisi<i></i></a><a href="bayes.html" data-progress="2.3"><span>2.3</span>Bayes & LOTP<i></i></a><a href="evidence.html" data-progress="2.4"><span>2.4</span>Bukti tambahan<i></i></a><a href="independence.html" data-progress="2.5"><span>2.5</span>Independence<i></i></a><a href="updating.html" data-progress="2.6"><span>2.6</span>Update Bayes<i></i></a><a href="monty-hall.html" data-progress="2.7.1"><span>2.7.1</span>Monty Hall<i></i></a><a href="first-step.html" data-progress="2.7.2"><span>2.7.2</span>First-step analysis<i></i></a><a href="paradoxes.html" data-progress="2.8"><span>2.8</span>Pitfalls & paradoxes<i></i></a><a href="recap-02.html" aria-current="page" data-progress="2.9"><span>2.9</span>Recap<i></i></a><a href="lab-02.html" data-progress="2.10"><span>2.10</span>Python lab<i></i></a></div></details>
+<div class="track"><progress max="11" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
+<main id="main"><div class="intro"><p class="eyebrow">§2.9 &nbsp; / &nbsp; Recap</p><h1>Dari Senin ke Selasa</h1><p>Lo sudah belajar menyaring hasil, membalik pertanyaan, dan memecah persoalan. Sekarang ikuti satu peluang saat bukti baru datang satu per satu.</p></div>
+<nav class="jump" aria-label="Langsung ke eksperimen"><a href="#days">Senin &amp; Selasa ↓</a><a href="#mastery">Checklist ↓</a><a href="#quiz">Kuis ↓</a></nav>
+<section class="lab" id="days" aria-labelledby="days-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="days-title">Ikuti bukti dari hari ke hari</h2></div><p class="instruction">Koin dipilih sekali. Senin lo melihat tiga heads. Sebelum melihat hasil Selasa, tebak arah perubahannya.</p><div class="workspace" data-lab="days"></div></section>
+<section class="prose"><h2>Yang kemarin jadi jawaban, hari ini jadi prior</h2><p>Misalkan A adalah hipotesis yang mau lo periksa. Hari Senin lo belajar B, hari Selasa lo belajar C. Baca dulu sisi kanan garis vertikal. Setiap hari, pertanyaan di kiri tetap sama.</p>
+<div class="tab"><table><thead><tr><th>Waktu</th><th>Bukti</th><th>Peluang A</th></tr></thead><tbody><tr><td>Awal</td><td>Belum ada bukti baru</td><td>P(A)</td></tr><tr><td>Senin</td><td>B</td><td>P(A | B)</td></tr><tr><td>Selasa</td><td>B dan C</td><td>P(A | B,C)</td></tr></tbody></table></div>
+<div class="formula">P(A | B,C) = <span class="frac"><span>P(C | A,B) × P(A | B)</span><span>P(C | B)</span></span></div>
+<p>Faktor pertama mengukur seberapa masuk akal bukti baru di bawah A dan B. Faktor kedua memuat bukti lama. Penyebut menghitung seberapa mungkin bukti baru di seluruh dunia yang masih cocok dengan B. Pastikan P(B) dan P(C | B) positif.</p></section>
+<section class="prose"><h2>Satu koin sepanjang minggu</h2><p>Peluang awal memilih koin fair adalah 1/2. Koin lain punya peluang heads 3/4. Tiap lemparan independen setelah jenis koin diketahui. Tiga heads di hari Senin mengubah peluang koin fair menjadi 8/35. Peluang heads berikutnya berasal dari dua jalur.</p>
+<div class="formula">P(H₄ | HHH) = ½ × 8/35 + ¾ × 27/35 = 97/140</div>
+<p>Kalau Selasa benar muncul H, bobot jalur fair adalah (1/2)(8/35). Bagi dengan 97/140. Hasilnya 16/97. Kalau ternyata muncul T, peluang T dalam kelompok HHH adalah 1 − 97/140 = 43/140. Jalur fair tetap berbobot 4/35 sehingga jawabannya menjadi 16/43. Dua kemungkinan itu berasal dari titik awal yang sama.</p></section>
+<section class="prose"><h2>Pilih alat dari pertanyaannya</h2><div class="tab"><table><thead><tr><th>Petunjuk dalam soal</th><th>Langkah pertama</th></tr></thead><tbody>
+<tr><td>Hasil yang cocok bisa didaftar</td><td>Hitung peluang target dan bukti terjadi bersama, lalu bagi dengan peluang bukti.</td></tr>
+<tr><td>Arah sebaliknya lebih mudah</td><td>Gunakan Bayes. Cari penyebut lewat kasus yang saling lepas dan lengkap.</td></tr>
+<tr><td>Ada beberapa laporan</td><td>Pakai aturan rantai. Cek independensi di dalam tiap kelompok sebelum mengalikan.</td></tr>
+<tr><td>Masalah berulang dari posisi baru</td><td>Kondisikan pada langkah pertama dan tulis kondisi batas.</td></tr>
+<tr><td>Tren total berbalik</td><td>Bandingkan bobot kelompok. Coba samakan komposisinya.</td></tr></tbody></table></div>
+<p>Terakhir, bacakan pecahan lo dalam kalimat. “Di antara semua yang memenuhi syarat ini, berapa bagian yang juga memenuhi target?” Kalau kelompok setelah kata “di antara” keliru, ulangi dari penyebut.</p></section>
+<section class="lab" id="mastery" aria-labelledby="mastery-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="mastery-title">Mana yang sudah bisa lo jelaskan?</h2></div><p class="instruction">Centang konsep yang bisa lo jelaskan dengan contoh sendiri. Gunakan tautan di kanan untuk mengulang.</p><div class="workspace" data-lab="mastery"></div></section>
+<section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
+<section class="question" data-answer="1"><h3>1. Senin sudah diketahui B. Selasa lo belajar C. Mana penyebut untuk memperbarui P(A | B)?</h3><div class="options"><button aria-pressed="false"><b>A</b>P(C)</button><button aria-pressed="false"><b>B</b>P(C ∣ B)</button><button aria-pressed="false"><b>C</b>P(B ∣ C)</button></div><p role="status" hidden><b></b> Kita sudah berada di dalam kelompok B. Ukur frekuensi C di kelompok itu.</p></section>
+<section class="question" data-answer="0"><h3>2. Koin fair dan koin dengan peluang heads 3/4 punya prior sama. Setelah HHH, hasil mana yang menaikkan peluang koin fair?</h3><div class="options"><button aria-pressed="false"><b>A</b>Tails</button><button aria-pressed="false"><b>B</b>Heads</button><button aria-pressed="false"><b>C</b>Keduanya sama</button></div><p role="status" hidden><b></b> Tails dua kali lebih mungkin pada koin fair dibanding koin satunya. Sesudah T, peluang fair naik dari 8/35 ke 16/43.</p></section>
+</section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="https://github.com/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2002%20-%20Conditional%20Probability/06-pitfalls.md">Materi lengkap di GitHub ↗</a></div>
+<nav aria-label="Pindah halaman" class="next"><a href="paradoxes.html">← §2.8</a><a class="primary" href="lab-02.html">Lanjut ke §2.10 <span>→</span></a></nav></main></div>
+<footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability/tree/main/Chapter%2002%20-%20Conditional%20Probability/">Chapter 2 di GitHub ↗</a></footer>
+</body></html>

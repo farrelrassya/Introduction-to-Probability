@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coherency of Bayes’ rule · Introduction to Probability</title>
+<meta name="description" content="Fred menerima dua hasil positif dari tes fiktif. Bedakan pemeriksaan baru dengan salinan hasil kemarin. Apa yang benar-benar lo pelajari dari laporan kedua?">
+<link rel="icon" href="die.svg" type="image/svg+xml">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="conditional.css?v=2.1">
+<script defer src="conditional.js?v=2.1"></script>
+</head>
+<body data-section="2.6">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+<nav aria-label="Sumber belajar"><a href="chapter-02.html#daftar">Daftar isi</a><a href="https://github.com/farrelrassya/Introduction-to-Probability" class="gh">GitHub ↗</a><a class="outline" href="https://colab.research.google.com/github/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2002%20-%20Conditional%20Probability/02_Conditional_Probability.ipynb">Buka Colab ↗</a></nav></div></header>
+<noscript>Aktifkan JavaScript untuk menjalankan eksperimen dan kuis. Materi di bawah tetap bisa dibaca.</noscript>
+
+<div class="wrap layout">
+<aside><details open id="chapters"><summary>Chapter 02 <small>Daftar isi</small></summary>
+<div class="links"><a href="conditioning.html" data-progress="2.1"><span>2.1</span>Informasi baru<i></i></a><a href="conditional-probability.html" data-progress="2.2"><span>2.2</span>Definisi & intuisi<i></i></a><a href="bayes.html" data-progress="2.3"><span>2.3</span>Bayes & LOTP<i></i></a><a href="evidence.html" data-progress="2.4"><span>2.4</span>Bukti tambahan<i></i></a><a href="independence.html" data-progress="2.5"><span>2.5</span>Independence<i></i></a><a href="updating.html" aria-current="page" data-progress="2.6"><span>2.6</span>Update Bayes<i></i></a><a href="monty-hall.html" data-progress="2.7.1"><span>2.7.1</span>Monty Hall<i></i></a><a href="first-step.html" data-progress="2.7.2"><span>2.7.2</span>First-step analysis<i></i></a><a href="paradoxes.html" data-progress="2.8"><span>2.8</span>Pitfalls & paradoxes<i></i></a><a href="recap-02.html" data-progress="2.9"><span>2.9</span>Recap<i></i></a><a href="lab-02.html" data-progress="2.10"><span>2.10</span>Python lab<i></i></a></div></details>
+<div class="track"><progress max="11" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
+<main id="main"><div class="intro"><p class="eyebrow">§2.6 &nbsp; / &nbsp; Coherency of Bayes’ rule</p><h1>Dua laporan, berapa bukti?</h1><p>Fred menerima dua hasil positif dari tes fiktif. Bedakan pemeriksaan baru dengan salinan hasil kemarin. Apa yang benar-benar lo pelajari dari laporan kedua?</p></div>
+<section class="lab" id="reports" aria-labelledby="reports-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="reports-title">Tes baru atau salinan?</h2></div><p class="instruction">Laporan pertama positif. Atur kemungkinan laporan kedua menyalin yang pertama. Jika tidak disalin, tes baru independen dari tes pertama di tiap kelompok.</p><div class="workspace" data-lab="reports"></div></section>
+<section class="prose"><h2>Likelihood untuk laporan kedua</h2><p>Di model fiktif Fred, peluang awal kondisi D adalah 1%. Di antara orang dengan D, 95% mendapat hasil positif. Di kelompok tanpa D, angka positifnya 5%. Tulis T₁ dan T₂ untuk hasil positif pada dua pemeriksaan. Pertanyaannya adalah P(D | T₁, T₂).</p>
+<p>Mulai dari <strong>odds</strong>, perbandingan peluang D terhadap peluang tidak D. Sebelum ada laporan, odds bernilai 1/99. Hasil positif 19 kali lebih mungkin pada kelompok D karena 0,95 / 0,05 = 19. Angka pengali ini bernama <em>likelihood ratio</em>.</p>
+<div class="formula">Odds sesudah T₁ = (1/99) × 19 = 19/99</div>
+<p>Dari total bobot 19 + 99, bagian D adalah 19/118 ≈ 16,10%. Bobot kemarin inilah titik awal untuk hari ini. Pertanyaan kuncinya sekarang adalah seberapa mungkin laporan kedua muncul <em>sesudah</em> laporan pertama diketahui.</p></section>
+<section class="prose"><h2>Bertahap atau sekaligus</h2><p>Misalkan tes baru independen dari tes sebelumnya di dalam masing-masing kelompok D dan Dᶜ. Maka mengetahui T₁ tidak mengubah peluang tes kedua di dalam kelompok itu. Pengalinya kembali 19.</p>
+<div class="tab"><table><thead><tr><th>Cara</th><th>Odds akhir</th></tr></thead><tbody><tr><th>Hari demi hari</th><td>(19/99) × 19 = 361/99</td></tr><tr><th>Gabungkan bukti</th><td>(1/99) × (0,95² / 0,05²) = 361/99</td></tr></tbody></table></div>
+<p>Odds boleh lebih dari satu. Untuk kembali ke probabilitas, bagi bobot D dengan total bobot. Dua tes positif memberi 361 / (361 + 99) = 361/460 ≈ 78,48%. Simpan pecahan sampai akhir agar pembulatan kemarin tidak mengubah hasil hari ini.</p>
+<p>Kesepakatan kedua cara itu namanya <strong>coherency</strong>. Ini mengikuti aturan rantai (<em>chain rule</em>), yaitu perkalian peluang sepanjang jalur yang lo pelajari di §2.3. Untuk setiap hipotesis H, faktorkan peluang kedua bukti bersama.</p>
+<div class="formula">P(T₁,T₂ | H) = P(T₁ | H) P(T₂ | H,T₁)</div>
+<p>Tulis baris ini untuk H = D dan H = Dᶜ. Membagi kedua baris memberi rasio gabungan yang sama dengan perkalian dua rasio bertahap. Identitas ini tetap berlaku saat kedua hasil bergantung satu sama lain selama syarat pembagiannya terpenuhi.</p></section>
+<section class="prose"><h2>Kalau laporan disalin</h2><p>Bayangin petugas hanya meneruskan foto hasil kemarin. Setelah T₁ diketahui, foto itu pasti menunjukkan tanda yang sama di kedua kelompok. Pengali barunya 1/1. Peluangnya tetap 19/118.</p>
+<p>Di eksperimen tadi, r adalah peluang menyalin hasil lama. Dengan peluang 1 − r, ada tes baru yang independen di dalam masing-masing kelompok. Kita anggap mekanisme menyalin sama untuk keduanya. Setelah positif pertama, peluang positif berikutnya jadi r + (1 − r) × 0,95 untuk D dan r + (1 − r) × 0,05 untuk Dᶜ. Saat r = 1, melihat hasil kedua negatif mustahil dalam model ini.</p>
+<p>Dengan dua tes baru yang independen di tiap kelompok (<em>conditional independence</em>), satu positif disusul satu negatif punya pengali 19 × (1/19) = 1. Peluang kembali ke 1% karena tingkat kesalahan pada contoh ini simetris. Tes dengan angka berbeda bisa memberi hasil lain.</p></section>
+<section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
+<section class="question" data-answer="1"><h3>1. Lo menerima salinan persis hasil positif yang sudah dipakai. Berapa pengali odds dari salinan itu?</h3><div class="options"><button aria-pressed="false"><b>A</b>0</button><button aria-pressed="false"><b>B</b>1</button><button aria-pressed="false"><b>C</b>19</button></div><p role="status" hidden><b></b> Kalau hasil pertama positif, salinannya pasti positif di kedua kelompok. Rasio likelihood tambahan adalah 1/1.</p></section>
+<section class="question" data-answer="0"><h3>2. Dalam model Fred, dua tes baru independen di tiap kelompok status. Hasilnya positif lalu negatif. Berapa peluang akhir D?</h3><div class="options"><button aria-pressed="false"><b>A</b>1%</button><button aria-pressed="false"><b>B</b>16,10%</button><button aria-pressed="false"><b>C</b>78,48%</button></div><p role="status" hidden><b></b> Pengali positif 19 dan pengali negatif 1/19 saling meniadakan. Odds kembali ke 1/99, jadi peluangnya 1/100.</p></section>
+</section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="https://github.com/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2002%20-%20Conditional%20Probability/04-independence.md">Materi lengkap di GitHub ↗</a></div>
+<nav aria-label="Pindah halaman" class="next"><a href="independence.html">← §2.5</a><a class="primary" href="monty-hall.html">Lanjut ke §2.7.1 <span>→</span></a></nav></main></div>
+<footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability/tree/main/Chapter%2002%20-%20Conditional%20Probability/">Chapter 2 di GitHub ↗</a></footer>
+</body></html>

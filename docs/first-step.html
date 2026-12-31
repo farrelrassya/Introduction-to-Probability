@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Condition on the first step · Introduction to Probability</title>
+<meta name="description" content="Berapa peluang sebuah populasi akhirnya habis? Lihat satu menit pertama, lalu perhatikan bagaimana masalah yang sama muncul lagi.">
+<link rel="icon" href="die.svg" type="image/svg+xml">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="conditional.css?v=2.1">
+<script defer src="conditional.js?v=2.1"></script>
+</head>
+<body data-section="2.7.2">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+<nav aria-label="Sumber belajar"><a href="chapter-02.html#daftar">Daftar isi</a><a href="https://github.com/farrelrassya/Introduction-to-Probability" class="gh">GitHub ↗</a><a class="outline" href="https://colab.research.google.com/github/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2002%20-%20Conditional%20Probability/02_Conditional_Probability.ipynb">Buka Colab ↗</a></nav></div></header>
+<noscript>Aktifkan JavaScript untuk menjalankan eksperimen dan kuis. Materi di bawah tetap bisa dibaca.</noscript>
+
+<div class="wrap layout">
+<aside><details open id="chapters"><summary>Chapter 02 <small>Daftar isi</small></summary>
+<div class="links"><a href="conditioning.html" data-progress="2.1"><span>2.1</span>Informasi baru<i></i></a><a href="conditional-probability.html" data-progress="2.2"><span>2.2</span>Definisi & intuisi<i></i></a><a href="bayes.html" data-progress="2.3"><span>2.3</span>Bayes & LOTP<i></i></a><a href="evidence.html" data-progress="2.4"><span>2.4</span>Bukti tambahan<i></i></a><a href="independence.html" data-progress="2.5"><span>2.5</span>Independence<i></i></a><a href="updating.html" data-progress="2.6"><span>2.6</span>Update Bayes<i></i></a><a href="monty-hall.html" data-progress="2.7.1"><span>2.7.1</span>Monty Hall<i></i></a><a href="first-step.html" aria-current="page" data-progress="2.7.2"><span>2.7.2</span>First-step analysis<i></i></a><a href="paradoxes.html" data-progress="2.8"><span>2.8</span>Pitfalls & paradoxes<i></i></a><a href="recap-02.html" data-progress="2.9"><span>2.9</span>Recap<i></i></a><a href="lab-02.html" data-progress="2.10"><span>2.10</span>Python lab<i></i></a></div></details>
+<div class="track"><progress max="11" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
+<main id="main"><div class="intro"><p class="eyebrow">§2.7.2 &nbsp; / &nbsp; Condition on the first step</p><h1>Mulai dari satu langkah</h1><p>Berapa peluang sebuah populasi akhirnya habis? Lihat satu menit pertama, lalu perhatikan bagaimana masalah yang sama muncul lagi.</p></div>
+<nav class="jump" aria-label="Langsung ke eksperimen"><a href="#extinct">Bobo ↓</a><a href="#walk">Gambler’s ruin ↓</a><a href="#quiz">Kuis ↓</a></nav>
+<section class="lab" id="extinct" aria-labelledby="extinct-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="extinct-title">Kapan Bobo punah?</h2></div><p class="instruction">Mulai dengan satu ameba. Setiap menit masing-masing ameba menyisakan 0, 1, atau 2 ameba dengan peluang sama dan saling independen.</p><div class="workspace" data-lab="extinct"></div></section>
+<section class="prose"><h2>Kapan persoalan dimulai lagi?</h2><p>Dalam model Bobo, setiap menit satu ameba bisa mati, tetap satu, atau membelah jadi dua dengan peluang sama. Setiap individu mengikuti aturan yang sama secara independen. Kalau kolam kosong, selamanya kosong. Misalkan <em>x</em> peluang seluruh keturunan satu ameba akhirnya punah.</p>
+<div class="tab"><table><thead><tr><th>Jumlah ameba setelah semenit</th><th>Syarat kepunahan</th><th>Peluang akhirnya punah dari sini</th></tr></thead><tbody>
+<tr><td>0</td><td>Sudah punah</td><td>1</td></tr><tr><td>1</td><td>Kembali ke awal</td><td>x</td></tr><tr><td>2</td><td>Kedua garis keturunan harus punah</td><td>x²</td></tr></tbody></table></div>
+<p>Kenapa dikuadratkan? Masing-masing garis punya peluang x untuk punah dan keduanya independen. Mengambil rata-rata tiga baris memberi persamaan untuk x itu sendiri.</p>
+<div class="formula">x = (1 + x + x²)/3<br>x² − 2x + 1 = 0 &nbsp; ⇒ &nbsp; (x − 1)² = 0</div>
+<p>Satu-satunya solusi adalah x = 1. Ini pernyataan tentang waktu tak terbatas. Untuk batas waktu tertentu masih ada peluang Bobo tetap sendirian setiap menit. Contohnya dua menit berturut-turut tetap satu punya peluang 1/9.</p></section>
+<section class="prose"><h2>Dari satu menit ke menit berikutnya</h2><p>Definisikan xₜ sebagai peluang sudah punah paling lambat menit t. Mulai dengan x₀ = 0 karena kolam masih berisi Bobo. Kondisikan pada menit pertama, lalu berikan sisa t menit untuk tiap keturunan.</p>
+<div class="formula">xₜ₊₁ = (1 + xₜ + xₜ²)/3</div>
+<p>Jadi x₁ = 1/3 dan x₂ = (1 + 1/3 + 1/9)/3 = 13/27. Selisih x₂ − x₁ adalah peluang punah tepat pada menit kedua. Mengulang hitungan ini sampai t = 100 memberi sekitar 97,19%.</p></section>
+<section class="prose"><h2>Gambler’s ruin</h2><p>Bayangkan permainan token. A punya i token dari total N milik dua pemain. Tiap ronde independen. A menerima satu token dengan peluang p atau kehilangan satu dengan peluang q = 1 − p. Permainan berhenti di nol atau N. Tulis uᵢ sebagai peluang A mencapai N lebih dulu dari posisi i.</p>
+<p>Di kedua ujung, jawabannya sudah pasti. <strong>Boundary conditions</strong> berlaku untuk semua p. Di tengah, hitung lewat dua kemungkinan hasil ronde pertama.</p>
+<div class="formula">u₀ = 0 &nbsp; · &nbsp; u<sub>N</sub> = 1<br>uᵢ = p uᵢ₊₁ + q uᵢ₋₁</div>
+<p>Ambil N = 3 dan p = 1/2. Mulai dengan satu token memberi u₁ = u₂/2. Dari dua token, u₂ = 1/2 + u₁/2. Substitusi memberi u₁ = 1/4 + u₁/4. Maka u₁ = 1/3 dan u₂ = 2/3. Simbol p hanya untuk satu ronde, sedangkan uᵢ untuk seluruh permainan.</p></section>
+<section class="lab" id="walk" aria-labelledby="walk-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="walk-title">Siapa yang mengumpulkan 200 token?</h2></div><p class="instruction">Geser jumlah token awal dan peluang A menang per ronde. Bandingkan 49%, 50%, dan 51% saat kedua pemain mulai sama kuat.</p><div class="workspace" data-lab="walk"></div></section>
+<section class="prose"><h2>Menjumlahkan jarak antarpeluang</h2><p>Tulis uᵢ = (p + q)uᵢ, lalu pindahkan suku sejenis. Hasilnya p(uᵢ₊₁ − uᵢ) = q(uᵢ − uᵢ₋₁). Untuk 0 &lt; p &lt; 1, selisih berturut-turut membentuk deret geometri dengan rasio r = q/p.</p>
+<p>Jumlah i selisih pertama membawa kita dari nol ke uᵢ. Jumlah semua N selisih sama dengan satu. Bagi jumlah pertama dengan jumlah kedua untuk menghilangkan faktor awal. Ketika r ≠ 1, kalikan pembilang dan penyebut dengan 1 − r untuk mencoret suku tengah.</p>
+<div class="formula">uᵢ = <span class="frac"><span>1 − r<sup>i</sup></span><span>1 − r<sup>N</sup></span></span> &nbsp; jika 0 &lt; p &lt; 1 dan p ≠ ½</div>
+<p>Untuk p = 1/2, semua selisih sama sehingga uᵢ = i/N. Untuk p = 0 atau p = 1 dari posisi di tengah, A berturut-turut pasti kalah atau pasti menang.</p>
+<p>Di contoh buku, A mulai dengan 100 dari 200 token dan p = 0,49. Dengan r = 51/49, penyebutnya bisa difaktorkan sebagai (1 − r¹⁰⁰)(1 + r¹⁰⁰). Jadi u₁₀₀ = 1/(1 + r¹⁰⁰) ≈ 1,80%. Selisih kecil tiap ronde terus berpengaruh selama perjalanan ke batas.</p><p>Bagaimana dengan B? Tukar perannya. B mulai dengan 100 token dan peluang menang satu ronde 0,51. Rumus yang sama memberi 1/(1 + (49/51)¹⁰⁰) ≈ 98,20%. Kedua peluang akhir tepat berjumlah satu. Jadi peluang permainan ini berlangsung selamanya adalah nol.</p></section>
+<section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
+<section class="question" data-answer="2"><h3>1. Dua garis keturunan independen masing-masing punya peluang 1/3 punah dalam semenit. Berapa peluang keduanya punah dalam semenit?</h3><div class="options"><button aria-pressed="false"><b>A</b>1/3</button><button aria-pressed="false"><b>B</b>2/3</button><button aria-pressed="false"><b>C</b>1/9</button></div><p role="status" hidden><b></b> Dua-duanya harus punah. Independensi memberi (1/3) × (1/3) = 1/9.</p></section>
+<section class="question" data-answer="1"><h3>2. A punya dua dari delapan token. Tiap ronde adil. Berapa peluang A mengumpulkan semuanya?</h3><div class="options"><button aria-pressed="false"><b>A</b>1/2</button><button aria-pressed="false"><b>B</b>1/4</button><button aria-pressed="false"><b>C</b>3/4</button></div><p role="status" hidden><b></b> Dalam permainan adil tiap selisih adalah 1/8. Dua langkah dari nol berarti peluang 2/8.</p></section>
+</section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="https://github.com/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2002%20-%20Conditional%20Probability/05-first-step.md">Materi lengkap di GitHub ↗</a></div>
+<nav aria-label="Pindah halaman" class="next"><a href="monty-hall.html">← §2.7.1</a><a class="primary" href="paradoxes.html">Lanjut ke §2.8 <span>→</span></a></nav></main></div>
+<footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability/tree/main/Chapter%2002%20-%20Conditional%20Probability/">Chapter 2 di GitHub ↗</a></footer>
+</body></html>
