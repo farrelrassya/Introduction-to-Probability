@@ -114,6 +114,18 @@ function setup(root,controls,draw) {
   guide=document.createElement('div')
   guide.className='walkthrough'
   guide.innerHTML='<div aria-live="polite" aria-atomic="true"><span class="exampleNo"></span><h3></h3><p></p></div><div class="walkActions"><button type="button" class="advance go"></button><button type="button" class="manual"></button></div>'
+  // Reserve the tallest explanation in this example at the current screen width.
+  // Layout-only placeholders are hidden from reading and keyboard navigation.
+  const messages=guide.firstElementChild
+  messages.classList.add('sampleText')
+  for(const [,heading,tipText] of steps){
+    const spacer=document.createElement('div')
+    spacer.className='reserveText'
+    spacer.setAttribute('aria-hidden','true')
+    spacer.dataset.heading=heading
+    spacer.dataset.tip=tipText
+    messages.append(spacer)
+  }
   root.prepend(guide)
   count=$('.exampleNo',guide)
   lead=$('h3',guide)
@@ -304,7 +316,7 @@ labs.hidden=root=>{
   setup(root,pick('coin','Apa yang diketahui?',['Belum tahu','Biasa','Berat sebelah']),({coin})=>{
     const p=[.625,.5,.75][coin],hh=[13/32,.25,9/16][coin]
     return [compare(['Peluang H kedua',p],['Jika H pertama sudah muncul',hh/p])+meter('P(H₁ dan H₂)',hh)+meter('P(H₁) × P(H₂)',p*p,true),
-      coin?'Jenis koin sudah pasti. Lemparan pertama tidak memberi informasi tentang lemparan kedua.':'H pada lemparan pertama membuat koin berat sebelah lebih mungkin terpilih. Dua hasil jadi bergantung karena lo memakai koin tersembunyi yang sama.']
+      coin?'Jenis koin sudah pasti. Lemparan pertama tidak memberi informasi tentang lemparan kedua.':'H pada lemparan pertama membuat koin berat sebelah lebih mungkin terpilih. Dua hasil jadi bergantung karena kamu memakai koin tersembunyi yang sama.']
   })
 }
 labs.cry=root=>{
@@ -346,13 +358,13 @@ labs.doors=root=>{
   root.classList.add('game')
   let car=randomInt(3)+1,choice,opened,other,final,wins=[0,0],played=[0,0]
   function show(focus=false){
-    const caption=!choice?'Pilih satu pintu':!final?'Bertahan atau pindah?':car===final?'Lo dapat mobil!':'Lo dapat kambing'
+    const caption=!choice?'Pilih satu pintu':!final?'Bertahan atau pindah?':car===final?'Kamu dapat mobil!':'Kamu dapat kambing'
     const doors=[1,2,3].map(i=>{
       const open=final||opened===i,selected=i===(final||choice)
       const prize=car===i?'Mobil':'Kambing'
-      const status=open?prize:choice===i?'Pilihan lo':choice?'Tersisa':'Pintu '+i
-      const aria='Pintu '+i+(open?', '+prize:'')+(selected?', pilihan lo':'')
-      return `<button class="door ${open?'open':''} ${selected?'mine':''}" data-pick="${i}" aria-label="${aria}" ${choice?'disabled':''}><span class="panelDoor">${open?prizeArt(i===car):'<b>'+i+'</b><i></i>'}</span><small>${status}${final&&selected?' · pilihan lo':''}</small></button>`
+      const status=open?prize:choice===i?'Pilihanmu':choice?'Tersisa':'Pintu '+i
+      const aria='Pintu '+i+(open?', '+prize:'')+(selected?', pilihanmu':'')
+      return `<button class="door ${open?'open':''} ${selected?'mine':''}" data-pick="${i}" aria-label="${aria}" ${choice?'disabled':''}><span class="panelDoor">${open?prizeArt(i===car):'<b>'+i+'</b><i></i>'}</span><small>${status}${final&&selected?' · pilihanmu':''}</small></button>`
     }).join('')
     const controls=!choice?'':!final?button('stay','Tetap di '+choice,'')+button('swap','Pindah ke '+other):button('again','Main lagi ↻')
     const text=!choice?'Satu mobil, dua kambing. Cari mobilnya.':!final?`Monty membuka pintu ${opened}. Ada kambing.`:
@@ -450,7 +462,7 @@ labs.extinct=root=>{
       const v=familyPath(t),last=v[v.length-1],elapsed=v.length-1
       const label=last?'Menit '+elapsed+' · masih ada '+number(last)+' ameba':'Punah di menit '+elapsed+' dari '+t
       path=readout(label)+boboDots(last)+trail(v,Math.max(...v),'Banyak ameba sepanjang waktu. '+label)+'<small>Mendatar = menit · Tegak = jumlah ameba di satu percobaan</small>'
-      note=`${last?'Keluarga ini masih hidup di batas waktu.':'Begitu jumlah ameba nol, kolam tetap kosong.'} Ini satu hasil acak. Persentase teori menggabungkan semua kemungkinan, jadi angkanya tetap saat lo mengundi lagi.`
+      note=`${last?'Keluarga ini masih hidup di batas waktu.':'Begitu jumlah ameba nol, kolam tetap kosong.'} Ini satu hasil acak. Persentase teori menggabungkan semua kemungkinan, jadi angkanya tetap saat kamu mengundi lagi.`
     }else{
       path=boboDots(1)+'<small>Awal · satu ameba</small>'+landscape(x,'Peluang sudah punah menurut waktu',[[t,x[t]]])+'<small>Mendatar = menit · Tegak = peluang sudah punah</small>'
     }

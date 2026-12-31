@@ -119,6 +119,18 @@ function setup(root,controls,draw) {
   guide=document.createElement('div')
   guide.className='walkthrough'
   guide.innerHTML='<div aria-live="polite" aria-atomic="true"><span class="exampleNo"></span><h3></h3><p></p></div><div class="walkActions"><button type="button" class="advance go"></button><button type="button" class="manual"></button></div>'
+  // Reserve the tallest explanation in this example at the current screen width.
+  // Layout-only placeholders are hidden from reading and keyboard navigation.
+  const messages=guide.firstElementChild
+  messages.classList.add('sampleText')
+  for(const [,heading,tipText] of steps){
+    const spacer=document.createElement('div')
+    spacer.className='reserveText'
+    spacer.setAttribute('aria-hidden','true')
+    spacer.dataset.heading=heading
+    spacer.dataset.tip=tipText
+    messages.append(spacer)
+  }
   root.prepend(guide)
   count=$('.exampleNo',guide)
   lead=$('h3',guide)
@@ -323,7 +335,7 @@ function countLab(root,all){
     const paged=keys.length>12?`<div class="pages"><button aria-label="Sebelumnya" data-act="prev" ${page?'':'disabled'}>←</button>${page+1} / ${Math.ceil(keys.length/12)}<button aria-label="Berikutnya" data-act="next" ${(page+1)*12<keys.length?'':'disabled'}>→</button></div>`:''
     const how=!total?'':order?repeat?'Setiap langkah punya '+n+' pilihan.':'Setiap kali kita memilih, pilihan yang tersisa berkurang satu.':repeat?'Untuk '+k+' benda dan '+n+' jenis, sisipkan '+(n-1)+' pemisah. Jadi ada '+k+' + '+(n-1)+' = '+(n+k-1)+' tempat. Pilih '+k+' untuk benda.':'C('+n+', '+k+') dibaca “pilih '+k+' dari '+n+' tanpa memperhatikan urutan”.'
     return [metric('Banyak hasil berbeda',total?number(groups.size):'0 hasil (k &gt; n)',total?desc+' = '+number(groups.size):'')+`<div class="picks">${picks}</div>`+paged+(rows?`<div class="readout">Urutan untuk ${picked} · ${rows.join(' · ')}</div><small>${how}</small>`:''),
-      rows?`Jika setiap pilihan sama mungkin, <b>${picked}</b> muncul lewat ${rows.length} dari ${number(total)} urutan. ${!order&&repeat&&k>1&&n>1?'Coba bandingkan hasil yang hurufnya sama semua dengan yang hurufnya berbeda. Berapa urutan yang menghasilkan masing-masing pilihan?':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Ada '+n+' label dan lo perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
+      rows?`Jika setiap pilihan sama mungkin, <b>${picked}</b> muncul lewat ${rows.length} dari ${number(total)} urutan. ${!order&&repeat&&k>1&&n>1?'Coba bandingkan hasil yang hurufnya sama semua dengan yang hurufnya berbeda. Berapa urutan yang menghasilkan masing-masing pilihan?':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Ada '+n+' label dan kamu perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
   })
 }
 labs.orders=root=>countLab(root,false)

@@ -1,0 +1,158 @@
+/* Navigation for the five chapter covers */
+.chapterSwitch.volume{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.volume a{flex-direction:column;align-items:center;gap:3px;line-height:1.35;text-align:center;padding:13px 2px}
+.volume a span{font-size:11px}
+.volume b{font-size:14px;text-wrap:balance}
+body[data-chapter] .lesson i{margin-left:auto;color:var(--green)}
+body[data-chapter] .lesson .sectionNo{min-width:52px}
+body[data-chapter] .hero3 h1,body[data-chapter] .hero5 h1{font-size:clamp(46px,5vw,65px)}
+.hero3 h1 em{display:block;font-size:.78em;line-height:1.14}
+.newDemo {font-variant-numeric:tabular-nums}
+.newDemo .kicker,.pair3 span,.tally3 small,.graph-note,.metric small{display:block;font-size:14px;color:var(--quiet);line-height:1.45}
+.newDemo .kicker{font-weight:650;letter-spacing:.015em;color:var(--deep)}
+.pair3,.face3,.die4,.pillsV,.nodesV {display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pair3{gap:15%;margin:18px 0 14px;text-align:center}
+.mint3{display:grid;place-items:center;height:91px;width:91px;margin:0 auto 12px;border-radius:100%;background:#e0f5ea;color:var(--deep);border:2px solid #207b69;outline:1px dashed #4b8e7c;outline-offset:-8px;font:italic 48px var(--serif);box-shadow:0 4px #186757}
+.amber3{color:#85421f;background:#fff0d7;border-color:#ae6530;outline-color:#cf966b;box-shadow:0 4px #a95d2b}
+.tally3{padding:12px;background:var(--paper);text-align:center;border-radius:13px}
+.tally3 b{display:block;color:var(--deep);font-size:22px}
+.face3{margin:16px 0 8px;gap:7px}.face3 button{flex:1;padding:6px}
+.newDemo .btns button{padding:10px 4px;line-height:1.22}
+.die4{margin:18px 0 10px;height:46px;gap:4px}
+.die4 b{color:var(--green);font:normal clamp(28px,4vw,45px)/1 sans-serif}
+.read4 .graph-note{text-align:center}
+.newDemo .slider{display:grid;gap:8px;margin-bottom:12px}
+.figure {display:block;width:100%;max-width:450px;margin:0 auto;overflow:visible;fill:var(--ink)}
+body[data-chapter] .workspace .view{overflow-wrap:anywhere}
+body[data-chapter] .inputs{margin:0}
+body[data-chapter] .view .metric strong{font-size:clamp(20px,2vw,26px);letter-spacing:-.03em}
+body[data-chapter] .inputs .select span{font-size:14px;overflow-wrap:normal;line-height:1.32}
+body[data-chapter] .slider output{flex-shrink:0}
+body[data-chapter] .links a{line-height:1.25}
+body[data-chapter] .prose p{overflow-wrap:break-word}
+body[data-chapter] .inputs label>span{line-height:1.35}
+body[data-chapter] .view .tab{width:100%}
+body[data-chapter] .view .tab th,body[data-chapter] .view .tab td{font-size:14px;white-space:normal;overflow-wrap:normal}
+body[data-chapter] .source{font-size:15px}
+body[data-chapter] .source pre{line-height:1.55;tab-size:4;font-size:14px;margin-top:14px}
+body[data-chapter] .source pre code{color:inherit;font-size:inherit}
+.pillsV{gap:6px}
+.pillsV b,.nodesV b,.pillsV span,.nodesV span{background:#eef3f1;color:var(--deep);font:500 15px/1.4 var(--mono);border-radius:7px;padding:6px 9px}
+.pillsV b,.nodesV b,.hitV{background:#d0ebdf;color:#075245;font-weight:bold}
+.nodesV{gap:7px}
+.nodesV b,.nodesV span{border-radius:50%;width:30px;height:30px;display:grid;place-items:center;padding:0}
+.nodesV span{background:#2f5057;color:#fff}
+.nodesV b{background:white;border:2px solid var(--green)}
+.nodesV .chosenV{outline:2px solid var(--rust);outline-offset:1px}
+.nodesV .missingV{opacity:.28}
+.cellsV{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:min(100%,235px);margin:auto}
+.cellsV span{display:grid;place-items:center;border-radius:5px;aspect-ratio:1;color:var(--quiet);background:#ecf1ef;font:14px var(--mono)}
+.cellsV .spotV,.pillsV .spotV{color:#fff;background:var(--rust)}
+.axisV {display:flex;align-items:stretch;padding:0 4px;justify-content:space-between;gap:5px;min-height:65px}
+.axisV>div{flex:1;background:var(--paper);border-radius:8px;padding:8px 2px;display:grid;place-items:center;font-size:14px}
+.axisV>div>b{font:600 16px var(--mono);color:var(--deep)}
+.axisV>div.hotV{background:var(--sand);outline:1px solid #c57c52}
+.axisV>div.hotV>b{color:var(--rust)}
+.promptV{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.promptV button{font-size:14px;padding:7px 10px}
+.alertV{color:var(--rust);font-weight:600}
+@media(max-width:1020px){
+ .volume b{font-size:13px}
+ .pair3{gap:24px}
+ body[data-chapter] .hero4 h1{font-size:clamp(46px,6.2vw,65px)}
+ body[data-chapter] .inputs .select:has(label:nth-child(3):last-child){grid-template-columns:1fr}
+}
+@media(max-width:740px){
+ .chapterSwitch.volume{display:flex;justify-content:space-between;gap:0}
+ .volume a{flex:1;min-height:45px;justify-content:center;padding:7px 0}
+ .volume a span{font-size:10px;letter-spacing:0}
+ .volume b{display:none}
+ body[data-chapter] .lesson .sectionNo{min-width:38px}
+ body[data-chapter] .hero3 h1,body[data-chapter] .hero5 h1{font-size:clamp(40px,10vw,52px)}
+ body[data-chapter] .view .tab th,body[data-chapter] .view .tab td{font-size:13px;padding:7px 4px}
+ .die4 b{font-size:clamp(26px,8.3vw,42px)}
+ body[data-chapter] .inputs .select:has(label:nth-child(3):last-child){grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+ .nodesV b,.nodesV span{width:25px;height:25px;font-size:14px}
+ .graph-note,.metric small{font-size:13px}
+ .newDemo .btns button{padding-inline:3px}
+}
+@media(max-width:475px){
+ .volume span{display:grid;gap:0;line-height:1.32}
+ .volume a span{font-size:0}
+ .volume a span::before{content:"Bab " attr(data-num);font:600 12px var(--mono)}
+ .newDemo .btns button{font-size:13px}
+ .mint3{width:76px;height:76px;font-size:39px}
+ .face3 button{min-width:40px;padding:4px}
+ .pillsV b,.pillsV span{font-size:14px}
+ .axisV{padding:0}
+ .axisV>div{font-size:12px}
+ .axisV>div>b{font-size:14px}
+}
+@media print{.volume,.newDemo{display:none!important}}
+
+body[data-chapter] .intro .firstIdea{margin-top:12px;padding:0 0 0 16px;border-left:3px solid #75b39b;color:var(--deep);font-size:17px;line-height:1.55;max-width:68ch}
+.tocText small{font-weight:400;line-height:1.45;color:#365158;font-size:16px}
+.tocText strong{line-height:1.13;text-wrap:pretty}
+.origTopic{max-width:740px;margin:16px auto 0;color:var(--quiet);font-size:14px}
+@media(max-width:740px){
+ .tocText small{font-size:14px;line-height:1.45}
+ body[data-chapter] .intro .firstIdea{font-size:16px}
+ .toc .lesson{align-items:baseline;gap:9px}
+}
+
+.moreColab{display:none}
+@media(max-width:550px){
+ .moreColab{display:block}
+ .bar nav a.colabLink{display:none}
+}
+
+/* Show the ten equal intervals before introducing a density. */
+.hero5 .newDemo{padding-block:22px}
+.slots5{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 4px}
+.slots5 b{border-radius:6px;background:#e9efeb;color:#536462;font:600 16px/2.7 var(--mono);text-align:center}
+.slots5 .here5{color:white;background:#00695b}
+.slots5 .half5{color:var(--deep);background:linear-gradient(to right,#7dceb3 50%,#e9efeb 50%)}
+.clock5{display:flex;justify-content:space-between;color:var(--quiet);font:14px var(--mono);margin-bottom:13px}
+.wait5{font-size:16px;line-height:1.45}
+.wait5 .tally3{background:#eff8f2;padding:12px 14px;margin:12px 0;text-align:left}
+.wait5 .tally3 small{color:#245445;font-size:15px}
+.wait5 .tally3 b{font-size:19px;margin-top:4px}
+.case5{font-size:15px;line-height:1.45;color:#354e55}
+.hero5 .newDemo .slider{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;gap:4px}
+.hero5 .newDemo .slider input{margin-bottom:0}
+@media(max-width:440px){.slots5{gap:3px}.slots5 b{font-size:14px}.wait5 .tally3 b{font-size:17px}.case5{font-size:14px}}
+
+/* Reserve space for explanations without moving the forward button between steps. */
+.guided .walkthrough{justify-content:flex-start}
+.sampleText{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+.sampleText .exampleNo{grid-area:1/1;align-self:start}
+.sampleText h3{grid-area:2/1;align-self:start}
+.sampleText p{grid-area:3/1;align-self:start}
+.sampleText .reserveText{display:contents;visibility:hidden;pointer-events:none}
+.reserveText::before{content:attr(data-heading);font:500 24px/1.18 var(--serif);letter-spacing:-.025em;margin:8px 0 10px;text-wrap:balance;grid-area:2/1}
+.reserveText::after{content:attr(data-tip);font-size:15px;line-height:1.55;grid-area:3/1}
+.guided .walkActions{align-items:start}
+.guided .walkActions .advance{line-height:1.3}
+@media(max-width:1050px){.reserveText::before{font-size:23px}}
+.cellsV{grid-template-columns:repeat(7,1fr);width:min(100%,260px);gap:3px}
+.cellsV .sideDie{color:#006256;font-weight:650;background:white}
+.pillsV .cardPos{display:block;padding:2px 0 0;border-top:1px solid #95afa6;font:12px/1.4 var(--mono);color:#4e6965;margin-top:3px}
+.pillsV.cards4>span,.pillsV.cards4>b{font-size:18px;text-align:center;padding:6px 9px}
+.pairPlot{display:grid;width:100%;margin:0 auto;gap:4px;max-width:420px}
+.pairPlot .figure{display:block;width:100%;margin:0}
+[data-lab="wadah"] .inputs:has([name="c"][value="0"]:checked) fieldset:nth-of-type(2){display:none}
+body[data-chapter] .view .tab th{white-space:normal}
+body[data-chapter] .view .tab td{overflow-wrap:normal}
+body[data-chapter] [data-lab="bobot"] .view .tab th,body[data-chapter] [data-lab="bobot"] .view .tab td{padding-inline:4px}
+@media(max-width:420px){
+ body[data-chapter] [data-lab="bobot"] .view .tab th,body[data-chapter] [data-lab="bobot"] .view .tab td{font-size:12px;padding-inline:2px}
+}
+
+@media(max-width:740px){
+ .reserveText::before{font-size:22px;margin:6px 0}
+ .reserveText::after{font-size:14px}
+ .guided .walkActions{grid-template-columns:minmax(0,1fr) 100px}
+ .guided .walkActions .manual{min-height:45px}
+}
+@media(max-width:380px){.guided .walkActions{grid-template-columns:minmax(0,1fr) 84px}}
+.mathSymbol{font:1.05em math,serif}

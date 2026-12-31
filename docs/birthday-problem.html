@@ -95,14 +95,14 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
 </header>
 <main>
   <section class="intro">
-    <p class="kicker"><a href="multiplication.html">← §1.4.1 &nbsp; / &nbsp; Multiplication rule</a></p>
-    <h1>The <em>Birthday</em> Problem</h1>
+    <p class="kicker"><a href="multiplication.html">← §1.4.1 &nbsp; / &nbsp; Aturan perkalian</a></p>
+    <h1>Kapan dua orang <em>berulang tahun</em> di tanggal yang sama?</h1>
     <p>Di kelas berisi 22 orang, peluang ada dua orang yang ulang tahunnya sama masih di bawah 50%. Coba tambahkan satu orang dan lihat apa yang berubah.</p>
   </section>
   <div class="panel">
     <div class="experiment">
       <section class="controls" aria-label="Pengaturan simulasi">
-        <div class="row"><label for="k">Jumlah orang per kelas</label><output id="people" for="k">23</output></div>
+        <div class="row"><label for="k">Jumlah orang per kelas</label><output id="people" for="k">22</output></div>
         <input type="range" id="k" min="1" max="60" step="1" value="22">
         <div class="group" role="group" aria-label="Pilih ukuran kelas">
           <button data-k="22" aria-pressed="true">22</button><button data-k="23">23</button><button data-k="30">30</button><button data-k="57">57</button>
@@ -176,13 +176,13 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
       <p class="kicker">Cek pemahaman</p>
       <h3>Di kelas berisi 23 orang, mana yang lebih mungkin?</h3>
       <div class="group" role="group" aria-label="Jawaban">
-        <button data-a="0">A. Ada teman yang ulang tahunnya sama dengan lo.</button>
+        <button data-a="0">A. Ada teman yang ulang tahunnya sama dengan kamu.</button>
         <button data-a="1">B. Ada pasangan mana pun dengan ulang tahun yang sama.</button>
         <button data-a="2">C. Keduanya punya peluang yang sama.</button>
       </div>
       <p role="status" id="feedback"></p><details class="coverMath"><summary>Bandingkan kedua peluang</summary><div class="equation" id="rumus-1" tabindex="-1"><h3>Kalau satu orang sudah ditentukan</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>364</mn></mrow><mrow><mn>365</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>22</mn></mrow></msup></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><ol><li>A berarti setidaknya ada satu teman yang ulang tahunnya sama dengan kita. Anggap semua tanggal sama mungkin dan tanggal lahir setiap orang saling bebas. Misalkan tanggal ulang tahun kita sudah diketahui. Setiap teman punya 364 kemungkinan tanggal lain.</li><li>Kalikan peluang 364/365 sebanyak 22 kali. Hasilnya adalah peluang tidak seorang pun dari 22 temanmu punya tanggal ulang tahun yang sama dengan kita.</li><li>Kurangi hasil itu dari satu. Peluangnya sekitar 5,86%. Kalau siapa saja boleh jadi pasangan, peluangnya sekitar 50,73%.</li></ol></details></div></details>
     </section>
-    <a href="#k">↑ Ubah ukuran kelas</a> &nbsp; · &nbsp; <a href="lab.html">Uji triple di §1.8 →</a>
+    <a href="#k">↑ Ubah ukuran kelas</a> &nbsp; · &nbsp; <a href="lab.html">Cari tiga orang di §1.8 →</a>
   </article>
 </main>
 <footer><span>Diadaptasi dari Blitzstein &amp; Hwang, <em>Introduction to Probability</em>, edisi kedua · 1.4.10 dan 1.8</span><a href="https://github.com/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/02-multiplication.md">Baca materi di GitHub ↗</a></footer>
@@ -282,12 +282,12 @@ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
   if(b.dataset.a!=='1'){
     misses.add(b.dataset.a)
     if(misses.size===1){
-      $('#feedback').textContent='Petunjuk · Misalkan dua teman lo lahir di hari yang sama, sedangkan lo lahir di bulan lain. Di pilihan mana itu ikut dihitung?'
+      $('#feedback').textContent='Petunjuk · Misalkan dua temanmu lahir di hari yang sama, sedangkan kamu lahir di bulan lain. Di pilihan mana itu ikut dihitung?'
       return
     }
   }
   $('#feedback').textContent=(b.dataset.a==='1'?'Tepat. ':'Jawaban B. ')+
-    'Di A, lo harus terlibat. Peluangnya 1 − (364/365)²² ≈ '+percent(1-Math.pow(364/365,22))+'. Di B, pasangan mana pun boleh cocok, termasuk dua teman lo. Peluangnya '+percent(chances[23])+'.'
+    'Di A, kamu harus terlibat. Peluangnya 1 − (364/365)²² ≈ '+percent(1-Math.pow(364/365,22))+'. Di B, pasangan mana pun boleh cocok, termasuk dua temanmu. Peluangnya '+percent(chances[23])+'.'
 })
 update()
 new ResizeObserver(paint).observe(curve)
