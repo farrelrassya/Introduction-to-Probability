@@ -8,6 +8,12 @@ Ask two people if they share a birthday. Now ask an entire class if *any* two pe
 
 This chapter teaches you how to describe those chances, decide which outcomes deserve equal weight and check an answer by running the experiment in Python.
 
+## Interactive edition
+
+[**Buka Chapter 1 dalam bahasa Indonesia →**](https://farrelrassya.github.io/Introduction-to-Probability/)
+
+[1.1](https://farrelrassya.github.io/Introduction-to-Probability/why.html) · [1.2](https://farrelrassya.github.io/Introduction-to-Probability/pebbles.html) · [1.3](https://farrelrassya.github.io/Introduction-to-Probability/naive.html) · [1.4.1](https://farrelrassya.github.io/Introduction-to-Probability/multiplication.html) · [1.4.2](https://farrelrassya.github.io/Introduction-to-Probability/overcounting.html) · [1.5](https://farrelrassya.github.io/Introduction-to-Probability/proofs.html) · [1.6](https://farrelrassya.github.io/Introduction-to-Probability/probability.html) · [1.7](https://farrelrassya.github.io/Introduction-to-Probability/recap.html) · [1.8](https://farrelrassya.github.io/Introduction-to-Probability/lab.html)
+
 ## Reading guide
 
 Start with [From a question to a probability](01-sample-spaces.md). Each lesson ends with questions you can try before opening the answers. You can read the lessons without running any code.
