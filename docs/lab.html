@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R · Python lab · Introduction to Probability</title>
+<meta name="description" content="Di satu kelas, dua orang bisa berbagi tanggal ulang tahun. Kalau syaratnya dinaikkan jadi tiga orang, seberapa besar kelas yang kita butuhkan?">
+<link rel="icon" href="die.svg" type="image/svg+xml">
+<link rel="stylesheet" href="book.css">
+<script defer src="experiments.js"></script>
+</head>
+<body data-section="1.8">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+<nav aria-label="Sumber belajar"><a href="index.html#daftar">Daftar isi</a><a href="https://github.com/farrelrassya/Introduction-to-Probability" class="gh">GitHub ↗</a><a class="outline" href="https://colab.research.google.com/github/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/01_Probability_and_Counting.ipynb">Buka Colab ↗</a></nav></div></header>
+<noscript>Aktifkan JavaScript untuk menjalankan eksperimen dan kuis. Materi di bawah tetap bisa dibaca.</noscript>
+
+<div class="wrap layout">
+<aside><details open id="chapters"><summary>Chapter 01 <small>Daftar isi</small></summary><div class="links"><a href="why.html"  data-progress="1.1"><span>1.1</span>Why probability?<i></i></a><a href="pebbles.html"  data-progress="1.2"><span>1.2</span>Pebble World<i></i></a><a href="naive.html"  data-progress="1.3"><span>1.3</span>Naive probability<i></i></a><a href="multiplication.html"  data-progress="1.4.1"><span>1.4.1</span>Multiplication rule<i></i></a><a href="overcounting.html"  data-progress="1.4.2"><span>1.4.2</span>Overcounting<i></i></a><a href="proofs.html"  data-progress="1.5"><span>1.5</span>Story proofs<i></i></a><a href="probability.html"  data-progress="1.6"><span>1.6</span>Probability axioms<i></i></a><a href="recap.html"  data-progress="1.7"><span>1.7</span>Recap<i></i></a><a href="lab.html"  aria-current="page" data-progress="1.8"><span>1.8</span>Python lab<i></i></a></div></details>
+    <div class="track"><progress max="9" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
+<main id="main"><div class="intro"><p class="eyebrow">§1.8 &nbsp; / &nbsp; R · Python lab</p><h1>Menguji teori lewat simulasi</h1><p>Di satu kelas, dua orang bisa berbagi tanggal ulang tahun. Kalau syaratnya dinaikkan jadi tiga orang, seberapa besar kelas yang kita butuhkan?</p></div>
+<section class="lab" id="birthdays" aria-labelledby="birthdays-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="birthdays-title">Birthday lab</h2></div><p class="instruction">Bandingkan dua atau tiga orang yang berbagi tanggal. Tanggal lahir tiap orang diundi secara independen.</p><div class="workspace" data-lab="birthdays"></div></section>
+<section class="prose"><h2>Dari R ke Python</h2><p>Bagian 1.8 memakai R di buku. Di sini lo bisa mengutak-atik model langsung di browser. Kode pendampingnya memakai Python seperti di <a href="https://colab.research.google.com/github/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/01_Probability_and_Counting.ipynb">notebook Colab</a>. Salin potongan yang ingin lo coba ke satu sel dan jalankan.</p>
+<p>R memakai <em>vector</em> untuk menyimpan banyak nilai sekaligus. Padanan yang cocok di Python adalah array NumPy. Indeks pertama di R adalah 1. Di Python mulainya 0, jadi nilai kedua diambil dengan indeks 1. Batas akhir <em>slice</em> di Python tidak ikut diambil.</p>
+<div class="tab"><table><thead><tr><th>Tujuan</th><th>R</th><th>Python</th></tr></thead><tbody>
+<tr><td>Urutan 1 sampai 5</td><td><code>1:5</code></td><td><code>np.arange(1, 6)</code></td></tr>
+<tr><td>Balik urutan</td><td><code>rev(x)</code></td><td><code>x[::-1]</code></td></tr>
+<tr><td>Buang elemen kedua</td><td><code>x[-2]</code></td><td><code>np.delete(x, 1)</code></td></tr>
+<tr><td>Jumlah dan nilai maksimum</td><td><code>sum(x), max(x)</code></td><td><code>x.sum(), x.max()</code></td></tr></tbody></table></div>
+<p>Di Python, x[-2] justru memilih elemen kedua dari belakang. Operasi seperti x + 2 pada array menambahkan skalar ke tiap elemen. Untuk dua array satu dimensi, gunakan panjang sama atau panjang satu agar ukurannya cocok.</p></section>
+<section class="lab" id="vector" aria-labelledby="vector-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="vector-title">Indeks dan operasi vector</h2></div><p class="instruction">Pilih satu operasi. Perhatikan nilai asli, hasil, dan perintah NumPy yang sepadan.</p><div class="workspace" data-lab="vector"></div></section>
+<section class="prose"><h2>Pilih alat hitung yang sesuai</h2><p>Untuk banyaknya susunan, <code>factorial</code> memberi bilangan bulat eksak. Untuk kelompok, <code>comb</code> menghitung kombinasi tanpa perlu membuat semua kelompok. Contohnya 5! = 120 dan C(5, 2) = 10.</p><p>Bilangan pecahan mesin (<em>float</em>) punya batas. Pada float 64-bit, 170! masih muat meski dibulatkan, tetapi 171! melampaui jangkauannya. Kalau lo hanya ingin membandingkan ukuran, gunakan logaritma natural. Fungsi <code>lgamma(n + 1)</code> memberi pendekatan ln(n!). Pembagian faktorial lalu berubah menjadi pengurangan logaritma.</p><details class="source"><summary>Coba faktorial dan log kombinasi</summary><pre><code>from math import factorial, comb, lgamma, log
+n, k = 5, 2
+print(factorial(n), comb(n, k))
+log_c = lgamma(n+1) - lgamma(k+1) - lgamma(n-k+1)
+print(log_c, log(comb(n, k)))</code></pre><p>Dua angka terakhir mendekati ln(10). Sedikit selisih bisa muncul dari pembulatan.</p></details></section>
+<section class="prose"><h2>Sampling dan pengulangan</h2><p>Di R, <code>sample</code> secara bawaan mengambil tanpa pengembalian. NumPy <code>choice</code> memakai pengembalian secara bawaan. Tulis <code>replace</code> secara eksplisit. Mengambil semua label tanpa pengembalian memberi satu permutasi. Kalau labelnya huruf, mengambil beberapa huruf menghasilkan rangkaian yang bisa lo baca sebagai kata acak.</p>
+<p>Untuk undian berbobot, pasangkan setiap label dengan peluangnya. Misalnya A, B, C berbobot 0,5, 0,3, 0,2. Kalau A terambil dan disimpan, peluang B berikutnya menjadi 0,3 / (0,3 + 0,2) = 0,6. Yang tersisa dibagi lagi dengan total bobotnya.</p><details class="source"><summary>Lihat simulasi kartu di Python</summary><pre><code>from random import Random
+rng = Random(2026)
+n, trials = 5, 10000
+wins = 0
+for _ in range(trials):
+    cards = list(range(1, n+1))
+    rng.shuffle(cards)
+    wins += any(card == pos for pos, card in enumerate(cards, 1))
+print(wins / trials)</code></pre><p>enumerate mulai menghitung posisi dari satu. any berhenti pada kecocokan pertama. Satu dek yang cocok di tiga posisi tetap dihitung sebagai satu kemenangan.</p></details><a class="callout" href="probability.html#matching">Mainkan matching problem dan bandingkan hasilnya →</a></section>
+<section class="lab" id="sampling" aria-labelledby="sampling-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="sampling-title">Tiket dalam kantong</h2></div><p class="instruction">Ambil dua dari tiga tiket. Coba kedua aturan sambil mempertahankan bobotnya.</p><div class="workspace" data-lab="sampling"></div></section>
+<section class="prose"><h2>Kenapa triple lebih sulit?</h2><p>Buat satu kelas acak. Catat berapa orang lahir pada setiap tanggal. Kalau hitungan paling besar mencapai dua, ada <em>pair</em>. Kalau mencapai tiga, ada <em>triple</em>. Empat orang di hari yang sama memenuhi keduanya. Ulangi dengan kelas baru, lalu bagi jumlah kelas yang lolos dengan jumlah percobaan.</p>
+<p>Untuk peluang eksak pasangan, hitung komplemen seperti di <a href="birthday-problem.html">Birthday Problem</a>. Untuk triple, dua orang boleh berbagi satu tanggal di dalam komplemen. Kita perlu menghitung semua kelas dengan paling banyak dua orang per hari.</p>
+<details class="source"><summary>Hitung komplemen triple tanpa simulasi</summary>
+<p>Misalkan j tanggal ditempati dua orang. Pilih tanggal-tanggal itu dengan C(365, j). Sisa k − 2j orang menempati hari yang berbeda. Pilih harinya dengan C(365 − j, k − 2j). Susun k orang ke tempat yang tersedia, lalu bagi dengan dua untuk tiap pasangan yang bisa bertukar tanpa mengubah hasil.</p>
+<div class="formula">C(365, j) × C(365 − j, k − 2j) × k! / 2<sup>j</sup></div>
+<p>Jumlahkan untuk semua j yang mungkin, dari nol sampai pembulatan ke bawah k/2 untuk rentang slider ini. Bagi dengan 365<sup>k</sup> dan kurangi hasilnya dari satu. Untuk 23 orang, peluang triple sekitar 1,27%. Fungsi pbirthday di R memakai pendekatan untuk triple, sehingga hasilnya bisa sedikit berbeda.</p></details>
+<p>Di R, <code>pbirthday</code> menanyakan peluang pada ukuran kelas tertentu, sedangkan <code>qbirthday</code> mencari ukuran kelas pertama yang mencapai target. Dalam model 365 tanggal merata dan independen, ambang 50% ada di 23 orang untuk pair dan 88 untuk triple.</p>
+<p>Ubah bobot beberapa tanggal untuk melihat model yang berbeda. Peluang eksak untuk tanggal merata tidak lagi jadi patokan untuk model baru. Bandingkan hasil beberapa ulangan. <em>Seed</em> di Python membantu mengulang eksperimen, sementara tombol di browser mengundi sampel baru tiap kali.</p></section>
+<section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
+<section class="question" data-answer="0"><h3>1. Kenapa tanggal lahir diundi dengan pengembalian?</h3><div class="options"><button aria-pressed="false"><b>A</b>Supaya satu hari bisa terpilih lagi</button><button aria-pressed="false"><b>B</b>Supaya tak ada tanggal yang sama</button><button aria-pressed="false"><b>C</b>Karena kelas selalu lebih besar dari 365</button></div><p role="status" hidden><b></b> Tanpa pengembalian, simulasi melarang peristiwa yang sedang dicari.</p></section>
+<section class="question" data-answer="1"><h3>2. Dua percobaan dengan 100 kelas memberi hasil berbeda. Mana yang paling tepat?</h3><div class="options"><button aria-pressed="false"><b>A</b>Rumus eksak berubah setiap kali</button><button aria-pressed="false"><b>B</b>Ada variasi sampel, coba lebih banyak kelas</button><button aria-pressed="false"><b>C</b>Wajib merata tepat pada 100 kelas</button></div><p role="status" hidden><b></b> Proporsi sampel berubah dari satu undian ke undian berikutnya. Makin banyak ulangan independen, fluktuasinya biasanya makin kecil.</p></section>
+</section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="https://github.com/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/01_Probability_and_Counting.ipynb">Materi lengkap di GitHub ↗</a></div>
+<nav aria-label="Pindah halaman" class="next"><a href="recap.html">← §1.7</a><a class="primary" href="index.html">Daftar isi <span>→</span></a></nav></main></div>
+<footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability/tree/main/Chapter%2001%20-%20Probability%20and%20Counting/">Chapter 1 di GitHub ↗</a></footer>
+</body></html>

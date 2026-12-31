@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eksperimen peluang ulang tahun yang sama. Geser ukuran kelas, bandingkan hasil eksak dan simulasi, lalu telusuri rumusnya.">
+<title>Birthday Problem · Introduction to Probability</title>
+<link rel="icon" href="die.svg" type="image/svg+xml"><style>
+:root{--ink:#162f38;--green:#00695b;--line:#d8dfdc;--quiet:#4b6266;--paper:#f7f8f4;--accent:#ad4923;--tint:#e3f3ec;--tiny:12px;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(1080px,91%);margin:auto}
+a{color:var(--green);text-underline-offset:4px}
+header,header a,nav,.brand,.row,.results,footer{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:12px}
+header{min-height:78px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font:700 19px var(--serif);letter-spacing:-.6px}
+nav{gap:24px;flex-shrink:0}nav a{white-space:nowrap}header a{gap:6px;text-decoration:none;font-weight:600;font-size:14px}header a:hover{text-decoration:underline}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1,h2{font-family:var(--serif);letter-spacing:-.045em;font-weight:500;line-height:1.12}
+h1{font-size:clamp(43px,5vw,66px);margin:13px 0 12px}
+h1 em{color:var(--green)}
+h2{font-size:clamp(30px,3vw,39px);margin:10px 0 20px}
+h3{font-size:17px;line-height:1.35}
+.kicker{font:600 var(--tiny)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.intro{padding:40px 0 27px}
+.intro p:last-child{font-size:clamp(17px,1.5vw,20px);max-width:790px;line-height:1.52;color:#354f55}
+.panel{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 11px #15373705}
+.experiment{display:grid;grid-template-columns:minmax(276px,35%) 1fr}
+.controls{padding:30px;border-right:1px solid var(--line)}
+label,legend{font-size:14px;font-weight:600;color:#29484e}
+#people{font-size:23px;line-height:1.2;letter-spacing:-.05em;color:var(--green)}
+input[type=range]{margin:14px 0;width:100%;height:28px;accent-color:var(--green);cursor:pointer}
+button,select,input{font:inherit}
+button,summary{cursor:pointer}
+button{color:var(--ink);background:white;min-height:38px;border:1px solid #c7d4d1;border-radius:9px;font-size:14px;font-weight:550;transition:background .14s}
+button:hover{background:#f1f7f4}
+button[aria-pressed=true]{color:var(--green);background:var(--tint);border-color:#539887}
+:focus-visible{outline:3px solid #c75d2f;outline-offset:3px}
+.group{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
+fieldset{min-width:0;border:0;padding:0;margin-top:23px}
+legend{padding:0 0 10px}
+.choice{position:relative;display:grid;place-content:center;text-align:center;padding:9px 2px;cursor:pointer;border-radius:9px;border:1px solid #c7d4d1;font-size:14px;font-weight:500}
+.choice input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.choice:has(:checked){background:var(--tint);color:var(--green);border-color:#539887;font-weight:650}
+.choice:has(:focus-visible){outline:3px solid #c75d2f;outline-offset:3px}
+#simulate{margin-top:18px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;border:none;width:100%;min-height:48px;font-size:15px}
+#simulate:hover{background:#005344}
+.hint{color:var(--quiet);font-size:13px;line-height:1.5;margin-top:12px}
+#outcome{min-height:3em}
+.plot{padding:25px 30px 21px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.results{gap:clamp(26px,5vw,65px);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.series{font-size:13px;color:var(--quiet);display:flex;align-items:center;gap:8px;font-weight:500}
+.dot{display:inline-block;width:9px;height:9px;background:var(--green);border-radius:50%}
+.diamond{background:var(--accent);border-radius:1px;transform:rotate(45deg)}
+.value{display:block;font-size:clamp(28px,3.2vw,39px);font-weight:600;letter-spacing:-.05em;line-height:1.35;color:var(--green)}
+#sim{color:var(--accent)}
+#curve{width:100%;height:232px;display:block;overflow:visible}
+figcaption{text-align:center;font-size:13px;color:var(--quiet)}
+.takeaway{padding:17px 30px;background:#ebf4ef;display:flex;align-items:baseline;gap:14px;border-top:1px solid #d8e9e0;color:#284e47;font-size:15px}
+.takeaway strong{font-size:16px;color:var(--green);white-space:nowrap}
+.reading{max-width:760px;margin:52px auto}
+.reading p{margin:0 0 16px}
+.reading section{margin:40px 0}
+.steps{margin:22px 0;border-collapse:collapse;width:100%;text-align:left;font-size:15px}
+.steps td,.steps th{border-bottom:1px solid var(--line);padding:11px 12px 11px 0;vertical-align:top}
+.steps th{font-size:13px;color:var(--quiet);font-weight:550}
+.steps td:last-child{font:17px var(--serif);white-space:nowrap}
+.formula{overflow-x:auto;padding:22px 12px;background:white;text-align:center;border-block:1px solid var(--line);margin:19px 0;color:#175449;font-size:clamp(17px,3vw,22px)}
+.formula p:last-child{margin:8px 0 0;font-size:15px}
+details{border-block:1px solid var(--line);padding:16px 0;margin:18px 0}
+summary{color:var(--green);font-weight:600}
+details p{padding-top:12px}
+pre{background:#163139;color:#e6f6ef;font:14px/1.7 var(--mono);padding:18px;border-radius:10px;overflow:auto}
+#quiz{padding:25px;background:white;border:1px solid var(--line);border-radius:15px}
+#quiz .group{grid-auto-flow:row;gap:8px}
+#quiz button{border-radius:9px;text-align:left;padding:11px 13px;font-weight:500;line-height:1.4}
+#feedback:empty{display:none}
+#feedback:not(:empty){padding-top:15px;margin:0;color:var(--green)}
+footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);font-size:13px;flex-wrap:wrap}
+@media(max-width:780px){
+ main,header,footer{width:min(92%,640px)}header{min-height:67px}.brand{font-size:17px;gap:8px}header a{font-size:13px}nav{gap:14px}
+ .intro{padding:28px 0 22px}.experiment{grid-template-columns:1fr}.controls{border:0;border-bottom:1px solid var(--line);padding:22px}.plot{padding:19px 22px}.takeaway{display:block;padding:16px 22px}.takeaway strong{display:block;margin-bottom:4px}.results{justify-content:space-between;gap:8px}.reading{margin:38px auto}.group button,.choice{min-height:44px}#outcome{min-height:0}#curve{height:206px}.steps{font-size:14px}#quiz{padding:17px}
+}
+@media(max-width:510px){nav a:first-child{display:none}.brand{font-size:16px}.brand svg{width:25px}nav a{font-size:13px}.controls,.plot{padding:18px 16px}h1{font-size:clamp(36px,9.8vw,46px)}.series{font-size:12px}.value{font-size:28px}.steps td,.steps th{padding-right:6px}.steps td:last-child{font-size:15px}.formula{padding:17px 6px}.intro p:last-child{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+  <nav aria-label="Sumber belajar"><a href="index.html#daftar">Daftar isi</a><a href="https://colab.research.google.com/github/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/01_Probability_and_Counting.ipynb">Buka Colab ↗</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="kicker"><a href="multiplication.html">← §1.4.1 &nbsp; / &nbsp; Multiplication rule</a></p>
+    <h1>The <em>Birthday</em> Problem</h1>
+    <p>Di kelas berisi 23 orang, seberapa besar peluang ada dua orang atau lebih yang ulang tahunnya jatuh pada tanggal dan bulan yang sama?</p>
+  </section>
+  <div class="panel">
+    <div class="experiment">
+      <section class="controls" aria-label="Pengaturan simulasi">
+        <div class="row"><label for="k">Jumlah orang per kelas</label><output id="people" for="k">23</output></div>
+        <input type="range" id="k" min="1" max="60" step="1" value="23">
+        <div class="group" role="group" aria-label="Pilih ukuran kelas">
+          <button data-k="22">22</button><button data-k="23" aria-pressed="true">23</button><button data-k="30">30</button><button data-k="57">57</button>
+        </div>
+        <fieldset>
+          <legend>Jumlah kelas yang disimulasikan</legend>
+          <div class="group">
+            <label class="choice"><input type="radio" name="n" value="100">100</label>
+            <label class="choice"><input type="radio" name="n" value="1000">1.000</label>
+            <label class="choice"><input type="radio" name="n" value="10000" checked>10.000</label>
+          </div>
+        </fieldset>
+        <button id="simulate"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2 18 10 5 18Z"/></svg>Jalankan simulasi</button>
+        <p class="hint" id="outcome" aria-live="polite">Satu kelas dihitung sekali jika ada yang berulang tahun di tanggal yang sama.</p>
+      </section>
+      <figure class="plot">
+        <div class="results" aria-live="polite">
+          <div><div class="series"><i class="dot"></i>Peluang eksak</div><output class="value" id="exact">50,73%</output></div>
+          <div><div class="series"><i class="dot diamond"></i>Hasil simulasi</div><output class="value" id="sim">—</output></div>
+        </div>
+        <svg id="curve" role="img" aria-label="Peluang kecocokan menurut jumlah orang"></svg>
+        <figcaption>Jumlah orang per kelas</figcaption>
+      </figure>
+    </div>
+    <div class="takeaway"><strong id="pairs">253 pasangan</strong><span id="take"></span></div>
+  </div>
+  <article class="reading">
+    <section>
+      <p class="kicker">01 &nbsp; Intuisi</p>
+      <h2>Siapa yang dibandingkan?</h2>
+      <p>Kalau lo mencari teman yang ulang tahunnya sama dengan lo, cukup bandingkan tanggal lo dengan setiap teman. Di kelas berisi 23 orang, ada 22 perbandingan seperti itu.</p>
+      <p>Sekarang bayangin Rani dan Dito ternyata sama-sama lahir pada 8 Juli. Ulang tahun lo sendiri di bulan Mei. Kelas ini tetap punya kecocokan. Cukup ada <strong>pasangan mana pun</strong> yang cocok.</p>
+      <p>Dari 23 orang, tiap orang punya 22 calon pasangan. Karena Rani–Dito dan Dito–Rani adalah pasangan yang sama, bagi dua. Hasilnya <strong>23 × 22 ÷ 2 = 253 pasangan</strong>.</p>
+      <p>Jangan langsung menjumlahkan peluang tiap pasangan. Kalau tiga teman lahir pada hari yang sama, satu kelas sudah menyumbang tiga pasangan sekaligus. Menjumlahkan semuanya akan menghitung kelas itu berulang kali.</p>
+    </section>
+    <section>
+      <p class="kicker">02 &nbsp; Complement rule</p>
+      <h2>Mulai dari kelas tanpa kecocokan</h2>
+      <p>Anggap tiap orang lahir pada salah satu dari 365 tanggal dengan peluang yang sama. Tanggal lahir antarorang saling independen. Kita abaikan 29 Februari.</p>
+      <p>Masukkan satu orang setiap kali. Selama semua ulang tahun sebelumnya berbeda, berapa tanggal yang masih tersedia agar semuanya tetap berbeda?</p>
+      <table class="steps">
+        <thead><tr><th>Orang ke-</th><th>Yang harus dihindari</th><th>Peluang lolos</th></tr></thead>
+        <tbody><tr><td>1</td><td>Belum ada tanggal terpakai</td><td>365 / 365</td></tr>
+        <tr><td>2</td><td>Tanggal orang pertama</td><td>364 / 365</td></tr>
+        <tr><td>3</td><td>Dua tanggal sebelumnya</td><td>363 / 365</td></tr>
+        <tr><td>23</td><td>Semua 22 tanggal sebelumnya</td><td>343 / 365</td></tr></tbody>
+      </table>
+      <p>Kalikan semua peluang lolos itu untuk mendapatkan peluang semua tanggal berbeda. Kurangi hasilnya dari satu. Sisanya mencakup semua kelas dengan setidaknya satu kecocokan.</p>
+      <div class="formula">
+        <math display="block" aria-label="Peluang ada kecocokan sama dengan satu dikurangi perkalian dari i sama dengan nol hingga k kurang satu, dari 365 kurang i dibagi 365">
+          <mi>P</mi><mo>(</mo><mtext>ada yang sama</mtext><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo>
+          <munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover>
+          <mfrac><mrow><mn>365</mn><mo>−</mo><mi>i</mi></mrow><mn>365</mn></mfrac>
+        </math>
+        <p id="substitution"></p>
+      </div>
+      <p>Di sini <em>k</em> adalah jumlah orang dan <em>i</em> adalah jumlah orang yang sudah masuk. Simbol ∏ berarti kalikan setiap faktor. Dengan tiga orang, peluang kecocokan adalah 1 − (364/365)(363/365), sekitar 0,82%.</p>
+    </section>
+    <section>
+      <p class="kicker">03 &nbsp; Monte Carlo simulation</p>
+      <h2>Kenapa hasil simulasi bisa beda?</h2>
+      <p>Coba jalankan simulasi dengan 100 kelas, lalu dengan 10.000 kelas. Tiap kali lo klik, browser mengundi tanggal baru. Dua simulasi bisa memberi hasil berbeda meski ukuran kelasnya tetap.</p>
+      <p>Titik bulat pada grafik menunjukkan peluang eksak. Belah ketupat menunjukkan proporsi kelas yang punya kecocokan pada percobaan terakhir. Makin banyak kelas, biasanya makin kecil selisihnya. Satu percobaan yang lebih besar masih bisa meleset lebih jauh.</p>
+      <details><summary>Lihat eksperimen yang sama dalam Python</summary>
+        <p>Pengaturan jumlah orang dan kelas di atas ikut mengubah kode ini. Set menyimpan tanggal unik. Kalau panjang set lebih kecil dari ukuran kelas, ada tanggal yang berulang.</p>
+        <pre><code id="python"></code></pre>
+        <p>Python memakai seed agar hasilnya bisa diulang. Tombol di atas memakai pengundian baru di browser. Keduanya menguji model peluang yang sama.</p>
+      </details>
+    </section>
+    <section id="quiz">
+      <p class="kicker">Cek pemahaman</p>
+      <h3>Di kelas berisi 23 orang, mana yang lebih mungkin?</h3>
+      <div class="group" role="group" aria-label="Jawaban">
+        <button data-a="0">A. Ada teman yang ulang tahunnya sama dengan lo.</button>
+        <button data-a="1">B. Ada pasangan mana pun dengan ulang tahun yang sama.</button>
+        <button data-a="2">C. Keduanya punya peluang yang sama.</button>
+      </div>
+      <p role="status" id="feedback"></p>
+    </section>
+    <a href="#k">↑ Ubah ukuran kelas</a> &nbsp; · &nbsp; <a href="lab.html">Uji triple di §1.8 →</a>
+  </article>
+</main>
+<footer><span>Diadaptasi dari Blitzstein &amp; Hwang, <em>Introduction to Probability</em>, edisi kedua · 1.4.10 dan 1.8</span><a href="https://github.com/farrelrassya/Introduction-to-Probability/blob/main/Chapter%2001%20-%20Probability%20and%20Counting/02-multiplication.md">Baca materi di GitHub ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s)
+const people=$('#k'),curve=$('#curve')
+const percent=x=>x.toLocaleString('id-ID',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2})
+const fmt=x=>x.toLocaleString('id-ID')
+const count=()=>Number($('input[name=n]:checked').value)
+const chances=[0]
+let distinct=1
+for(let i=0;i<60;i++){
+  distinct*=(365-i)/365
+  chances.push(1-distinct)
+}
+let observed=null
+function paint(){
+  const k=Number(people.value)
+  const w=curve.clientWidth,h=curve.clientHeight
+  if(!w||!h)return
+  const x=n=>42+(w-57)*(n-1)/59
+  const y=p=>h-29-(h-48)*p
+  const NS='http://www.w3.org/2000/svg'
+  const node=(tag,attributes,words)=>{
+    const el=document.createElementNS(NS,tag)
+    for(const [key,val] of Object.entries(attributes))el.setAttribute(key,val)
+    if(words!=null)el.textContent=words
+    curve.append(el)
+    return el
+  }
+  curve.replaceChildren()
+  const exact=chances[k],teal='#00695b',orange='#ad4923'
+  node('title',{},'Peluang ada kecocokan untuk '+k+' orang adalah '+percent(exact))
+  curve.setAttribute('aria-label','Peluang ulang tahun sama naik dari nol saat satu orang menjadi '+percent(chances[60])+' saat 60 orang. Pilihan saat ini '+k+' orang, peluang '+percent(exact)+(observed===null?'':', simulasi '+percent(observed)))
+  const line=(x1,y1,x2,y2,stroke,dash='none')=>node('line',{x1,y1,x2,y2,stroke,'stroke-dasharray':dash})
+  const label=(a,b,text,anchor='middle',color='#4b6266')=>node('text',{x:a,y:b,fill:color,'text-anchor':anchor,'font-size':12},text)
+  const path=chances.slice(1).map((p,i)=>(i?'L':'M')+x(i+1)+' '+y(p)).join(' ')
+  node('path',{d:path+'L'+x(60)+' '+y(0)+'Z',fill:'#edf6f1'})
+  for(const tick of [0,.25,.5,.75,1]){
+    line(x(1),y(tick),x(60),y(tick),tick===.5?'#6d8986':'#d8e4e0',tick===.5?'4 4':'none')
+    label(34,y(tick)+4,tick*100+'%','end')
+  }
+  for(const tick of (w<410?[1,15,30,45,60]:[1,10,20,30,40,50,60])){
+    if(Math.abs(x(tick)-x(k))>21)label(x(tick),h-7,tick)
+  }
+  node('path',{d:path,fill:'none',stroke:teal,'stroke-width':2.8,'stroke-linejoin':'round'})
+  line(x(k),y(exact),x(k),y(0),teal,'3 3')
+  label(x(k),h-7,k,'middle',teal).setAttribute('font-weight','bold')
+  node('circle',{cx:x(k),cy:y(exact),r:5.5,fill:teal,stroke:'#fff','stroke-width':2})
+  if(observed!==null){
+    node('path',{d:'M0 -8 L8 0 0 8 -8 0 Z',fill:'none',stroke:orange,'stroke-width':2.8,transform:'translate('+x(k)+' '+y(observed)+')'})
+  }
+}
+function update(){
+  const k=Number(people.value),n=count()
+  observed=null
+  $('#people').textContent=k
+  $('#exact').textContent=percent(chances[k])
+  $('#sim').textContent='—'
+  $('#outcome').textContent='Satu kelas dihitung sekali jika ada yang berulang tahun di tanggal yang sama.'
+  $('#pairs').textContent=fmt(k*(k-1)/2)+' pasangan'
+  $('#take').textContent=k===1?'Satu orang belum punya pasangan untuk dibandingkan.':
+    k===23?'Di sinilah peluangnya pertama kali melewati 50%. Coba bandingkan dengan 22 orang.':
+    k===22?'Masih di bawah 50%. Satu orang tambahan akan membentuk 22 pasangan baru.':
+    k<23?'Satu orang tambahan membentuk '+k+' pasangan baru. Berapa orang yang diperlukan untuk melewati 50%?':
+    'Dengan '+k+' orang, peluang semua tanggal berbeda tinggal '+percent(1-chances[k])+'.'
+  $('#substitution').textContent='Untuk '+k+' orang, 100% − '+percent(1-chances[k])+' = '+percent(chances[k])
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.k)===k))
+  $('#python').textContent=['from random import Random','','rng = Random(2026)','k = '+k,'n = '+n,'hits = 0','','for _ in range(n):','    days = [rng.randrange(365) for _ in range(k)]','    if len(set(days)) < k:','        hits += 1','','print(f"{hits / n:.2%}")'].join('\n')
+  paint()
+}
+function simulate(k,n,random=Math.random){
+  let hits=0
+  const used=new Int32Array(365)
+  for(let room=1;room<=n;room++){
+    for(let i=0;i<k;i++){
+      const day=Math.floor(random()*365)
+      if(used[day]===room){hits++;break}
+      used[day]=room
+    }
+  }
+  return hits
+}
+$('#simulate').onclick=()=>{
+  const k=Number(people.value),n=count(),hits=simulate(k,n)
+  observed=hits/n
+  $('#sim').textContent=percent(observed)
+  $('#outcome').textContent='Ada kecocokan di '+fmt(hits)+' dari '+fmt(n)+' kelas. Klik lagi untuk mengundi ulang.'
+  paint()
+}
+people.oninput=update
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{people.value=b.dataset.k;update()})
+document.querySelectorAll('input[name=n]').forEach(b=>b.onchange=update)
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-a]').forEach(v=>v.setAttribute('aria-pressed',b===v))
+  $('#feedback').textContent=(b.dataset.a==='1'?'Tepat. ':'Coba bandingkan siapa yang boleh jadi pasangan. ')+
+    'Di A, lo harus terlibat. Peluangnya 1 − (364/365)²² ≈ '+percent(1-Math.pow(364/365,22))+'. Di B, pasangan mana pun boleh cocok, termasuk dua teman lo. Peluangnya '+percent(chances[23])+'.'
+})
+update()
+new ResizeObserver(paint).observe(curve)
+</script>
+</body>
+</html>
