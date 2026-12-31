@@ -157,7 +157,7 @@ $$
 n! = n(n-1)(n-2)\cdots 1
 $$
 
-We read $n!$ as "$n$ factorial". Three friends can line up for ice cream in $3! = 6$ ways. Ten friends can do it in $10! = 3{,}628{,}800$ ways. We also set $0! = 1$, because the empty arrangement is the only one with no objects.
+We read $n!$ as “n factorial.” Three friends can line up for ice cream in $3! = 6$ ways. Ten friends can do it in $10! = 3{,}628{,}800$ ways. We also set $0! = 1$, because the empty arrangement is the only one with no objects.
 
 ### The birthday problem (Example 1.4.10)
 
@@ -268,9 +268,7 @@ A sum of 3 is twice as likely. It comes from (1, 2) and (2, 1), while a sum of 2
 
 Count the lists with four different days, divide by all lists, and subtract from 1.
 
-$$
-1 - \frac{365 \cdot 364 \cdot 363 \cdot 362}{365^4} \approx 0.016
-$$
+This gives $1 - \frac{365 \cdot 364 \cdot 363 \cdot 362}{365^4} \approx 0.016$.
 
 </details>
 

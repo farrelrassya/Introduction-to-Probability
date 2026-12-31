@@ -147,13 +147,13 @@ For $n$ events, add the singles, subtract all distinct pairs, add all distinct t
 \begin{aligned}
 P\left(\bigcup_{i=1}^{n} A_i\right)
  &= \sum_i P(A_i)
- -\sum_{i<j}P(A_i\cap A_j) \\
- &\quad+\sum_{i<j<k}P(A_i\cap A_j\cap A_k)\\
+ -\sum_{i \lt j}P(A_i\cap A_j) \\
+ &\quad+\sum_{i \lt j \lt k}P(A_i\cap A_j\cap A_k)\\
  &\quad-\cdots+(-1)^{n+1}P(A_1\cap\cdots\cap A_n).
 \end{aligned}
 ```
 
-The indices $i,j,k$ identify events. The condition $i<j$ keeps each pair once, and the same idea keeps each triple once. The last sign is positive for an odd number of events and negative for an even number.
+The indices $i,j,k$ identify events. The condition $i \lt j$ keeps each pair once, and the same idea keeps each triple once. The last sign is positive for an odd number of events and negative for an even number.
 
 This can be a long calculation. First ask whether the complement is easier. Then ask whether different intersections of the same size have the same probability. The next example shows why symmetry can save so much work.
 
@@ -252,9 +252,7 @@ A game pays a single point if either of the first two cards in a shuffled four-c
 
 Each position matches with probability $1/4$. To match both, fix the first two cards and let the others trade places freely. There are two favorable orders among 24. The intersection therefore has probability $1/12$.
 
-$$
-P(A_1\cup A_2)=\frac{1}{4}+\frac{1}{4}-\frac{1}{12}=\frac{5}{12}.
-$$
+This gives $P(A_1\cup A_2)=\frac{1}{4}+\frac{1}{4}-\frac{1}{12}=\frac{5}{12}$.
 
 A point is less likely than when the whole deck counts. The restricted win event is a subset of the full win event, exactly as monotonicity predicts.
 

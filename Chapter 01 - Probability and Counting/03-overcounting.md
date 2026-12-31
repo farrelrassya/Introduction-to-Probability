@@ -38,7 +38,7 @@ $$
 \binom{n}{k}
 $$
 
-tells us how many subsets with $k$ elements a set with $n$ elements has. We read it as "$n$ choose $k$".
+tells us how many subsets with $k$ elements a set with $n$ elements has. We read it as “n choose k.”
 
 Changing the order in which we write the elements of a set leaves the set unchanged. So $\binom{n}{k}$ counts the ways to choose $k$ of $n$ objects without replacement when order doesn't matter. Our committees tell us that $\binom{4}{2} = 6$.
 
