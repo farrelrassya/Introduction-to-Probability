@@ -42,6 +42,10 @@ function setup(root,controls,draw) {
     const msg=metrics.length?metrics.slice(0,2).join(' · '):bars.join(' · ')
     peek.textContent=key==='overlap'?$('b',insight)?.textContent||'':key==='pepys'?'Menang di tiap permainan · '+$$('.meter b',view).map(el=>el.textContent).join(' / '):msg
   }
+  const arranged=['coins','stars','captain','count'].includes(key)
+  const ownTitle='Ini pilihanmu sendiri',ownTip='Layar sekarang mengikuti pilihanmu, jadi bisa berbeda dari contoh. Tombol di bawah melanjutkan dengan susunan yang sudah disiapkan.'
+  const lastTip='Layar sekarang mengikuti pilihanmu. Pilih “Atur sendiri” untuk lanjut mencoba, atau “Ulangi contoh” untuk kembali ke awal.'
+  let sample=''
   function update(action='',target=null){
     const values={}
     for(const el of $$('input,select',inputs)){
@@ -64,8 +68,16 @@ function setup(root,controls,draw) {
       if(replacement)replacement.focus({preventScroll:true})
     }
   }
+  // A reader can rearrange these examples. The guide then says so, and the
+  // button names the next example instead of a move that may already be done.
+  function caption(own=false){
+    const [,title,clue,label]=steps[step],last=step===steps.length-1
+    lead.textContent=own?ownTitle:title
+    tip.textContent=own?last?lastTip:ownTip:clue
+    next.textContent=last?'Atur sendiri →':own?'Contoh berikutnya →':label+' →'
+  }
   function showExample(){
-    const [params,title,clue,label]=steps[step]
+    const [params]=steps[step]
     root.classList.remove('explored')
     if(tryButton)tryButton.textContent=trialName()
     for(const input of $$('input',inputs)){
@@ -75,15 +87,14 @@ function setup(root,controls,draw) {
       else input.value=setting
     }
     count.textContent=`Contoh · ${step+1} dari ${steps.length}`
-    lead.textContent=title
-    tip.textContent=clue
-    next.textContent=step===steps.length-1?'Atur sendiri →':label+' →'
+    caption()
     free.textContent=step===steps.length-1?'↻ Ulangi contoh':'Atur sendiri'
     if(step>0&&(key==='stars'||key==='coins')){
       // A reader can also move pieces. Restore the illustrated arrangement before advancing.
       for(let i=0;i<step;i++)update(steps[i][0].act)
     }
     update(params.act||'')
+    sample=view.innerHTML
   }
   function reset(){
     const fresh=root.cloneNode(false)
@@ -110,7 +121,9 @@ function setup(root,controls,draw) {
     update(b.dataset.act,b)
     // Inspecting a point, tile or card does not end a worked example.
     if(guided()){
-      insight.innerHTML=lastNote
+      const own=view.innerHTML!==sample
+      if(arranged)caption(own)
+      insight.innerHTML=arranged&&!own&&steps[step][4]||lastNote
       root.classList.add('explored')
     }
   })
@@ -123,7 +136,7 @@ function setup(root,controls,draw) {
   // Layout-only placeholders are hidden from reading and keyboard navigation.
   const messages=guide.firstElementChild
   messages.classList.add('sampleText')
-  for(const [,heading,tipText] of steps){
+  for(const [,heading,tipText] of arranged?[...steps,[0,ownTitle,ownTip],[0,ownTitle,lastTip]]:steps){
     const spacer=document.createElement('div')
     spacer.className='reserveText'
     spacer.setAttribute('aria-hidden','true')
@@ -184,18 +197,18 @@ labs.roll=root=>{
   let n=0,hist=Array(11).fill(0)
   root.innerHTML=`<div class="minihead"><b>Dua dadu seimbang</b><span id="total"></span></div><div class="pair"></div><div class="hist"></div><div class="legend"><span>Garis tipis = peluang eksak</span><span>Batang = frekuensi</span></div><div class="btns">${button('one','Lempar sekali')}${button('many','+100 kali','')}${button('clear','Ulang','')}</div><p class="noteRoll"></p>`
   function show(a,b){
-    $('#total',root).textContent=number(n)+' lemparan'
+    $('#total',root).textContent='Lemparan ke-'+number(n)
     $('.pair',root).innerHTML=`${die(a)}<span>+</span>${die(b,true)}<span>=</span><strong>${a+b}</strong>`
     const peak=Math.max(.2,...hist.map(x=>n?x/n:0))
     $('.hist',root).innerHTML=hist.map((x,i)=>{
       const p=(6-Math.abs(i-5))/36
       return `<div title="Jumlah ${i+2} · ${x} kali · eksak ${pct(p)}"><div class="stick"><i style="height:${n?100*x/n/peak:0}%"></i><b style="bottom:${100*p/peak}%"></b></div><small>${i+2}</small></div>`
     }).join('')
-    if(!n)$('#total',root).textContent='Contoh penjumlahan'
+    if(!n)$('#total',root).textContent='Contoh, belum dilempar'
     let info=$('.legend',root)
     info.setAttribute('role','status')
-    info.innerHTML=`<span>Garis = teori · Batang = hasil</span><span>${n?`7 muncul ${hist[5]}× · 12 muncul ${hist[10]}×`:'Jumlah dua dadu'}</span>`
-    $('.noteRoll',root).textContent=!n?'Mulai dengan satu lemparan. Perhatikan jumlahnya, lalu tambah 100 lemparan.':n===1?'Satu lemparan mengisi satu batang. Tambah 100 lagi untuk membandingkan 7 dengan 12.':'Ada enam pasangan dadu yang jumlahnya 7 dan hanya satu yang jumlahnya 12. Itu sebabnya 7 biasanya lebih sering muncul.'
+    info.innerHTML=`<span style="flex:1 0 100%">Garis = peluang · Batang = semua lemparan</span><span style="flex:1 0 100%">${n?`7 muncul ${number(hist[5])}× (${pct(hist[5]/n,0)}) · 12 muncul ${number(hist[10])}× (${pct(hist[10]/n,0)})`:'Batang masih kosong'}</span>`
+    $('.noteRoll',root).textContent=!n?'3 + 4 = 7 hanya contoh cara menjumlahkan. Tekan “Lempar sekali” untuk melempar kedua dadu.':n===1?'Satu lemparan baru mengisi satu batang. Tambah 100 lemparan supaya totalnya 101, lalu bandingkan 7 dengan 12.':'Jumlah 12 hanya bisa dari 6 + 6. Jumlah 7 bisa dari 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, atau 6 + 1. Itu sebabnya 7 biasanya lebih sering muncul.'
   }
   root.onclick=e=>{
     const choice=e.target.closest('button')?.dataset.act
@@ -219,8 +232,8 @@ labs.weather=root=>{
       const yes=n?results[n-days+i]:i<Math.round(days*p/100)
       return `<span class="weatherDay ${yes?'wet':''}">${yes?'☂':'☀'}</span>`
     }).join('')
-    return [metrics(['Peluang tiap hari',p+'%'],['Hujan sejauh ini',n?pct(rain/n,1):'—'])+`<div class="grid10 ${n?'':'pale'}" aria-hidden="true">${grid}</div><small>${n?'Putaran terakhir · '+sum(results.slice(-days))+' hari hujan':'Ilustrasi rata-rata, dibulatkan ke hari terdekat'}</small>`,
-    n?`Hujan pada <b>${number(rain)} dari ${number(n)} hari</b>. Ulangi dengan prakiraan sama untuk menambah sampel. Satu hari saja belum menguji ketepatan prakiraan.`:`Rata-rata yang diharapkan adalah ${days} × ${p}% = <b>${number(days*p/100)} hari hujan</b> per putaran. Coba bandingkan dengan hasil undian.`]
+    return [metrics(['Peluang tiap hari',p+'%'],['Hujan sejauh ini',n?pct(rain/n,1):'—'])+`<div class="grid10 ${n?'':'pale'}" aria-hidden="true">${grid}</div><small>${n?'Gambar '+days+' hari terakhir · '+sum(results.slice(-days))+' hari hujan':'Ilustrasi rata-rata, dibulatkan ke hari terdekat'}</small>`,
+    n?`Hujan pada <b>${number(rain)} dari ${number(n)} hari</b>. Ulangi dengan prakiraan sama untuk menambah sampel. Satu hari saja belum menguji ketepatan prakiraan.`:`Rata-rata yang diharapkan adalah ${days} × ${p}% = <b>${number(days*p/100)} hari hujan</b> per ${days} hari. Ini perkiraan, cuacanya belum diundi.`]
   })
 }
 const inA=i=>i<=5

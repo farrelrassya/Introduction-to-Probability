@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§1.5 · Story proofs · Introduction to Probability</title>
-<meta name="description" content="Ada tujuh calon. Kita butuh tim berisi tiga orang, satu di antaranya menjadi kapten. Kita bisa memilih tiga orang dulu, atau mulai dengan menunjuk kapten.">
+<meta name="description" content="Ada tujuh calon. Kita butuh tim berisi tiga orang, satu di antaranya menjadi kapten. Tim yang sama dengan kapten berbeda dihitung sebagai pilihan lain. Kita bisa memilih tiga orang dulu, atau mulai dengan menunjuk kapten.">
 <link rel="icon" href="die.svg" type="image/svg+xml">
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="flow.css?v=4.0">
-<script defer src="tutorial.js?v=4.2"></script>
-<script defer src="experiments.js?v=4.2"></script>
-<link rel="stylesheet" href="volume.css?v=1.2">
+<script defer src="tutorial.js?v=4.3"></script>
+<script defer src="experiments.js?v=4.3"></script>
+<link rel="stylesheet" href="volume.css?v=1.3">
 </head>
 <body data-chapter="1" data-section="1.5">
 <a class="skip" href="#main">Lewati navigasi</a>
@@ -21,7 +21,7 @@
 <div class="wrap layout">
 <aside><details open id="chapters"><summary>Chapter 01 <small>Daftar isi</small></summary><div class="links"><a href="why.html"  data-progress="1.1"><span>1.1</span> Arti peluang<i></i></a><a href="pebbles.html"  data-progress="1.2"><span>1.2</span> Ruang sampel dan kejadian<i></i></a><a href="naive.html"  data-progress="1.3"><span>1.3</span> Hasil yang sama mungkin<i></i></a><a href="multiplication.html"  data-progress="1.4.1"><span>1.4.1</span> Aturan perkalian<i></i></a><a href="overcounting.html"  data-progress="1.4.2"><span>1.4.2</span> Urutan dan hitungan ganda<i></i></a><a href="proofs.html"  aria-current="page" data-progress="1.5"><span>1.5</span> Dua cara menghitung<i></i></a><a href="probability.html"  data-progress="1.6"><span>1.6</span> Aturan dasar peluang<i></i></a><a href="recap.html"  data-progress="1.7"><span>1.7</span> Rangkuman cara menghitung<i></i></a><a href="lab.html"  data-progress="1.8"><span>1.8</span> Praktik Python<i></i></a></div></details>
     <div class="track"><progress max="9" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
-<main id="main"><div class="intro"><p class="eyebrow">§1.5 &nbsp; / &nbsp; Dua cara menghitung</p><h1>Apakah jumlah pilihan tim berubah kalau kita memilih kapten dulu?</h1><p>Ada tujuh calon. Kita butuh tim berisi tiga orang, satu di antaranya menjadi kapten. Kita bisa memilih tiga orang dulu, atau mulai dengan menunjuk kapten.</p><p class="firstIdea">Coba tulis satu susunan tim lengkap dengan nama kaptennya. Kedua cara tadi bisa menghasilkan susunan itu, masing-masing tepat satu kali.</p></div>
+<main id="main"><div class="intro"><p class="eyebrow">§1.5 &nbsp; / &nbsp; Dua cara menghitung</p><h1>Apakah banyaknya pilihan tim beserta kaptennya berubah kalau kapten dipilih dulu?</h1><p>Ada tujuh calon. Kita butuh tim berisi tiga orang, satu di antaranya menjadi kapten. Tim yang sama dengan kapten berbeda dihitung sebagai pilihan lain. Kita bisa memilih tiga orang dulu, atau mulai dengan menunjuk kapten.</p><p class="firstIdea">Coba tulis satu susunan tim lengkap dengan nama kaptennya. Kedua cara tadi bisa menghasilkan susunan itu, masing-masing tepat satu kali.</p></div>
 <nav class="shortcut" aria-label="Langsung ke eksperimen"><a href="#captain">Kapten ↓</a><a href="#vander">Komite ↓</a><a href="#quiz">Kuis ↓</a></nav><details class="formulaNav" id="rumus"><summary>Rumus dan penurunan <span>4</span></summary><div><a href="#rumus-1">Memilih anggota yang tersisa ↓</a><a href="#rumus-2">Identitas tim dan kapten ↓</a><a href="#rumus-3">Identitas Vandermonde ↓</a><a href="#rumus-4">Membagi 2n orang menjadi n pasangan ↓</a></div></details>
 <section class="lab" id="captain" aria-labelledby="captain-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="captain-title">Siapa kaptennya?</h2></div><p class="instruction">Ubah jumlah calon atau ukuran tim. Bintang menandai kapten. Bandingkan hasil kedua cara memilihnya.</p><div class="workspace" data-lab="captain"></div></section>
 <section class="prose"><h2>Tentukan dulu apa yang dihitung</h2><p>Anggap Ana, Budi, dan Citra masuk tim. Kalau yang kita catat hanya anggotanya, kita punya satu tim. Kalau nama kapten ikut dicatat, ada tiga kemungkinan. Ana, Budi, atau Citra bisa jadi kapten.</p><p>Buku ini menyebut pembuktian lewat cerita seperti itu <em>story proof</em>. Kita menghitung hal yang sama dengan dua cara. Kalau masing-masing cara menghitung setiap hasil tepat sekali, kedua rumusnya pasti setara.</p></section>

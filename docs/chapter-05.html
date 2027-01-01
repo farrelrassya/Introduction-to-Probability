@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chapter 5 · Continuous random variables · Introduction to Probability</title>
-<meta name="description" content="Kamu tiba di halte pukul 08.00. Bus bisa datang kapan saja antara pukul 08.00 dan 08.10. Dalam contoh ini, peluangnya sama besar setiap menit. Kalau kamu cuma bisa menunggu dua menit, berapa peluang kamu sempat naik?">
+<meta name="description" content="Kamu tiba di halte pukul 08.00. Bus pasti datang satu kali antara pukul 08.00 dan 08.10, dan setiap menit punya peluang yang sama. Kalau kamu cuma bisa menunggu dua menit, berapa peluang kamu sempat naik? Mulai dari dua menit, lalu ubah lama menunggunya.">
 <link rel="icon" href="die.svg" type="image/svg+xml">
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="conditional.css?v=2.1">
 <link rel="stylesheet" href="flow.css?v=4.0">
-<link rel="stylesheet" href="volume.css?v=1.2">
-<link rel="stylesheet" href="chapter-06.css?v=1.0">
-<link rel="stylesheet" href="chapter-07.css?v=1.0">
-<script defer src="learn.js?v=1.2"></script>
-<script defer src="chapter-05.js?v=1.2"></script>
+<link rel="stylesheet" href="volume.css?v=1.3">
+<link rel="stylesheet" href="chapter-06.css?v=1.1">
+<link rel="stylesheet" href="chapter-07.css?v=1.1">
+<script defer src="learn.js?v=1.3"></script>
+<script defer src="chapter-05.js?v=1.3"></script>
 </head>
 <body data-chapter="5" data-section="">
 <a class="skip" href="#main">Lewati navigasi</a>
@@ -24,7 +24,7 @@
 <main id="main" class="wrap">
 <section class="hero hero5">
 <div><p class="eyebrow">Chapter 05 &nbsp; / &nbsp; Edisi kedua</p>
-<h1>Continuous <br><em>random variables</em></h1><p>Kamu tiba di halte pukul 08.00. Bus bisa datang kapan saja antara pukul 08.00 dan 08.10. Dalam contoh ini, peluangnya sama besar setiap menit. Kalau kamu cuma bisa menunggu dua menit, berapa peluang kamu sempat naik?</p>
+<h1>Continuous <br><em>random variables</em></h1><p>Kamu tiba di halte pukul 08.00. Bus pasti datang satu kali antara pukul 08.00 dan 08.10, dan setiap menit punya peluang yang sama. Kalau kamu cuma bisa menunggu dua menit, berapa peluang kamu sempat naik? Mulai dari dua menit, lalu ubah lama menunggunya.</p>
 <div class="actions"><a class="primary" id="resume" href="density.html">Mulai belajar <span>→</span></a><a href="#daftar">Lihat semua topik ↓</a></div></div>
 <div class="heroDemo newDemo" data-lab="bus5" aria-label="Kenapa dua menit berarti 20%? Apa hubungannya dengan variabel kontinu?"></div></section>
 <details class="coverMath"><summary>Kenapa dua menit berarti 20%? Apa hubungannya dengan variabel kontinu?</summary><div class="prose"><p>Bayangkan sepuluh kotak tadi. Bus pasti datang di salah satu dari sepuluh menit itu, jadi seluruh peluangnya 100%. Setiap menit mendapat bagian yang sama, yaitu 100% dibagi 10 = 10%. Kalau kamu menunggu dua menit, kamu kebagian dua kotak.</p><div class="equation" id="rumus-1" tabindex="-1"><h3>Dari kotak ke waktu yang sebenarnya</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x02264;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>0,2</mn></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><ol><li>T adalah lama menunggu sampai bus datang, dalam menit. Dari pukul 08.00 sampai 08.02 ada dua menit. Jadi P(T ≤ 2) berarti peluang bus sudah datang paling lambat pukul 08.02.</li><li>Bus juga bisa tiba pukul 08.02 lewat 30 detik. Waktunya bisa berupa pecahan menit. Itu sebabnya T disebut variabel acak kontinu. Kalau menunggu 2½ menit, kamu mendapat dua kotak penuh dan separuh kotak ketiga. Peluangnya 10% + 10% + 5% = 25%.</li></ol></details></div></div></details>
@@ -35,11 +35,11 @@
 <a class="lesson" href="inverse-cdf.html" data-progress="5.3"><span class="sectionNo">5.3</span> <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M4 16h24M10 7v18M22 7v18M13 12l3-4 3 4M13 20l3 4 3-4"/></svg><span class="tocText"><strong>Dari persentil ke nilai</strong> <small>Bagaimana mengubah angka dari 0 sampai 1 menjadi nilai ujian?</small></span><i></i></a>
 <a class="lesson" href="normal.html" data-progress="5.4"><span class="sectionNo">5.4</span> <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M4 22l10-12 7 8 7-12M4 26h24"/></svg><span class="tocText"><strong>Distribusi Normal</strong> <small>Nilai ujianmu 86 dan rata-rata kelas 70. Seberapa tinggi nilaimu?</small></span><i></i></a>
 <a class="lesson" href="exponential.html" data-progress="5.5"><span class="sectionNo">5.5</span> <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M5 6h22v20H5ZM10 12h12m-12 5h8m-8 5h6"/></svg><span class="tocText"><strong>Distribusi Eksponensial</strong> <small>Sudah menunggu 30 menit. Apakah bus jadi lebih mungkin segera datang?</small></span><i></i></a>
-<a class="lesson" href="poisson-process.html" data-progress="5.6"><span class="sectionNo">5.6</span> <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M10 8l-7 8 7 8M22 8l7 8-7 8M18 5l-4 22"/></svg><span class="tocText"><strong>Proses Poisson</strong> <small>Kalau rata-rata ada empat email per jam, kapan email pertama datang?</small></span><i></i></a>
+<a class="lesson" href="poisson-process.html" data-progress="5.6"><span class="sectionNo">5.6</span> <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M10 8l-7 8 7 8M22 8l7 8-7 8M18 5l-4 22"/></svg><span class="tocText"><strong>Proses Poisson</strong> <small>Kalau rata-rata ada empat email per jam, berapa lama rata-rata menunggu email pertama?</small></span><i></i></a>
 <a class="lesson" href="symmetry.html" data-progress="5.7"><span class="sectionNo">5.7</span> <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M4 25h24M7 24v-6m6 6V8m6 16V4m6 20V13"/></svg><span class="tocText"><strong>Urutan hasil dan rekor baru</strong> <small>Berapa peluang atlet kelima memecahkan rekor empat atlet sebelumnya?</small></span><i></i></a>
 <a class="lesson" href="recap-05.html" data-progress="5.8"><span class="sectionNo">5.8</span> <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M5 6h22v20H5ZM10 12h12m-12 5h8m-8 5h6"/></svg><span class="tocText"><strong>Rangkuman distribusi kontinu</strong> <small>Kalau rata-rata antrean lima menit, berapa peluang menunggu dua sampai lima menit?</small></span><i></i></a>
 <a class="lesson" href="lab-05.html" data-progress="5.9"><span class="sectionNo">5.9</span> <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"><path d="M10 8l-7 8 7 8M22 8l7 8-7 8M18 5l-4 22"/></svg><span class="tocText"><strong>Praktik R dan Python</strong> <small>Mengapa varians 3 dimasukkan sebagai akar 3 di R?</small></span><i></i></a></div></section>
-<div class="feature"><div><p class="eyebrow">Eksperimen pilihan</p><h2>Berapa persen siswa yang nilainya di atas 86?</h2><p>Nilai rata-rata kelas 70. Coba ubah simpangan bakunya. Apa yang terjadi pada jumlah siswa yang nilainya di atas 86?</p></div><a class="primary" href="normal.html">Coba nilai ujian <span>→</span></a></div>
+<div class="feature"><div><p class="eyebrow">Eksperimen pilihan</p><h2>Berapa persen siswa yang nilainya di atas 86?</h2><p>Rata-rata kelas 70, dan sebaran nilainya kita anggap mengikuti model Normal. Kalau simpangan bakunya diubah, apa yang terjadi pada persentase siswa yang nilainya di atas 86?</p></div><a class="primary" href="normal.html">Coba nilai ujian <span>→</span></a></div>
 <p class="small">Tandai halaman yang sudah kamu pelajari. Browser ini menyimpan kemajuan tiap bab secara terpisah selama penyimpanan lokal aktif.</p>
 </main><footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability">GitHub ↗</a></footer>
 </body></html>

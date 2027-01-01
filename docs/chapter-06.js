@@ -73,6 +73,9 @@ const batang=(x,y0,y,lebar,warna,o='')=>kotak(x-lebar/2,Math.min(y,y0),lebar,Mat
 labs.gaji6=root=>{
   root.innerHTML=`<div class="kicker">Gaji per bulan, dalam juta rupiah</div><div class="gaji6" role="status" aria-atomic="true"></div><div class="btns"><button type="button" class="go"></button><button type="button" class="back6">Ulangi</button></div>${range('g','Gaji manajer',5,29,9,' juta')}`
   const geser=$('input',root),tombol=$('button.go',root)
+  const kalimat=g=>`Total ${16+g} juta, lalu ${16+g} ÷ 5 = ${num((16+g)/5,1)}. Urutan ketiga tetap 4 juta.`
+  // Every sentence holds its place, so the slider never moves.
+  const sisa=seq(25,i=>`<i aria-hidden="true" data-t="${kalimat(i+5)}"></i>`).join('')
   function tampil(){
     const g=+geser.value,data=[3,4,4,5,g],rata=sum(data)/5,X=skalaX(0,30,18,18)
     $('output',root).textContent=g+' juta'
@@ -82,7 +85,7 @@ labs.gaji6=root=>{
     s+=titik(X(g),g===5?44:55,5.2,'var(--rust)','stroke="#fff" stroke-width="1"')+label(X(g)+(g<9?20:0),g===5?32:44,'Manajer')
     s+=segitiga(X(4),88,BIRU)+teks(X(4)-3,110,'Median',BIRU,'end',TEBAL)
     s+=segitiga(X(rata),88,'var(--green)')+teks(X(rata)+3,110,'Rata-rata','var(--green)','start',TEBAL)
-    $('.gaji6',root).innerHTML=svg(W,116,s,`Gaji pegawai 3, 4, 4, 5, dan ${g} juta. Rata-rata ${num(rata,1)} juta dan median 4 juta`)+metrics(['Rata-rata',num(rata,1)+' juta'],['Median','4 juta'])+`<p class="total6">Total ${25-9+g} juta, lalu ${25-9+g} ÷ 5 = ${num(rata,1)}. Urutan ketiga tetap 4 juta.</p>`
+    $('.gaji6',root).innerHTML=svg(W,116,s,`Gaji pegawai 3, 4, 4, 5, dan ${g} juta. Rata-rata ${num(rata,1)} juta dan median 4 juta`)+metrics(['Rata-rata',num(rata,1)+' juta'],['Median','4 juta'])+`<p class="total6"><span>${kalimat(g)}</span>${sisa}</p>`
     tombol.textContent=g===19?'Naikkan ke 29 juta':g<19?'Naikkan ke 19 juta':'Turunkan ke 19 juta'
   }
   geser.oninput=tampil
@@ -93,8 +96,8 @@ labs.gaji6=root=>{
 
 // ---------------------------------------------------------------- 6.1
 const GAJI=[3,4,4,5,9]
-define('tebakan','6.1',0,'Tebak gaji','Seberapa jauh tebakanmu meleset?','Geser tebakan dan pilih cara menghitung melesetnya. Garis jingga adalah selisih setiap gaji dari tebakanmu. Kurva di bawah menunjukkan rata-ratanya untuk setiap tebakan.',[
-  [{c:4,u:0},'Mulai dari 4 juta','Kuadratkan selisih setiap gaji dari 4 juta. Gaji manajer meleset 5 juta, jadi kuadratnya 25.','Geser ke 5 juta'],
+define('tebakan','6.1',0,'Tebak gaji','Seberapa jauh tebakanmu meleset?','Geser tebakan dan pilih cara menghitung melesetnya. Yang dihitung gaji kelima pegawai, termasuk manajer. Garis jingga adalah selisih setiap gaji dari tebakanmu. Kurva di bawah menunjukkan rata-ratanya untuk setiap tebakan.',[
+  [{c:4,u:0},'Mulai dari 4 juta','Tebakannya 4 juta. Kuadratkan selisih kelima gaji dari angka itu, lalu hitung rata-ratanya. Gaji manajer meleset 5 juta, jadi kuadratnya 25.','Geser ke 5 juta'],
   [{c:5,u:0},'Titik paling rendah','Di 5 juta, rata-rata kuadratnya turun dari 5,4 menjadi 4,4. Tidak ada tebakan lain yang memberi rata-rata kuadrat selisih lebih kecil.','Hitung jaraknya saja'],
   [{c:5,u:1},'Sekarang tanpa kuadrat','Jarak setiap gaji dari 5 juta adalah 2, 1, 1, 0, dan 4. Rata-ratanya 1,6 juta.','Kembali ke 4 juta'],
   [{c:4,u:1},'Median memberi jarak paling kecil','Dengan tebakan 4 juta, rata-rata jaraknya turun menjadi 1,4 juta. Tidak ada tebakan lain yang memberi rata-rata jarak lebih kecil.']
@@ -154,7 +157,7 @@ define('kembar','6.1',5,'Dua sebaran','Rata-rata dan variansnya sama','Pilih sat
 // ---------------------------------------------------------------- 6.2
 const KURIR=[{nama:'Citra',x:[28,38],p:[.8,.2]},{nama:'Dodi',x:[32,22],p:[.8,.2]}]
 define('kurir','6.2',0,'Dua kurir','Apa yang terlihat setelah dipangkatkan?','Pilih kurir dan pangkatnya. Selisih setiap waktu dari 30 menit dibagi 4 menit, lalu dipangkatkan dan dikalikan peluangnya. Batang bawah menunjukkan hasilnya.',[
-  [{k:0,n:2},'Citra, pangkat dua','Selisih 28 dan 38 dari 30 adalah −2 dan +8 menit. Dibagi 4 menit, hasilnya −0,5 dan +2. Setelah dikuadratkan, tandanya hilang dan jumlahnya 1.','Pangkat tiga'],
+  [{k:0,n:2},'Citra, pangkat dua','Selisih 28 dan 38 dari 30 adalah −2 dan +8 menit. Dibagi 4 menit, hasilnya −0,5 dan +2. Setelah dikuadratkan dan dikalikan peluangnya, tandanya hilang dan jumlahnya 1.','Pangkat tiga'],
   [{k:0,n:3},'Tandanya terlihat lagi','Hari yang lambat memberi +1,6 dan hari biasanya −0,1. Jumlahnya +1,5, karena selisih besar Citra terjadi saat dia 8 menit lebih lambat.','Ganti ke Dodi'],
   [{k:1,n:3},'Dodi kebalikannya','Selisih besar Dodi terjadi saat dia 8 menit lebih cepat. Hari itu memberi −1,6, dan jumlahnya −1,5.','Pangkat empat'],
   [{k:1,n:4},'Selisih besar makin berpengaruh','Hari Dodi tiba dalam 22 menit menyumbang 3,2 dari total 3,25. Hari biasanya hanya menyumbang 0,05, padahal jauh lebih sering.']
@@ -175,8 +178,8 @@ const CERMIN=[
   {nama:'−4, 1, 5',mu:0,nilai:[-4,1,5],p:[1/3,1/2,1/6],bobot:['1/3','1/2','1/6'],lo:-6.5,hi:6.5,ticks:[-6,-4,-2,0,2,4,6]}
 ]
 define('cermin','6.2',3,'Uji cermin','Kedua sisi seimbang, apakah pasti simetris?','Kotak putus-putus adalah sebaran yang dicerminkan di rata-ratanya. Selisih setiap nilai dari rata-rata dipangkatkan, lalu dikalikan peluangnya. Bandingkan jumlahnya di kiri dan di kanan.',[
-  [{k:0,n:3},'Sepuluh koin seimbang','Batangnya tepat mengisi kotak cerminnya. Jumlah di kiri dan di kanan sama besar, jadi totalnya nol.','Ubah peluangnya'],
-  [{k:1,n:3},'Peluang gambar 20%','Batangnya tidak cocok dengan cerminnya. Jumlah di kanan lebih besar, jadi totalnya positif.','Coba nilai lain'],
+  [{k:0,n:3},'Sepuluh koin seimbang','Batangnya tepat mengisi kotak cerminnya. Jumlah di kiri dan di kanan sama besar, jadi totalnya nol.','Peluang gambar jadi 20%'],
+  [{k:1,n:3},'Peluang gambar 20%','Batangnya tidak cocok dengan cerminnya. Jumlah di kanan lebih besar, jadi totalnya positif.','Coba nilai −4, 1, dan 5'],
   [{k:2,n:3},'Totalnya nol, bentuknya tidak simetris','Nilai −4, 1, dan 5 punya peluang 1/3, 1/2, dan 1/6. Setelah dipangkatkan tiga dan dikalikan peluangnya, totalnya nol. Cerminnya tetap tidak cocok.','Pangkat lima'],
   [{k:2,n:5},'Pangkat lima memberi hasil lain','Sekarang jumlah di kanan lebih besar. Satu total yang bernilai nol belum membuktikan sebarannya simetris.']
 ],()=>[pick('k','Sebaran',CERMIN.map(c=>c.nama))+choose('n','Pangkat',[[1,'1'],[3,'3'],[5,'5']],3),({k,n})=>{
@@ -217,8 +220,8 @@ define('bentuk','6.2',5,'Empat bentuk','Apa arti kemencengan dan kurtosisnya?','
 
 // ---------------------------------------------------------------- 6.3
 const SD6=Math.sqrt(35/12)
-define('antre','6.3',0,'Catat antrean','Seberapa jauh rata-rata catatanmu bisa meleset?','Di toko buatan ini, antrean 1 sampai 6 menit sama-sama mungkin. Rata-rata sebenarnya 3,5 menit. Atur banyaknya pelanggan, lalu catat ulang.',[
-  [{n:4},'Mulai dari catatan contoh','Waktunya 3, 1, 1, dan 5 menit, sama seperti di awal halaman. Rata-ratanya 2,5 menit, satu menit di bawah rata-rata sebenarnya.','Catat 4 orang lain'],
+define('antre','6.3',0,'Catat antrean','Seberapa jauh rata-rata catatanmu bisa meleset?','Supaya taksirannya bisa diperiksa, kita pakai toko buatan. Di sana antrean 1, 2, 3, 4, 5, dan 6 menit sama mungkin, jadi rata-rata sebenarnya 3,5 menit. Atur banyaknya pelanggan, lalu catat ulang.',[
+  [{n:4},'Mulai dari catatan contoh','Di toko sungguhan, rata-rata sebenarnya tidak kamu ketahui. Toko ini buatan, jadi kita tahu angkanya, yaitu 3,5 menit. Rata-rata catatan 3, 1, 1, dan 5 menit adalah 2,5, satu menit di bawahnya.','Catat 4 orang lain'],
   [{n:4,act:'catat'},'Sekarang catatan acak','Keempat waktu ini dipilih acak oleh komputer. Rata-ratanya bisa lebih dekat atau lebih jauh dari 3,5 menit, yaitu garis jingga.','Ulangi 200 kali'],
   [{n:4,act:'ulang'},'Dua ratus catatan','Setiap catatan memuat 4 orang. Batang bawah menunjukkan 200 rata-rata yang didapat. Menurut rumus, simpangan bakunya sekitar 0,85 menit.','Catat 16 orang'],
   [{n:16,act:'ulang'},'Sekarang 16 orang','Setiap catatan sekarang empat kali lebih banyak. Menurut rumus, simpangan baku rata-ratanya turun menjadi separuh, sekitar 0,43 menit.']
@@ -269,7 +272,7 @@ define('pembagi','6.3',3,'Kenapa n − 1','Dibagi empat atau dibagi tiga?','Data
 
 // ---------------------------------------------------------------- 6.4
 const M2=t=>.25+.5*Math.exp(t)+.25*Math.exp(2*t),M2a=t=>.5*Math.exp(t)+.5*Math.exp(2*t)
-define('kurva','6.4',0,'Kurva MGF','Dari tiga nilai menjadi satu kurva','Geser t. Setiap nilai x diubah menjadi e pangkat (tx), lalu dirata-rata. Garis singgung adalah garis lurus yang menyentuh kurva di satu titik dan searah dengannya.',[
+define('kurva','6.4',0,'Kurva MGF','Dari tiga nilai menjadi satu kurva','Geser t. Setiap jumlah gambar x diubah menjadi e pangkat (tx), lalu dirata-rata menurut peluangnya. Garis singgung adalah garis lurus yang menyentuh kurva di satu titik dan searah dengannya.',[
   [{t:0,g:0},'Mulai dari t = 0','Semua nilai berubah menjadi 1, karena pangkatnya nol. Rata-ratanya juga 1, jadi kurva melewati titik (0, 1).','Geser ke 0,1'],
   [{t:.1,g:0},'Geser sedikit ke kanan','Tinggi kurva naik dari 1 menjadi sekitar 1,108. Kenaikan 0,108 dibagi pergeseran 0,1 hasilnya sekitar 1,08.','Lihat garis singgung'],
   [{t:0,g:1},'Kemiringan di t = 0','Garis jingga menyentuh kurva di titik (0, 1). Kalau t bertambah 1, garis itu naik 1. Jadi kemiringannya 1, sama dengan rata-rata jumlah gambar.']
@@ -369,7 +372,7 @@ define('weibull','6.5',4,'Umur barang','Makin tua, makin awet atau makin rapuh?'
 define('aplikasi','6.6',0,'Dua aplikasi','Satu total, banyak pasangan','Atur rata-rata pesanan dari A dan B, lalu pilih totalnya. Batang jingga tersusun dari semua pasangan yang menghasilkan total itu.',[
   [{a:2,b:3,k:5},'Total lima pesanan','Batang jingga terdiri dari 6 pasangan, dari 0 + 5 sampai 5 + 0. Tingginya sama dengan peluang Poisson dengan rata-rata 5.','A jadi 4, B jadi 1'],
   [{a:4,b:1,k:5},'A lebih ramai dari B','Rata-rata A sekarang 4 dan B 1. Peluang setiap pasangan berubah, tapi jumlahnya tetap 17,55% karena rata-rata totalnya masih 5.','Pilih total 8'],
-  [{a:4,b:1,k:8},'Total delapan pesanan','Ada 9 pasangan. Peluangnya turun karena 8 lebih jauh dari rata-rata 5.']
+  [{a:4,b:1,k:8},'Total delapan pesanan','Rata-rata totalnya tetap 5, tapi sekarang yang dicari total 8. Ada 9 pasangan. Peluangnya turun karena 8 lebih jauh dari rata-rata itu.']
 ],()=>[range('a','Rata-rata A',.5,6,2,'',.5)+range('b','Rata-rata B',.5,6,3,'',.5)+range('k','Total pesanan',0,12,5),({a,b,k})=>{
   const L=a+b,X=i=>22+i*14,total=seq(21,i=>pois(L,i)),top=Math.max(...total)*1.08,Y=skalaY(top,176,84)
   const mini=(l,x0,nama)=>{const q=seq(11,i=>pois(l,i)),t=Math.max(...q);return q.map((p,i)=>kotak(x0+i*12,52-32*p/t,9,32*p/t,'#9fcfc0')).join('')+ruas(x0-2,52,x0+132,52,'#879b98')+[0,5,10].map(i=>teks(x0+4.5+i*12,67,i)).join('')+teks(x0,12,`${nama} · rata-rata ${num(l,1)}`,'var(--deep)','start',TEBAL)}
@@ -384,8 +387,8 @@ define('aplikasi','6.6',0,'Dua aplikasi','Satu total, banyak pasangan','Atur rat
 
 define('salin','6.6',2,'B menyalin A','Apa yang terjadi kalau keduanya tidak saling bebas?','Kedua aplikasi punya rata-rata yang sama. Pilih apakah B bekerja sendiri atau hanya menyalin A.',[
   [{m:0,l:2},'B bekerja sendiri','Kedua aplikasi rata-rata membawa 2 pesanan dan saling bebas. Totalnya Poisson, dengan rata-rata dan varians 4.','Biarkan B menyalin A'],
-  [{m:1,l:2},'Semua angka ganjil hilang','Total sekarang selalu dua kali pesanan A. Rata-ratanya masih 4, tapi variansnya naik menjadi 8.','Naikkan rata-ratanya'],
-  [{m:1,l:4},'Masih bukan Poisson','Rata-rata totalnya 8 dan variansnya 16. Untuk Poisson, kedua angka itu harus sama.']
+  [{m:1,l:2},'Semua angka ganjil hilang','Total sekarang selalu dua kali pesanan A. Rata-ratanya masih 4, tapi variansnya naik menjadi 8.','Rata-rata A jadi 4'],
+  [{m:1,l:4},'Masih bukan Poisson','Rata-rata A naik dari 2 jadi 4 pesanan, dan B tetap menyalinnya. Rata-rata totalnya 8 dan variansnya 16. Untuk Poisson, kedua angka itu harus sama.']
 ],()=>[pick('m','Cara kerja B',['Saling bebas','Menyalin A'])+range('l','Rata-rata tiap aplikasi',1,5,2,'',.5),({m,l})=>{
   const p=seq(23,i=>m?i%2?0:pois(l,i/2):pois(2*l,i)),X=i=>20+i*12.6,top=Math.max(...p)*1.1,Y=skalaY(top,136,20)
   let s=p.map((v,i)=>v>0?batang(X(i),136,Y(v),9.5,m?JINGGA:HIJAU,'rx="1.5"'):'').join('')+ruas(12,136,W-12,136,'#879b98')+[0,2,4,6,8,10,12,14,16,18,20,22].map(i=>teks(X(i),154,i)).join('')+segitiga(X(2*l),158)
@@ -412,8 +415,8 @@ const caraDadu=n=>{
   return a
 }
 define('dadu','6.7',0,'Jumlah mata dadu','Ada berapa cara untuk setiap jumlah mata?','Semua dadu seimbang dan saling bebas. Atur banyak dadu dan jumlah mata yang dicari. Tinggi batang adalah banyaknya cara, yaitu koefisien t pangkat jumlah itu.',[
-  [{n:2,s:7},'Dua dadu berjumlah 7','Caranya 1 + 6, 2 + 5, 3 + 4, lalu tiga cara dengan urutan terbalik. Totalnya 6 cara.','Tambah satu dadu'],
-  [{n:3,s:10},'Tiga dadu berjumlah 10','Sekarang ada 27 cara dari 216 kemungkinan. Mendaftar dengan tangan masih bisa, tapi mulai melelahkan.','Pakai enam dadu'],
+  [{n:2,s:7},'Dua dadu berjumlah 7','Caranya 1 + 6, 2 + 5, 3 + 4, lalu tiga cara dengan urutan terbalik. Totalnya 6 cara.','Tiga dadu, jumlah 10'],
+  [{n:3,s:10},'Tiga dadu berjumlah 10','Dadunya jadi tiga dan jumlah yang dicari 10. Ada 27 cara dari 216 kemungkinan. Mendaftar dengan tangan masih bisa, tapi mulai melelahkan.','Enam dadu, jumlah 18'],
   [{n:6,s:18},'Enam dadu berjumlah 18','Ada 3.431 cara dari 46.656 kemungkinan. Komputer mendapatnya dengan mengalikan deret satu dadu enam kali.']
 ],()=>[range('n','Banyak dadu',1,6,2)+range('s','Jumlah mata yang dicari',1,36,7),({n,s:j})=>{
   const a=caraDadu(n),total=6**n,c=a[j]||0,m=Math.max(...a),X=i=>14+i*8,Y=v=>136-v/m*104
@@ -423,8 +426,8 @@ define('dadu','6.7',0,'Jumlah mata dadu','Ada berapa cara untuk setiap jumlah ma
 }])
 
 define('potong','6.7',2,'Tiga suku','Hitung terlalu banyak, lalu perbaiki','Enam dadu dilempar. Pilih jumlahnya dan banyak suku yang dipakai. Garis jingga adalah banyak cara yang sebenarnya.',[
-  [{s:18,j:1},'Tanpa batas atas','Kalau sebuah dadu boleh berangka lebih dari 6, ada 6.188 cara mendapat 18. Hitungan ini terlalu banyak.','Kurangi'],
-  [{s:18,j:2},'Buang angka di atas 6','Kurangi 6 × 462 = 2.772. Hasilnya 3.416, sekarang sedikit terlalu kecil.','Tambah kembali'],
+  [{s:18,j:1},'Tanpa batas atas','Kalau sebuah dadu boleh berangka lebih dari 6, ada 6.188 cara mendapat 18. Hitungan ini terlalu banyak.','Kurangi yang berlebih'],
+  [{s:18,j:2},'Buang angka di atas 6','Kurangi 6 × 462 = 2.772. Hasilnya 3.416, sekarang sedikit terlalu kecil.','Tambah lagi 15 cara'],
   [{s:18,j:3},'Perbaiki yang terbuang dua kali','Ada 15 cara dengan dua dadu di atas 6, dan semuanya terkurangi dua kali. Tambahkan lagi 15, hasilnya 3.431.']
 ],()=>[range('s','Jumlah mata enam dadu',6,21,18)+range('j','Banyak suku',1,3,1),({s:t,j})=>{
   const asli=caraDadu(6)[t],k=t-6,b=seq(3,i=>k-6*i>=0?(-1)**i*C(6,i)*C(k-6*i+5,5):0),jumlah=seq(3,i=>sum(b.slice(0,i+1))),m=Math.max(...jumlah)

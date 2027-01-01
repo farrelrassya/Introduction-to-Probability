@@ -68,39 +68,45 @@ const hari=(b,y0,redup=-1)=>{
   const blok=(n,telat,x0,warna,i)=>seq(n,j=>titik(x0+14*Math.floor(j/5),y0+14*(j%5),5.2,j<telat?'var(--rust)':warna,redup===i?'opacity=".18"':'')).join('')
   return blok(25,b,17,'#9cc3d8',0)+blok(75,8-b,103,'#c9d6d0',1)
 }
-// The three possible conclusions. All of them reserve space, so the button and slider never move.
-const SIMPUL=['Kamu lebih sering terlambat saat hujan.','Persentasenya sama, 8% saat hujan dan 8% saat tidak hujan.','Kamu lebih sering terlambat saat tidak hujan.']
+// The conclusion for every slider value. All nine reserve space, so nothing below them moves.
+const simpul=b=>{
+  const h=pct(b/25),t=pct((8-b)/75)
+  return b===2?'Sama seringnya. Kalau dihitung per 25 hari, kamu rata-rata terlambat 2 kali di kedua kelompok.':b===5?'Kamu lebih sering terlambat saat hujan. Persentasenya 5 kali lipat, 20% dibanding 4%.':`Kamu lebih sering terlambat saat ${b>2?`hujan, ${h} dibanding ${t}`:`tidak hujan, ${t} dibanding ${h}`}.`
+}
+// Both records stay visible, so the reader can always compare them.
+const CATATAN=[[5,'Catatan awal'],[2,'Catatan lain']]
 labs.hujan7=root=>{
-  root.innerHTML=`<div class="kicker">100 hari kerja, 8 kali terlambat</div><div class="hujan7" role="status" aria-atomic="true"></div><div class="btns"><button type="button" class="go"></button></div>${range('b','Berapa kali kamu terlambat saat hujan?',0,8,5,' kali')}`
-  const geser=$('input',root),tombol=$('button.go',root)
+  root.innerHTML=`<div class="kicker">Dua contoh, sama-sama 8 kali terlambat</div><div class="catatan7">${CATATAN.map(([b,n])=>`<button type="button" data-b="${b}"><b>${n}</b><span>${b} saat hujan</span><span>${8-b} tanpa hujan</span><em>${pct(b/25)} dan ${pct((8-b)/75)}</em></button>`).join('')}</div><p class="judul7"></p><div class="hujan7" role="status" aria-atomic="true"></div>${range('b','Dari 8 kali terlambat, berapa saat hujan?',0,8,5,' kali')}`
+  const geser=$('input',root),tombol=$$('.catatan7 button',root)
   function tampil(){
-    const b=+geser.value
+    const b=+geser.value,pilihan=CATATAN.find(([n])=>n===b)
     $('output',root).textContent=b+' kali'
-    geser.setAttribute('aria-valuetext',b+' kali')
-    const s=teks(12,12,'25 hari hujan','var(--deep)','start',TEBAL)+teks(W-11,12,'75 hari tidak hujan','var(--deep)','end',TEBAL)+hari(b,29)
-    $('.hujan7',root).innerHTML=svg(W,94,s,`Dari 25 hari hujan, kamu terlambat ${b} kali. Dari 75 hari tidak hujan, kamu terlambat ${8-b} kali`)+hint('Satu titik adalah satu hari. Jingga berarti terlambat.')+meter(`Saat hujan, ${b} dari 25`,b/25,true)+meter(`Saat tidak hujan, ${8-b} dari 75`,(8-b)/75)+`<p class="rinci7"><span>${SIMPUL[b>2?0:b===2?1:2]}</span>${SIMPUL.map(t=>`<i data-t="${t}" aria-hidden="true"></i>`).join('')}</p>`
-    tombol.textContent=`Ubah jadi ${b===2?5:2} kali terlambat saat hujan`
+    geser.setAttribute('aria-valuetext',`${b} saat hujan, ${8-b} tanpa hujan`)
+    tombol.forEach(t=>t.setAttribute('aria-pressed',+t.dataset.b===b))
+    $('.judul7',root).textContent=pilihan?pilihan[1]:'Coba pembagian lain'
+    const s=teks(12,12,'25 hari hujan','var(--deep)','start',TEBAL)+teks(W-11,12,'75 hari tanpa hujan','var(--deep)','end',TEBAL)+hari(b,29)
+    $('.hujan7',root).innerHTML=svg(W,94,s,`Dari 25 hari hujan, kamu terlambat ${b} kali. Dari 75 hari tanpa hujan, kamu terlambat ${8-b} kali`)+hint('Satu titik adalah satu hari. Jingga berarti kamu terlambat.')+meter(`Hujan, ${b} dari 25 hari`,b/25,true)+meter(`Tanpa hujan, ${8-b} dari 75 hari`,(8-b)/75)+`<p class="rinci7"><span>${simpul(b)}</span>${seq(9,i=>`<i data-t="${simpul(i)}" aria-hidden="true"></i>`).join('')}</p>`
   }
   geser.oninput=tampil
-  tombol.onclick=()=>{geser.value=geser.value==='2'?5:2;tampil()}
+  tombol.forEach(t=>t.onclick=()=>{geser.value=t.dataset.b;tampil()})
   tampil()
 }
 
 // ---------------------------------------------------------------- 7.1
-define('tabel','7.1',0,'100 hari','Hari mana yang dihitung?','Pilih kelompok hari yang dilihat. Penggeser mengubah berapa dari 8 keterlambatan itu yang terjadi saat hujan. Di semua pengaturan ada 25 hari hujan.',[
-  [{v:0,b:5},'Semua 100 hari','Ada 5 titik jingga di kelompok hujan. Jadi peluang satu hari acak hujan dan kamu terlambat adalah 5 dari 100.','Lihat hari hujan saja'],
-  [{v:1,b:5},'Hanya 25 hari hujan','Pembaginya sekarang 25. Kamu terlambat di 5 dari 25 hari itu, yaitu 20%.','Lihat hari tanpa hujan'],
-  [{v:2,b:5},'Hanya 75 hari tanpa hujan','Tiga keterlambatan lainnya ada di sini. Peluangnya 3 dari 75, yaitu 4%.','Ubah 5 kali jadi 2'],
-  [{v:0,b:2},'Persentasenya menjadi sama','Sekarang hanya 2 dari 8 keterlambatan yang terjadi saat hujan. Saat hujan 2 ÷ 25 = 8%, dan saat tidak hujan 6 ÷ 75 = 8%.']
+define('tabel','7.1',0,'100 hari','Dibagi 100 hari, 25 hari, atau 75 hari?','Pilih kelompok hari yang dilihat. Pembaginya mengikuti kelompok itu. Penggeser mengubah berapa dari 8 keterlambatan yang terjadi saat hujan. Hari hujannya selalu 25 dan terlambatnya selalu 8 kali.',[
+  [{v:0,b:5},'Dari semua 100 hari','Ada 5 titik jingga di kelompok hujan. Jadi 5 dari 100 hari adalah hari hujan saat kamu terlambat. Angka 5% ini belum menjawab seberapa sering kamu terlambat saat hujan.','Lihat hari hujan saja'],
+  [{v:1,b:5},'Dari 25 hari hujan saja','Pertanyaannya tentang hari hujan, jadi pembaginya 25. Kamu terlambat di 5 dari 25 hari itu, yaitu 20%.','Lihat hari tanpa hujan'],
+  [{v:2,b:5},'Dari 75 hari tanpa hujan saja','Tiga keterlambatan lainnya ada di sini. Kamu terlambat di 3 dari 75 hari, yaitu 4%. Bandingkan dengan 20% tadi.','Ubah 5 kali jadi 2'],
+  [{v:0,b:2},'Kedua batangnya sama panjang','Totalnya tetap 8 kali terlambat, tapi sekarang hanya 2 yang terjadi saat hujan. Saat hujan 2 ÷ 25 = 8%, dan saat tidak hujan 6 ÷ 75 = 8%. Angka 2% di atas batang memakai semua 100 hari.']
 ],()=>[pick('v','Hari yang dilihat',['Semua','Hujan','Tidak hujan'])+range('b','Terlambat saat hujan',0,8,5,' kali'),({v,b})=>{
   const s=teks(12,12,'25 hari hujan','var(--deep)','start',TEBAL)+teks(W-11,12,'75 hari tidak hujan','var(--deep)','end',TEBAL)+hari(b,29,v===1?1:v===2?0:-1)
   const n=v===1?25:75,k=v===1?b:8-b,kapan=v===1?'hujan':'tidak hujan'
-  const angka=v===0?metrics(['Hujan dan terlambat',pct(b/100),b+' dari 100'],['Hujan','25%','25 dari 100'],['Terlambat','8%','8 dari 100']):metrics(['Terlambat',pct(k/n),`${k} dari ${n}`],['Tepat waktu',pct(1-k/n),`${n-k} dari ${n}`])
-  return [svg(W,94,s,`Dari 25 hari hujan, ${b} terlambat. Dari 75 hari tidak hujan, ${8-b} terlambat`)+hint('Satu titik adalah satu hari. Jingga berarti terlambat.')+angka,v===0?`Saat hujan, ${b} ÷ 25 = ${pct(b/25)}. Saat tidak hujan, ${8-b} ÷ 75 = ${pct((8-b)/75)}.${b===2?' Keduanya sama, jadi hujan dan terlambat saling bebas di catatan ini.':''}`:`Kelompok lain tidak dihitung, jadi pembaginya ${n}. Peluang terlambat saat ${kapan} adalah ${k} ÷ ${n} = ${pct(k/n)}. Tanpa melihat cuaca, peluangnya 8%.`]
+  const angka=v===0?metrics(['Hujan dan terlambat',pct(b/100),b+' dari 100'],['Hujan','25%','25 dari 100'],['Terlambat','8%','8 dari 100'])+meter(`Hujan, ${b} dari 25 hari`,b/25,true)+meter(`Tanpa hujan, ${8-b} dari 75 hari`,(8-b)/75):metrics(['Terlambat',pct(k/n),`${k} dari ${n}`],['Tepat waktu',pct(1-k/n),`${n-k} dari ${n}`])
+  return [svg(W,94,s,`Dari 25 hari hujan, ${b} terlambat. Dari 75 hari tidak hujan, ${8-b} terlambat`)+hint('Satu titik adalah satu hari. Jingga berarti terlambat.')+angka,v===0?`Hari hujan saat kamu terlambat ada ${b}. Dari semua hari, ${b} ÷ 100 = ${pct(b/100)}. Dari hari hujan saja, ${b} ÷ 25 = ${pct(b/25)}. Dari 8 keterlambatan saja, ${b} ÷ 8 = ${pct(b/8)}. Pembaginya berbeda karena pertanyaannya berbeda.${b===2?' Kedua batang sama, jadi hujan dan terlambat saling bebas di catatan ini.':''}`:`Kelompok lain tidak dihitung, jadi pembaginya ${n}. Peluang terlambat saat ${kapan} adalah ${k} ÷ ${n} = ${pct(k/n)}. Tanpa melihat cuaca, peluangnya 8%.`]
 }])
 
-define('periksa','7.1',5,'Periksa tabel','Apakah semua sel cocok?','Ada 100 hari. Atur jumlah hari hujan, jumlah terlambat, dan berapa kali terlambat saat hujan. Batang hijau adalah isi sel. Garis jingga adalah hasil kali kedua peluang marginalnya.',[
-  [{h:20,t:10,b:5},'Lima kali terlambat saat hujan','Hasil kali tepinya 20% × 10% = 2%, tapi isi selnya 5%. Jadi hujan dan terlambat tidak saling bebas.','Ubah 5 kali jadi 2'],
+define('periksa','7.1',5,'Periksa tabel','Di catatan baru, apakah hujan dan terlambat saling bebas?','Catatan baru ini juga berisi 100 hari. Atur jumlah hari hujan, jumlah terlambat, dan berapa kali terlambat saat hujan. Batang hijau adalah isi sel. Garis jingga adalah isi sel kalau hujan dan terlambat saling bebas, yaitu hasil kali kedua peluang marginalnya.',[
+  [{h:20,t:10,b:5},'Lima kali terlambat saat hujan','Ada 20 hari hujan dan 10 kali terlambat. Kalau saling bebas, 10% dari 20 hari hujan juga terlambat, yaitu 2 hari atau 2% dari 100. Isi selnya 5%, jadi keduanya tidak saling bebas.','Ubah 5 kali jadi 2'],
   [{h:20,t:10,b:2},'Keempat sel cocok','Semua batang tepat sampai di garisnya. Peluang terlambat sekarang 10% saat hujan dan 10% saat tidak hujan.','Ubah hujan jadi 50 hari'],
   [{h:50,t:10,b:2},'Tidak cocok lagi','Hari hujannya bertambah, tapi kamu masih hanya 2 kali terlambat saat hujan. Hasil kali tepinya 50% × 10% = 5%.','Ubah 2 kali jadi 5'],
   [{h:50,t:10,b:5},'Cocok lagi','Isi sel pertama 5%, sama dengan hasil kali tepinya. Tiga sel lainnya ikut cocok, karena semua totalnya tetap.']
@@ -112,7 +118,7 @@ define('periksa','7.1',5,'Periksa tabel','Apakah semua sel cocok?','Ada 100 hari
   return [svg(W,164,s,`Isi sel ${isi4.join(', ')} persen. Hasil kali tepi ${kali.map(x=>num(x)).join(', ')} persen`)+hint('Garis jingga adalah hasil kali tepinya')+metrics(['Terlambat saat hujan',pct(b/h),`${b} dari ${h}`],['Saat tidak hujan',pct((t-b)/(100-h)),`${t-b} dari ${100-h}`]),`Untuk sel pertama, hasil kali tepinya ${h}% × ${t}% = ${num(h*t/100)}%, dan isinya ${b}%. ${sama?'Tiga sel lainnya juga cocok, jadi keduanya saling bebas.':'Satu sel yang berbeda sudah cukup, jadi keduanya tidak saling bebas.'}`]
 }])
 
-define('telur','7.1',6,'Telur ayam','Apakah telur yang tidak menetas memberi petunjuk?','Peluang setiap telur menetas 60%. Pilih apakah banyak telurnya pasti atau acak, lalu atur banyak telur yang tidak menetas. Batang menunjukkan peluang banyak telur yang menetas.',[
+define('telur','7.1',6,'Telur ayam','Bisakah menebak yang menetas dari yang tidak menetas?','Peluang setiap telur menetas 60%. Pilih apakah banyak telurnya pasti atau acak, lalu atur banyak telur yang tidak menetas. Batang menunjukkan peluang banyak telur yang menetas.',[
   [{m:0,j:4},'Telurnya pasti 10','Empat tidak menetas, jadi enam lainnya pasti menetas.','Ubah 4 jadi 7'],
   [{m:0,j:7},'Petunjuknya sangat kuat','Kalau tujuh tidak menetas, yang menetas pasti tiga. Mengetahui Y langsung memberi tahu X.','Buat banyak telurnya acak'],
   [{m:1,j:7},'Banyak telurnya acak','Sekarang banyak telurnya mengikuti Pois(10). Walaupun tujuh tidak menetas, yang menetas masih mengikuti Pois(6).','Ubah 7 jadi 4'],
@@ -147,9 +153,9 @@ define('irisan','7.1',11,'Persegi dan lingkaran','Apakah nilai X membatasi nilai
   }]
 })
 
-define('kulkas','7.1',12,'Rusak duluan','Mana yang rusak lebih dulu?','Atur umur rata-rata kedua barang. Satu titik adalah satu rumah buatan dengan satu kulkas dan satu kompor. Titik hijau berarti kulkasnya rusak duluan.',[
-  [{a:5,b:10},'Kulkas 5 tahun, kompor 10 tahun','Laju kulkas 0,2 per tahun dan laju kompor 0,1 per tahun. Peluang kulkas rusak duluan 0,2 ÷ 0,3, sekitar 66,7%.','Samakan umurnya'],
-  [{a:10,b:10},'Umur rata-ratanya sama','Kedua lajunya sama, jadi peluangnya 50%.','Kompor jadi 5 tahun'],
+define('kulkas','7.1',12,'Rusak duluan','Mana yang rusak lebih dulu?','Atur umur rata-rata kedua barang. Satu titik adalah satu rumah buatan dengan satu kulkas dan satu kompor. Titik hijau berarti kulkasnya rusak duluan. Umur di 200 rumah ini diundi, jadi persentasenya bisa sedikit berbeda dari hitungan.',[
+  [{a:5,b:10},'Kulkas 5 tahun, kompor 10 tahun','Laju kulkas 0,2 per tahun dan laju kompor 0,1 per tahun. Peluang kulkas rusak duluan 0,2 ÷ 0,3, sekitar 66,7%.','Umur kulkas jadi 10 tahun'],
+  [{a:10,b:10},'Umur rata-ratanya sama','Kedua lajunya sama, jadi menurut hitungan peluangnya 50%. Di 200 rumah yang diundi, hasilnya tidak harus tepat 100 rumah.','Umur kompor jadi 5 tahun'],
   [{a:10,b:5},'Sekarang kompor lebih cepat rusak','Laju kompor dua kali laju kulkas. Peluang kulkas rusak duluan tinggal sepertiga.']
 ],()=>[range('a','Umur rata-rata kulkas',2,20,5,' tahun')+range('b','Umur rata-rata kompor',2,20,10,' tahun')+button('ulang','Ambil 200 rumah lagi'),({a,b})=>{
   const t=seq(200,()=>[acakE(a),acakE(b)]),dulu=t.filter(([x,y])=>x<y).length,luar=t.filter(([x,y])=>x>30||y>30).length,X=skalaX(0,30,36,14),Y=skalaY(30,160,24),p=b/(a+b)
@@ -160,7 +166,7 @@ define('kulkas','7.1',12,'Rusak duluan','Mana yang rusak lebih dulu?','Atur umur
 }])
 
 const cauchyEkor=c=>1-2/Math.PI*Math.atan(c)
-define('cauchy','7.1',13,'Ekor Cauchy','Seberapa sering hasilnya jauh dari nol?','Jingga adalah kurva Cauchy dan hijau adalah Normal baku. Geser jaraknya untuk menghitung peluang hasil lebih jauh dari nol, di kedua sisi. Gambar berhenti di −12 dan 12, tapi persentasenya ikut menghitung ekor di luar gambar.',[
+define('cauchy','7.1',13,'Ekor Cauchy','Seberapa sering hasilnya jauh dari nol?','Jingga adalah kurva Cauchy, yaitu distribusi X dibagi Y. Hijau adalah Normal baku. Geser jaraknya untuk menghitung peluang hasil lebih jauh dari nol, di kedua sisi. Gambar berhenti di −12 dan 12, tapi persentasenya ikut menghitung ekor di luar gambar.',[
   [{c:1},'Lebih jauh dari 1','Untuk Cauchy peluangnya tepat 50%. Untuk Normal baku sekitar 31,7%.','Geser ke 3'],
   [{c:3},'Lebih jauh dari 3','Cauchy masih memberi sekitar 20,5%. Normal tinggal 0,27%.','Geser ke 10'],
   [{c:10},'Lebih jauh dari 10','Sekitar 1 dari 16 angka Cauchy masih sejauh ini. Untuk Normal baku, hampir tidak pernah terjadi.']
@@ -186,10 +192,10 @@ define('lampu','7.1',14,'Asal lampu','Lampumu buatan pabrik mana?','Umur rata-ra
 }])
 
 // ---------------------------------------------------------------- 7.2
-define('pasangan','7.2',0,'Semua pasangan','Berapa rata-rata lama menunggu?','Pilih jarak antara waktu datang yang mungkin. Satu kotak adalah satu pasangan waktu, dan semuanya sama mungkin. Makin jingga, makin lama menunggu.',[
+define('pasangan','7.2',0,'Semua pasangan','Berapa rata-rata lama menunggu?','Pilih jarak antara waktu datang yang mungkin, dari pukul 12.00 sampai 13.00. Keduanya ikut dihitung, jadi tiap 10 menit ada 7 waktu. Satu kotak adalah satu pasangan waktu, dan semuanya sama mungkin. Makin jingga, makin lama menunggu.',[
   [{n:3},'Tiga waktu datang','Angka di kotak adalah lama menunggu dalam menit. Jumlah kesembilan angkanya 240, lalu dibagi 9.','Setiap 10 menit'],
-  [{n:7},'Tujuh waktu datang','Sekarang ada 49 pasangan. Rata-ratanya turun menjadi sekitar 22,9 menit.','Setiap menit'],
-  [{n:61},'Setiap menit','Ada 3.721 pasangan, dan rata-ratanya sekitar 20,3 menit. Kalau semua waktu di antaranya juga boleh, hasilnya tepat 20 menit.']
+  [{n:7},'Tujuh waktu datang','Dari 12.00 sampai 13.00 tiap 10 menit ada 7 waktu, termasuk keduanya. Jadi ada 7 × 7 = 49 pasangan. Rata-ratanya turun menjadi sekitar 22,9 menit.','Setiap menit'],
+  [{n:61},'Setiap menit','Dari 12.00 sampai 13.00 ada 61 pilihan waktu, karena pukul 12.00 dan 13.00 ikut dihitung. Jadi ada 61 × 61 = 3.721 pasangan. Rata-ratanya sekitar 20,3 menit. Kalau semua waktu di antaranya juga boleh, hasilnya tepat 20 menit.']
 ],()=>[choose('n','Waktu datang yang mungkin',[[3,'Tiap 30 menit'],[7,'Tiap 10 menit'],[13,'Tiap 5 menit'],[61,'Tiap menit']],3),({n})=>{
   const sisi=196,u=sisi/n,x0=66,y0=22,langkah=60/(n-1)
   let s=''
@@ -237,9 +243,9 @@ define('timbangan','7.2',3,'Dua timbangan','Rata-rata berapa beda hasilnya?','At
 // ---------------------------------------------------------------- 7.3
 const SUHU=[28,30,32,34]
 const kov=(a,b)=>rerata(a.map((x,i)=>x*b[i]))-rerata(a)*rerata(b)
-define('esteh','7.3',0,'Empat hari','Hari mana yang membuat kovariansnya positif?','Setiap titik adalah satu hari. Luas kotaknya sama dengan hasil kali kedua selisih dari rata-rata. Kotak hijau bernilai positif dan kotak jingga negatif.',[
+define('esteh','7.3',0,'Empat hari','Hari mana yang membuat kovariansnya positif?','Setiap titik adalah satu hari. Luas kotaknya sama dengan hasil kali kedua selisih dari rata-rata. Kotak hijau bernilai positif dan kotak jingga negatif. Kovariansnya adalah rata-rata keempat hasil kali itu.',[
   [{h:1,g:60},'Hari pertama','Suhunya 3 °C di bawah rata-rata dan penjualannya 20 gelas di bawah rata-rata. Hasil kalinya +60.','Lihat keempat hari'],
-  [{h:0,g:60},'Keempat hari','Semua kotaknya hijau. Jumlah hasil kalinya 140, lalu dibagi 4 hari.','Hari keempat jadi 0 gelas'],
+  [{h:0,g:60},'Keempat hari','Semua kotaknya hijau. Jumlah hasil kalinya 140. Kita mencari rata-rata dari empat hari ini saja, jadi dibagi 4 dan hasilnya 35.','Hari keempat jadi 0 gelas'],
   [{h:0,g:0},'Hari terpanas tidak laku','Misalnya warung tutup di hari keempat. Rata-rata penjualannya ikut turun, dan kovariansnya menjadi negatif.']
 ],()=>[choose('h','Hari yang dilihat',[[0,'Semua'],[1,'1'],[2,'2'],[3,'3'],[4,'4']],1)+range('g','Penjualan hari ke-4',0,60,60,' gelas',10),({h,g})=>{
   const y=[20,30,50,g],my=rerata(y),c=kov(SUHU,y),kali=SUHU.map((x,i)=>(x-31)*(y[i]-my)),X=skalaX(27,35,40,14),Y=skalaY(65,156,22)
@@ -309,7 +315,7 @@ const MINUM=[.5,.3,.2]
 const multi=(x,p=MINUM)=>faktorial(sum(x))/x.reduce((r,k)=>r*faktorial(k),1)*x.reduce((r,k,i)=>r*p[i]**k,1)
 define('pesanan','7.4',0,'Isi pesanan','Berapa peluang isi pesanan ini?','Atur banyak kopi dan teh. Sisanya jus, supaya totalnya 10. Di gambar bawah, setiap kotak adalah satu kemungkinan isi pesanan. Makin gelap, makin besar peluangnya.',[
   [{k:5,t:3},'Lima kopi, tiga teh, dua jus','Ada 2.520 urutan dengan isi ini. Kalikan dengan peluang satu urutan, dan hasilnya sekitar 8,5%.','Ubah satu kopi jadi jus'],
-  [{k:4,t:3},'Empat kopi, tiga teh, tiga jus','Urutannya lebih banyak, yaitu 4.200. Tapi jus lebih jarang dipilih daripada kopi, jadi peluang satu urutannya turun.','Ubah semua jadi kopi'],
+  [{k:4,t:3},'Empat kopi, tiga teh, tiga jus','Pemesannya tetap 10 orang, satu orang mengganti kopi dengan jus. Urutannya lebih banyak, yaitu 4.200. Tapi jus lebih jarang dipilih daripada kopi, jadi peluang satu urutannya turun.','Ubah semua jadi kopi'],
   [{k:10,t:0},'Sepuluh kopi','Hanya ada satu urutan. Peluangnya 0,5 pangkat 10, sekitar 0,1%.']
 ],()=>[range('k','Kopi',0,10,5)+range('t','Teh',0,10,3),({k,t})=>{
   const j=10-k-t,ok=j>=0,u=14.5,x0=120,y0=72,warna=[BIRU,'#2f8f77',JINGGA],huruf=ok?[...'K'.repeat(k)+'T'.repeat(t)+'J'.repeat(j)]:[]
@@ -335,7 +341,7 @@ define('gabung','7.4',3,'Gabungkan','Bagaimana kalau dua minuman dihitung bersam
 }])
 
 define('tahu','7.4',4,'Kopi diketahui','Berapa teh di antara sisanya?','Atur banyak kopi yang sudah diketahui. Batang hijau adalah peluang banyak teh setelah itu. Titik jingga adalah peluang sebelum banyak kopinya diketahui.',[
-  [{c:4},'Ada 4 kopi','Enam pesanan lainnya pasti teh atau jus. Di antara keduanya, peluang teh 0,3 ÷ 0,5 = 0,6.','Kopi naik jadi 8'],
+  [{c:4},'Ada 4 kopi','Pemesannya tetap 10 orang, jadi enam lainnya pasti teh atau jus. Peluang teh 0,3 dan jus 0,2, totalnya 0,5. Di antara keduanya, peluang teh 0,3 ÷ 0,5 = 0,6.','Kopi naik jadi 8'],
   [{c:8},'Ada 8 kopi','Tinggal dua pesanan untuk teh atau jus. Rata-rata tehnya 2 × 0,6 = 1,2.','Kopi jadi 10'],
   [{c:10},'Semuanya kopi','Tidak ada pesanan lain, jadi banyak tehnya pasti 0.']
 ],()=>[range('c','Banyak kopi',0,10,4),({c})=>{
@@ -355,7 +361,7 @@ define('taksir','7.4',6,'Taksir peluang','Nilai p mana yang paling cocok dengan 
 }])
 
 define('total','7.4',7,'Total tetap atau acak','Apakah banyak kopi memberi petunjuk tentang teh?','Pilih apakah totalnya tetap 10 atau mengikuti Pois(10). Kolom di dalam garis jingga menunjukkan kemungkinan banyak teh kalau banyak kopinya sudah diketahui.',[
-  [{m:0,c:2},'Totalnya tetap, kopi 2','Masih ada 8 pesanan lain. Rata-rata tehnya 8 × 0,6 = 4,8.','Kopi naik jadi 8'],
+  [{m:0,c:2},'Totalnya tetap, kopi 2','Masih ada 8 pesanan lain, teh atau jus. Di antara keduanya, peluang teh 0,3 ÷ 0,5 = 0,6. Rata-rata tehnya 8 × 0,6 = 4,8.','Kopi naik jadi 8'],
   [{m:0,c:8},'Kopinya 8','Hanya tersisa 2 pesanan. Rata-rata tehnya turun menjadi 1,2, karena totalnya tidak bertambah.','Buat totalnya acak'],
   [{m:1,c:8},'Totalnya acak, kopi 8','Banyak kopi dan teh sekarang saling bebas. Rata-rata tehnya 3.','Kopi turun jadi 2'],
   [{m:1,c:2},'Rata-rata tehnya tetap 3','Kopinya hanya 2, tapi rata-rata tehnya tidak berubah. Banyak kopi tidak memberi petunjuk.']
@@ -457,7 +463,7 @@ define('campur','7.5',7,'Campur dua angka','Bagaimana membuat pasangan yang berk
 })
 
 // ---------------------------------------------------------------- 7.6
-define('anabeni','7.6',0,'Ana dan Beni','Angka mana yang dibagi?','Pilih orang dan pertanyaannya. Sel jingga adalah hari yang dihitung. Sel hijau adalah semua hari yang menjadi pembaginya.',[
+define('anabeni','7.6',0,'Ana dan Beni','Dibagi 100 hari atau 25 hari hujan?','Pilih orang dan pertanyaannya. Sel jingga adalah hari yang dihitung. Sel hijau adalah semua hari yang menjadi pembaginya.',[
   [{o:0,q:0},'Hujan dan terlambat','Ana terlambat di 5 hari hujan. Pembaginya semua 100 hari. Ini peluang dari distribusi bersama.','Tanya terlambat saja'],
   [{o:0,q:1},'Terlambat, tanpa melihat cuaca','Jumlahkan hari hujan dan tidak hujan, 5 + 3 = 8. Pembaginya masih 100. Ini peluang marginal.','Tanya kalau hujan'],
   [{o:0,q:2},'Terlambat kalau hujan','Sekarang pembaginya hanya 25 hari hujan. Ini peluang bersyarat, dan hasilnya 20%.','Ganti ke Beni'],

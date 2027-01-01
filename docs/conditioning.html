@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="conditional.css?v=2.1">
 <link rel="stylesheet" href="flow.css?v=4.0">
-<script defer src="tutorial.js?v=4.2"></script>
-<script defer src="conditional.js?v=4.2"></script>
-<link rel="stylesheet" href="volume.css?v=1.2">
+<script defer src="tutorial.js?v=4.3"></script>
+<script defer src="conditional.js?v=4.3"></script>
+<link rel="stylesheet" href="volume.css?v=1.3">
 </head>
 <body data-chapter="2" data-section="2.1">
 <a class="skip" href="#main">Lewati navigasi</a>
@@ -23,7 +23,7 @@
 <aside><details open id="chapters"><summary>Chapter 02 <small>Daftar isi</small></summary>
 <div class="links"><a href="conditioning.html" aria-current="page" data-progress="2.1"><span>2.1</span> Informasi baru<i></i></a><a href="conditional-probability.html" data-progress="2.2"><span>2.2</span> Peluang bersyarat<i></i></a><a href="bayes.html" data-progress="2.3"><span>2.3</span> Aturan Bayes dan peluang total<i></i></a><a href="evidence.html" data-progress="2.4"><span>2.4</span> Memperbarui prediksi<i></i></a><a href="independence.html" data-progress="2.5"><span>2.5</span> Kejadian yang saling bebas<i></i></a><a href="updating.html" data-progress="2.6"><span>2.6</span> Menggabungkan hasil tes<i></i></a><a href="monty-hall.html" data-progress="2.7.1"><span>2.7.1</span> Masalah Monty Hall<i></i></a><a href="first-step.html" data-progress="2.7.2"><span>2.7.2</span> Analisis langkah pertama<i></i></a><a href="paradoxes.html" data-progress="2.8"><span>2.8</span> Kekeliruan membaca persentase<i></i></a><a href="recap-02.html" data-progress="2.9"><span>2.9</span> Rangkuman peluang bersyarat<i></i></a><a href="lab-02.html" data-progress="2.10"><span>2.10</span> Praktik Python<i></i></a></div></details>
 <div class="track"><progress max="11" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
-<main id="main"><div class="intro"><p class="eyebrow">§2.1 &nbsp; / &nbsp; Informasi baru</p><h1>Kalau pagi ini mendung, seberapa besar peluang hujan?</h1><p>Kita punya catatan cuaca selama 100 hari. Hujan turun pada 20 hari. Pagi ini, begitu membuka tirai, kita melihat awan gelap.</p><p class="firstIdea">Lihat hanya hari yang paginya mendung. Dari semua hari itu, hitung berapa yang akhirnya hujan.</p></div>
+<main id="main"><div class="intro"><p class="eyebrow">§2.1 &nbsp; / &nbsp; Informasi baru</p><h1>Kalau pagi ini mendung, seberapa besar peluang hujan?</h1><p>Kita punya catatan cuaca selama 100 hari. Hujan turun pada 20 hari. Pagi ini, begitu membuka tirai, kita melihat awan gelap.</p><p class="firstIdea">Pakai hanya hari yang paginya mendung, karena hari lain tidak cocok dengan pagi ini. Banyaknya hari itu menjadi pembagi. Lalu hitung berapa di antaranya yang akhirnya hujan.</p></div>
 <nav class="shortcut" aria-label="Langsung ke eksperimen"><a href="#sky">Cuaca ↓</a><a href="#quiz">Kuis ↓</a></nav><details class="formulaNav" id="rumus"><summary>Rumus dan penurunan <span>3</span></summary><div><a href="#rumus-1">Hujan dengan dan tanpa informasi cuaca ↓</a><a href="#rumus-2">Memakai beberapa petunjuk ↓</a><a href="#rumus-3">Peluang paket sampai tepat waktu ↓</a></div></details>
 <section class="lab" id="sky" aria-labelledby="sky-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="sky-title">Pilih hari yang sesuai</h2></div><p class="instruction">Satu kotak mewakili satu hari. Pilih keadaan langit pada pagi hari, lalu lihat berapa hari yang masih ikut dihitung.</p><div class="workspace" data-lab="sky"></div></section>
 <section class="prose"><h2>Dari 20% ke 60%, apa yang berubah?</h2><p>Sebelum membuka tirai, kita membandingkan hari hujan dengan semua hari. Setelah melihat langit mendung, kita bisa bertanya lebih spesifik. Di antara hari yang paginya juga mendung, seberapa sering hujan turun?</p><p>Itulah <strong>peluang bersyarat</strong>. Kalau R berarti hujan dan C berarti pagi yang mendung, kita menulisnya P(R ∣ C). Baca dari kanan dulu. Kita sudah tahu C, lalu ingin mencari peluang R.</p></section>

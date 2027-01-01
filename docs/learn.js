@@ -294,7 +294,7 @@ labs.coins3=root=>{
     const s=labels[i],n=s.split('G').length-1
     $('.pair3',root).innerHTML=[...s].map((c,j)=>`<div><b class="mint3 ${c==='A'?'amber3':''}">${c}</b><span>${j+1} · ${c==='G'?'Gambar':'Angka'}</span></div>`).join('')
     $$('.face3 button',root).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-    $('.tally3',root).innerHTML=`<b>${s} &nbsp;→&nbsp; ${n} gambar</b><small>${n===1?'GA dan AG sama-sama memberi satu gambar.':n?'Hanya GG yang memberi dua gambar.':'Kedua koin menunjukkan angka.'}</small>`
+    $('.tally3',root).innerHTML=`<b>${s} &nbsp;→&nbsp; ${n} gambar</b><small>${n===1?'GA dan AG berbeda urutan, tapi sama-sama dicatat 1.':n?'Kedua koin sama. Kalau ditukar, hasilnya tetap GG.':'Kedua koin sama. Kalau ditukar, hasilnya tetap AA.'}</small>`
     $('.btns button:last-child',root).disabled=i===0||i===3
   }
   root.onclick=e=>{const b=e.target.closest('button');if(b){i=b.dataset.i!=null?+b.dataset.i:b.classList.contains('go')?randomInt(4):3-i;render()}}
@@ -305,7 +305,7 @@ labs.die4=root=>{
   root.innerHTML=`<div class="kicker">Dadu seimbang</div><div class="read4" role="status"></div><div class="btns"><button class="go">Lempar 1×</button><button>+100 kali</button><button>Ulangi</button></div>`
   function render(){
     const x=n?30+248*(s/n-1)/5:154
-    $('.read4',root).innerHTML=`<div class="die4">${(n?a:[1,2,3,4,5,6]).map(v=>`<b>${String.fromCodePoint(9855+v)}</b>`).join('')}</div>`+hint(n?'Hasil terbaru di kanan. Rata-ratanya memakai semua lemparan.':'Setiap sisi punya peluang yang sama, yaitu 1 dari 6.')+svg(308,78,`<path d="M30 37H278" stroke="var(--green)" stroke-width="2"/>${seq(6,i=>`<text x="${30+i*49.6}" y="58" font-size="13" fill="var(--quiet)" text-anchor="middle">${i+1}</text>`).join('')}<path d="M154 29v26" stroke="var(--rust)" stroke-width="2"/><text x="154" y="71" text-anchor="middle" font-size="13" fill="var(--rust)">3,5</text>${n?`<path fill="var(--green)" d="M${x} 36l-6 -9h12z"/><text x="${x}" y="20" font-size="15" text-anchor="middle" fill="var(--green)">${number(s/n,2)}</text>`:''}`,'Rata-rata dan patokan 3,5')+metrics(['Lemparan',number(n)],['Rata-rata',n?number(s/n,2):'—'])
+    $('.read4',root).innerHTML=`<div class="die4">${(n?a:[1,2,3,4,5,6]).map(v=>`<b>${String.fromCodePoint(9855+v)}</b>`).join('')}</div>`+hint(n?'Hasil terbaru di kanan. Rata-ratanya memakai semua lemparan.':'Dadunya belum dilempar. Setiap sisi punya peluang 1 dari 6.')+svg(308,78,`<path d="M30 37H278" stroke="var(--green)" stroke-width="2"/>${seq(6,i=>`<text x="${30+i*49.6}" y="58" font-size="13" fill="var(--quiet)" text-anchor="middle">${i+1}</text>`).join('')}<path d="M154 29v26" stroke="var(--rust)" stroke-width="2"/><text x="154" y="71" text-anchor="middle" font-size="13" fill="var(--rust)">3,5</text>${n?`<path fill="var(--green)" d="M${x} 36l-6 -9h12z"/><text x="${x}" y="20" font-size="15" text-anchor="middle" fill="var(--green)">${number(s/n,2)}</text>`:''}`,'Rata-rata dan patokan 3,5')+metrics(['Lemparan',number(n)],['Rata-rata',n?number(s/n,2):'—'])
   }
   $$('.btns button',root).forEach((b,i)=>b.onclick=()=>{if(i===2){n=s=0;a=[]}else for(let j=0;j<(i?100:1);j++){const v=1+randomInt(6);s+=v;n++;a.push(v);a=a.slice(-6)}render()})
   render()
@@ -319,15 +319,23 @@ labs.bus5=root=>{
     ${range('m','Lama kamu menunggu',0,10,2,' menit',.5)}`
   const control=$('input',root),btn=$('button.go',root)
   const time=m=>'08.'+String(Math.floor(m)).padStart(2,'0')+(m%1?' lewat 30 detik':'')
+  function kalimat(m){
+    const tiap='Tiap kotak mendapat 100% ÷ 10 = 10%. '
+    const when=m===0?'Kamu langsung pergi pukul 08.00, jadi belum ada kotak hijau.':m===10?'Kamu menunggu sampai pukul 08.10, jadi semua kotak hijau.':'Kamu menunggu sampai pukul '+time(m)+'. Kotak hijau menunjukkan waktu kamu di halte.'
+    const calc=tiap+(m===0?'Belum ada kotak hijau, jadi peluangnya 0%.':m===.5?'Separuh kotak hijau berarti 5%.':m===1?'Satu kotak hijau berarti 10%.':m===2?'Dua kotak hijau berarti 10% + 10%.':m===5?'Lima kotak hijau berarti separuh dari 100%.':m%1?`${Math.floor(m)} kotak penuh dan separuh kotak berarti ${10*Math.floor(m)}% + 5%.`:`${m} kotak hijau berarti ${m} × 10%.`)
+    const lambat=m<3?'08.03':m<7?'08.07':m<9?'08.09':'08.10'
+    const example=m===0?'Kalau bus tiba pukul 08.01, kamu sudah pergi. Kalau tiba pukul 08.03, kamu juga sudah pergi.':m===10?'Kalau bus tiba pukul 08.03, kamu sempat naik. Kalau tiba pukul 08.09, kamu juga sempat naik.':`Kalau bus ${m>1?'tiba pukul '+(m>3?'08.03':'08.01'):'langsung tiba'}, kamu sempat naik. Kalau tiba pukul ${lambat}, kamu sudah pergi.`
+    return [when,calc,example]
+  }
+  // Every sentence of the 21 positions holds its place, so the slider never moves.
+  const sisa=[0,1,2].map(j=>[...new Set(seq(21,i=>kalimat(i/2)[j]))].map(t=>`<i aria-hidden="true" data-t="${t}"></i>`).join(''))
   function show(){
     const m=Number(control.value)
     $('output',root).textContent=number(m)+' menit'
     control.setAttribute('aria-valuetext',number(m)+' menit')
     $$('.slots5 b',root).forEach((el,i)=>{el.className=i+1<=m?'here5':i<m?'half5':''})
-    const when=m===0?'Kamu langsung pergi. Tidak ada kotak hijau.':m===10?'Kamu menunggu sampai pukul 08.10. Semua kotak hijau.':'Kamu menunggu sampai pukul '+time(m)+'. Kotak hijau menunjukkan waktu kamu di halte.'
-    const calc=m===2?'Tiap kotak mendapat 100% ÷ 10 = 10%. Dua kotak hijau berarti 10% + 10%.':m===5?'Kamu menunggu 5 dari 10 menit, tepat separuh waktu yang tersedia.':m===0?'Tidak ada waktu untuk menunggu.':m===10?'Kamu masih di halte kapan pun bus datang.':m%1?'Satu menit penuh bernilai 10%. Setengah menit lagi menambah 5%.':number(m)+' menit, masing-masing dengan peluang 10%.'
-    const example=m===0?'Misalnya, bus tiba pukul 08.03. Kamu sudah pergi.':m===2?'Kalau bus tiba pukul 08.01, kamu sempat naik. Kalau tiba pukul 08.03, kamu sudah pergi.':m===3?'Kalau bus tiba pukul 08.03, kamu masih sempat naik tepat sebelum pergi.':'Kalau bus tiba pukul 08.03, kamu '+(m>3?'masih di halte dan sempat naik.':'sudah pergi.')
-    $('.wait5',root).innerHTML=`<div>${when}</div><div class="tally3"><small>${calc}</small><b>Peluang sempat naik ${pct(m/10)}</b></div><div class="case5">${example}</div>`
+    const [when,calc,example]=kalimat(m)
+    $('.wait5',root).innerHTML=`<div class="tahan5"><span>${when}</span>${sisa[0]}</div><div class="tally3"><small class="tahan5"><span>${calc}</span>${sisa[1]}</small><b>Peluang sempat naik ${pct(m/10)}</b></div><div class="case5 tahan5"><span>${example}</span>${sisa[2]}</div>`
     btn.textContent=m===5?'Coba 2½ menit':m===2.5?'Tunggu 10 menit':'Tunggu 5 menit'
   }
   control.oninput=show

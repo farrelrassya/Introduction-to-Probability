@@ -369,7 +369,7 @@ labs.doors=root=>{
     const controls=!choice?'':!final?button('stay','Tetap di '+choice,'')+button('swap','Pindah ke '+other):button('again','Main lagi ↻')
     const text=!choice?'Satu mobil, dua kambing. Cari mobilnya.':!final?`Monty membuka pintu ${opened}. Ada kambing.`:
       `Mobil di pintu ${car}. ${choice===car?'Bertahan menang karena pilihan awal benar.':'Pilihan awal meleset, pindah menang.'}`
-    root.innerHTML=`<div class="score"><b>Monty Hall</b><span class="scores"><span>Bertahan ${wins[0]}/${played[0]}</span><span>Pindah ${wins[1]}/${played[1]}</span></span></div><div class="gameText" role="status"><strong>${caption}</strong><div>${text}</div></div><div class="doors">${doors}</div><div class="doorActions">${controls||'<span>Pilih satu pintu untuk mulai</span>'}</div>${final?'<div class="scoreNote">Skor = menang / putaran per strategi. Pilihan awal benar hanya 1 dari 3 kali secara teori. Sekali main belum cukup untuk membandingkannya.<a href="'+(document.body.dataset.section==='2.10'?'':'lab-02.html')+'#monty-sim">Bandingkan di ribuan putaran →</a></div>':''}`
+    root.innerHTML=`<div class="score"><b>Monty Hall</b><span class="scores"><span>Bertahan ${wins[0]}/${played[0]}</span><span>Pindah ${wins[1]}/${played[1]}</span></span></div><div class="gameText" role="status"><strong>${caption}</strong><div>${text}</div></div><div class="doors">${doors}</div><div class="doorActions">${controls||'<span>Pilih satu pintu untuk mulai</span>'}</div>${final?'<div class="scoreNote">Pilihan awalmu benar dengan peluang ⅓, jadi bertahan menang dengan peluang ⅓. Kalau pilihan awalmu meleset, Monty pasti menyisakan mobil di pintu yang lain. Karena itu pindah menang dengan peluang ⅔. Dua pintu itu tidak 50:50, karena Monty tidak pernah membuka pintu mobil. Hasil satu putaran bisa berbeda. Skor di atas berarti menang / putaran.<a href="'+(document.body.dataset.section==='2.10'?'':'lab-02.html')+'#monty-sim">Bandingkan di ribuan putaran →</a></div>':''}`
     if(focus)$('button:not(:disabled)',root).focus({preventScroll:true})
   }
   root.addEventListener('click',e=>{
@@ -510,9 +510,9 @@ labs.walk=root=>{
 }
 
 labs.reverse=root=>{
-  setup(root,range('good','Total barang bagus',9,1000,900),({good})=>[
-    meter('P(bertanda | bagus) · 9 / '+number(good),9/good)+meter('P(bagus | bertanda) · 9 / 10',.9,true),
-    `Ada ${number(good-9)} barang bagus tanpa tanda. Jadi kita membandingkan 9 dengan ${number(good)} kalau memilih dari barang bagus. Kalau memilih dari barang bertanda, kita tetap membandingkan 9 dengan 10.`])
+  setup(root,range('good','Total barang yang lolos',9,1000,900),({good})=>[
+    meter('P(berstiker | lolos) · 9 / '+number(good),9/good)+meter('P(lolos | berstiker) · 9 / 10',.9,true),
+    `Ada ${number(good-9)} barang lolos tanpa stiker. Jadi 9 dibagi ${number(good)} kalau memilih dari barang yang lolos. Kalau memilih dari barang berstiker, 9 tetap dibagi 10.`])
 }
 labs.omission=root=>{
   setup(root,pick('subset','Syarat yang dipakai',['Semua kasus pembunuhan (M)','Ada riwayat kekerasan (M dan A)','Tanpa riwayat kekerasan (M tanpa A)'],1),({subset})=>{

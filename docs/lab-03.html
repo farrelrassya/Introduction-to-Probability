@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="conditional.css?v=2.1">
 <link rel="stylesheet" href="flow.css?v=4.0">
-<link rel="stylesheet" href="volume.css?v=1.2">
-<script defer src="learn.js?v=1.2"></script>
-<script defer src="chapter-03.js?v=1.2"></script>
+<link rel="stylesheet" href="volume.css?v=1.3">
+<script defer src="learn.js?v=1.3"></script>
+<script defer src="chapter-03.js?v=1.3"></script>
 </head>
 <body data-chapter="3" data-section="3.11">
 <a class="skip" href="#main">Lewati navigasi</a>
@@ -55,7 +55,7 @@ p = [0.25, 0.50, 0.10, 0.15]
 draws = rng.choice(x, 100, p=p, replace=True)
 print(np.unique(draws, return_counts=True))</code></pre></details></section><p class="takehome"><b>Intinya</b> · Tentukan dulu apakah kamu mencari peluang tepat di satu nilai, peluang sampai suatu batas, atau hasil undian baru.</p><p class="origTopic">§3.11 · R dan Python</p>
 <section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
-<section class="question" data-hint="Kita perlu menggabungkan peluang nol, satu, dan dua." data-answer="1"><h3>1. Perintah R mana yang memberi peluang paling banyak dua sukses dari lima percobaan?</h3><div class="options"><button aria-pressed="false"><b>A</b>dbinom(2,5,0.2)</button><button aria-pressed="false"><b>B</b>pbinom(2,5,0.2)</button><button aria-pressed="false"><b>C</b>rbinom(2,5,0.2)</button></div><p role="status" hidden><b></b> Fungsi berawalan p memberikan peluang kumulatif.</p></section>
+<section class="question" data-hint="Kita perlu menggabungkan peluang nol, satu, dan dua." data-answer="1"><h3>1. Lima percobaan saling bebas punya peluang sukses 20%. Perintah R mana yang memberi peluang paling banyak dua sukses?</h3><div class="options"><button aria-pressed="false"><b>A</b>dbinom(2,5,0.2)</button><button aria-pressed="false"><b>B</b>pbinom(2,5,0.2)</button><button aria-pressed="false"><b>C</b>rbinom(2,5,0.2)</button></div><p role="status" hidden><b></b> Fungsi berawalan p memberikan peluang kumulatif.</p></section>
 <section class="question" data-hint="Argumen pertama fungsi berawalan r menyatakan jumlah ulangan." data-answer="2"><h3>2. Berapa hasil yang dikembalikan rbinom(7,5,0.2)?</h3><div class="options"><button aria-pressed="false"><b>A</b>2</button><button aria-pressed="false"><b>B</b>5</button><button aria-pressed="false"><b>C</b>7</button></div><p role="status" hidden><b></b> Ada tujuh hasil. Masing-masing menyatakan banyak sukses dalam lima percobaan.</p></section>
 </section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="chapter-03.html#daftar">Semua topik</a></div>
 <nav aria-label="Pindah halaman" class="next"><a href="recap-03.html">← §3.10</a><a class="primary" href="chapter-04.html">Mulai Chapter 4 <span>→</span></a></nav></main></div><footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability">GitHub ↗</a></footer>

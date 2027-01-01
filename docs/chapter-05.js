@@ -74,9 +74,9 @@ const duaKurva=({f,F,lo,hi,top,x,ticks,singgung=false,dariKiri=false,nama='',sat
 
 // ---------------------------------------------------------------- 5.1
 define('panah','5.1',0,'Anak panah','Berapa bagian papan yang berwarna jingga?','Pilih dua jarak dari pusat papan. Daerah di antara keduanya berwarna jingga di papan dan di kurva. Setelah itu lempar 100 anak panah acak.',[
-  [{a:0,b:.5},'Setengah meter pertama','Jari-jari papan satu meter. Jari-jari lingkaran jingga setengah meter. Apakah lingkaran jingga menutupi separuh papan?','Pindah ke cincin luar'],
+  [{a:0,b:.5},'Setengah meter pertama','Jari-jari lingkaran jingga separuh jari-jari papan. Luasnya hanya seperempat papan, karena ½ × ½ = ¼. Jadi peluang mengenainya 25%.','Pindah ke cincin luar'],
   [{a:.5,b:1},'Lebarnya sama, peluangnya beda','Cincin luar juga selebar setengah meter, tetapi tempatnya jauh lebih luas. Kurvanya lebih tinggi di sana.','Lempar 100 anak panah'],
-  [{a:.5,b:1,act:'lempar'},'Cocokkan dengan lemparan acak','Setiap titik adalah satu anak panah acak. Hitung bagian yang jatuh di cincin jingga dan bandingkan dengan peluangnya.']
+  [{a:.5,b:1,act:'lempar'},'Cocokkan dengan lemparan acak','Setiap titik adalah satu anak panah acak. Hitung bagian yang jatuh di cincin jingga, lalu bandingkan dengan 75%. Hasil acaknya bisa sedikit berbeda.']
 ],()=>{
   let panah=[]
   return [range('a','Jarak pertama',0,1,0,' m',.05)+range('b','Jarak kedua',0,1,.5,' m',.05)+button('lempar','Lempar 100 anak panah'),({a,b},aksi)=>{
@@ -115,9 +115,9 @@ define('tanjakan','5.1',4,'PDF dan CDF','Satu nilai x, dua gambar','Pilih kurva 
 
 // ---------------------------------------------------------------- 5.2
 define('penggaris','5.2',0,'Penggaris','Peluang dibaca dari panjang','Geser letak dan panjang bagian yang kamu pilih. Peluangnya hanya berubah kalau panjangnya berubah.',[
-  [{c:0,p:12},'12 cm pertama','Penggaris ini panjangnya 30 cm. Bagian jingga panjangnya 12 cm. Kalau jari mendarat di mana saja antara 0 dan 12 cm, kita menghitungnya sebagai satu keberhasilan.','Pindah ke ujung lain'],
+  [{c:0,p:12},'12 cm pertama','Penggaris ini panjangnya 30 cm. Bagian jingga panjangnya 12 cm. Semua bagian yang sama panjang punya peluang yang sama, jadi peluang jarimu menunjuk bagian jingga 12/30 = 40%.','Pindah ke ujung lain'],
   [{c:18,p:12},'Letaknya pindah','Bagian jingga sekarang ada di ujung kanan. Panjangnya masih 12 cm, jadi peluangnya tetap.','Tunjuk 100 titik'],
-  [{c:18,p:12,act:'tunjuk'},'Titik acak di penggaris','Seratus titik ditunjuk secara acak. Bagian yang jatuh di daerah jingga akan berada di sekitar 40.']
+  [{c:18,p:12,act:'tunjuk'},'Titik acak di penggaris','Seratus titik ditunjuk secara acak. Menurut model, sekitar 40 titik jatuh di daerah jingga. Hasil acaknya bisa lebih atau kurang.']
 ],()=>{
   let acak=[]
   return [range('c','Mulai dari',0,30,0,' cm')+range('p','Panjang bagian',0,30,12,' cm')+button('tunjuk','Tunjuk 100 titik'),({c,p},aksi)=>{
@@ -159,9 +159,9 @@ define('skala','5.2',5,'Geser dan skala','Mengubah angkanya atau mengubah kurvan
 }])
 
 // ---------------------------------------------------------------- 5.3
-define('persentil','5.3',0,'Nilai ujian','Dari persentil ke nilai ujian','Geser persentil. Ikuti garis dari sumbu kiri ke kurva CDF, lalu turun ke nilai ujiannya.',[
-  [{u:50},'Siswa yang ada di tengah','Mulai dari ketinggian 0,5 di gambar bawah. Garisnya menyentuh kurva, lalu turun ke nilai 60.','Cari posisi Fred'],
-  [{u:79},'Fred mendapat 72','Persentil 79% bertemu dengan nilai 72. Luas jingga di gambar atas adalah bagian siswa dengan nilai di bawah Fred.','Naik ke 95%'],
+define('persentil','5.3',0,'Nilai ujian','Dari persentil ke nilai ujian','Sebaran nilainya contoh buatan. Geser persentil, misalnya 79% untuk angka undian 0,79. Ikuti garis dari sumbu kiri ke kurva CDF, lalu turun ke nilai ujiannya.',[
+  [{u:50},'Siswa yang ada di tengah','Sebaran nilai ini contoh buatan, dengan nilai tengah 60. Di gambar bawah, mulai dari ketinggian 0,5 atau persentil 50%. Garisnya menyentuh kurva, lalu turun ke nilai 60.','Cari posisi Fred'],
+  [{u:79},'Fred mendapat 72','Fred ada di persentil 79%, sama dengan ketinggian 0,79. Garisnya turun ke nilai 72. Luas jingga di gambar atas adalah bagian siswa dengan nilai di bawah Fred.','Naik ke 95%'],
   [{u:95},'Lima persen teratas','Untuk mengungguli 95% siswa, nilainya harus sekitar 82. Kurva CDF sudah landai, jadi persentil naik pelan di sini.']
 ],()=>[range('u','Persentil',1,99,50,'%'),({u})=>{
   const x=ujian.Q(u/100)
@@ -207,11 +207,11 @@ define('sisaluas','5.3',5,'Luas di atas CDF','Satu luas, dua arah memotong','Dae
 }])
 
 // ---------------------------------------------------------------- 5.4
-define('nilaibaku','5.4',0,'Nilai baku','Berapa siswa yang nilainya lebih tinggi?','Atur rata-rata, simpangan baku, dan nilai yang kamu cari. Daerah jingga adalah siswa dengan nilai di atasnya.',[
-  [{m:70,s:8,x:70},'Mulai dari rata-rata','Kurvanya simetris. Separuh siswa ada di atas 70 dan separuhnya di bawah.','Naik ke 78'],
+define('nilaibaku','5.4',0,'Nilai baku','Berapa persen siswa yang nilainya lebih tinggi?','Atur rata-rata, simpangan baku, dan nilai yang kamu cari. Daerah jingga menunjukkan bagian siswa yang nilainya lebih tinggi menurut model Normal.',[
+  [{m:70,s:8,x:70},'Mulai dari rata-rata','Nilaimu 86, tapi kita mulai dari 70 sebagai pembanding. Kurvanya simetris, jadi separuh siswa ada di atas 70 dan separuhnya di bawah.','Naik ke 78'],
   [{m:70,s:8,x:78},'Satu simpangan baku di atas','Nilai 78 berjarak 8 dari rata-rata. Itu tepat satu simpangan baku, jadi nilai bakunya 1.','Naik ke 86'],
-  [{m:70,s:8,x:86},'Nilaimu 86','Jaraknya sekarang dua simpangan baku. Ekor jingga tinggal sekitar 2,3% dari seluruh siswa.','Lebarkan sebarannya'],
-  [{m:70,s:12,x:86},'Nilai yang sama, ujian yang berbeda','Nilai siswa lebih tersebar. Angka 86 tidak lagi seistimewa tadi, karena hanya berjarak 1,33 simpangan baku.']
+  [{m:70,s:8,x:86},'Nilaimu 86','Jaraknya sekarang dua simpangan baku. Ekor jingga tinggal sekitar 2,3% dari seluruh siswa.','Simpangan baku jadi 12'],
+  [{m:70,s:12,x:86},'Nilai yang sama, ujian yang berbeda','Simpangan bakunya naik dari 8 jadi 12, jadi nilai siswa lebih tersebar. Angka 86 sekarang hanya 1,33 simpangan baku di atas rata-rata, dan lebih banyak siswa yang melewatinya.']
 ],()=>[range('m','Rata-rata',50,80,70)+range('s','Simpangan baku',5,15,8)+range('x','Nilai yang dicari',40,100,86),({m,s:sd,x})=>{
   const lo=25,hi=115,X=skalaX(lo,hi),Y=skalaY(.083,140,26),f=v=>phi((v-m)/sd)/sd,z=(x-m)/sd,p=ekor(z)
   let s=isi(daerah(f,lo,hi,X,Y),MUDA)+isi(daerah(f,x,hi,X,Y),JINGGA)+lekuk(garis(f,lo,hi,X,Y,160))
@@ -225,7 +225,7 @@ define('pita','5.4',5,'Aturan 68–95–99,7','Berapa banyak yang ada di dekat r
   [{k:1},'Satu simpangan baku','Ambil semua nilai yang jaraknya kurang dari satu simpangan baku. Daerahnya memuat sekitar 68% peluang.','Lebarkan jadi dua'],
   [{k:2},'Dua simpangan baku','Lebar daerahnya menjadi dua kali, tetapi tambahannya hanya sekitar 27%. Kurvanya sudah lebih rendah di sini.','Lebarkan jadi tiga'],
   [{k:3},'Tiga simpangan baku','Hampir semua nilai sudah masuk. Di luar daerah ini tinggal sekitar 3 dari 1.000 nilai.','Undi 1.000 nilai'],
-  [{k:2,act:'undi'},'Cocokkan dengan undian','Batang menunjukkan 1.000 nilai Normal acak. Hitung bagian yang masuk ke daerah jingga dan bandingkan dengan 95%.']
+  [{k:2,act:'undi'},'Cocokkan dengan undian','Daerah jingganya kembali ke dua simpangan baku. Batang menunjukkan 1.000 nilai Normal acak. Bandingkan bagian yang masuk ke daerah jingga dengan 95%.']
 ],()=>{
   let z=[]
   return [range('k','Jarak dari rata-rata',.5,3.5,1,' SD',.02)+button('undi','Undi 1.000 nilai'),({k},aksi)=>{
@@ -246,8 +246,8 @@ define('pita','5.4',5,'Aturan 68–95–99,7','Berapa banyak yang ada di dekat r
 // ---------------------------------------------------------------- 5.5
 define('ingat','5.5',0,'Sisa waktu tunggu','Potong waktu yang sudah lewat, lalu perbesar','Pilih jenis jadwal, lama menunggu, dan waktu tambahannya. Gambar bawah hanya memuat sisa waktu setelah kamu menunggu.',[
   [{k:0,s:0,t:10},'Baru tiba di halte','Di sini 10 menit adalah rata-rata. Kamu bisa menunggu lebih lama, bahkan sampai setengah jam. Lihat dulu peluang harus menunggu lebih dari 10 menit.','Sudah menunggu 30 menit'],
-  [{k:0,s:30,t:10},'Setengah jam sudah lewat','Kamu masih di halte. Berapa peluang harus menunggu lebih dari 10 menit lagi? Lihat dua persentase di bawah grafik. Angkanya tetap sama.','Ganti ke jadwal tepat'],
-  [{k:1,s:0,t:3},'Bus datang tepat setiap 10 menit','Kamu datang di waktu acak, jadi waktu tunggunya Uniform dari 0 sampai 10 menit. Peluang menunggu lebih dari 3 menit adalah 70%.','Sudah menunggu 6 menit'],
+  [{k:0,s:30,t:10},'Setengah jam sudah lewat','Peluang harus menunggu lebih dari 10 menit lagi tetap 36,79%. Jadi peluang bus tiba dalam 10 menit ke depan juga tetap, sekitar 63%. Lama menunggu tadi tidak membuat bus lebih mungkin segera datang.','Ganti ke jadwal tepat'],
+  [{k:1,s:0,t:3},'Bus datang tepat setiap 10 menit','Di sini kamu tidak mungkin menunggu lebih dari 10 menit, jadi batasnya kita ganti jadi 3 menit. Kamu datang di waktu acak. Waktu tunggunya merata dari 0 sampai 10 menit, dan peluang lebih dari 3 menit adalah 70%.','Sudah menunggu 6 menit'],
   [{k:1,s:6,t:3},'Tinggal empat menit','Setelah menunggu 6 menit, sisa waktu paling lama 4 menit. Hanya menit terakhir yang membuatmu menunggu lebih dari 3 menit lagi. Peluangnya 1 dari 4.']
 ],()=>[pick('k','Jadwal bus',['Exponential','Tepat tiap 10 menit'])+range('s','Sudah menunggu',0,30,0,' menit')+range('t','Tambahan waktu',1,20,10,' menit'),({k,s:lalu,t})=>{
   if(k&&lalu>=10)return [svg(W,60,kotak(16,12,W-32,36,'var(--sand)','rx="8"')+teks(W/2,35,'Bus sudah datang','var(--rust)','middle','font-weight="650"'),'Bus sudah datang')+metrics(['Dari awal',pct(Math.max(0,1-t/10))],[`Setelah ${lalu} menit`,'—']),'Pada jadwal ini bus selalu datang dalam 10 menit. Menunggu selama itu tidak mungkin terjadi, jadi tidak ada sisa waktu yang bisa dihitung. Turunkan waktu yang sudah lewat.']
@@ -281,8 +281,8 @@ const kunjungan=tepat=>{
 define('halte','5.5',6,'Fred di halte','Kenapa Fred sering terjebak di selang yang panjang?','Pilih kota lalu datangkan Fred ke halte. Setiap kedatangan memakai jadwal acak yang baru. Daerah jingga adalah selang yang Fred temui.',[
   [{k:0,act:'contoh'},'Lihat satu jadwal contoh','Ada satu selang selama 50 menit dan enam selang yang lebih pendek. Selang panjang itu mengisi 50 dari 120 menit di gambar.','Datang di waktu acak'],
   [{k:0,act:'datang'},'Satu kedatangan acak','Garis tegak menunjukkan saat Fred tiba. Dia menunggu sampai bus berikutnya di sebelah kanan.','Ulangi 1.000 kali'],
-  [{k:0,act:'seribu'},'Rata-rata di Blotchville','Fred menunggu sekitar 10 menit. Selang yang dia temui rata-rata sekitar 20 menit, padahal rata-rata semua selang hanya 10 menit.','Pindah ke Blissville'],
-  [{k:1,act:'seribu'},'Rata-rata di Blissville','Semua selang di sini sama panjang. Tidak ada selang panjang yang bisa menjebak Fred, jadi dia menunggu sekitar 5 menit.']
+  [{k:0,act:'seribu'},'Rata-rata di Blotchville','Menurut model, Fred rata-rata menunggu 10 menit. Selang yang dia temui rata-rata 20 menit, padahal rata-rata semua selang hanya 10 menit. Bandingkan dengan hasil acak di layar.','Pindah ke Blissville'],
+  [{k:1,act:'seribu'},'Rata-rata di Blissville','Semua selang di sini sama panjang. Tidak ada selang panjang yang bisa menjebak Fred, jadi rata-rata menunggunya sekitar 5 menit.']
 ],()=>{
   let v,kota,contoh=false,jumlah=0,tunggu=0,selang=0
   const hitung=()=>{jumlah++;tunggu+=v.nanti-v.fred;selang+=v.nanti-v.lalu}
@@ -311,9 +311,9 @@ define('halte','5.5',6,'Fred di halte','Kenapa Fred sering terjebak di selang ya
 // ---------------------------------------------------------------- 5.6
 const JARAKCONTOH=[1.4,.5,.9,1.6,.3,.8,1.9,.6,1.1,.4,2.1,.7,1.2,.5]
 define('arus','5.6',0,'Email masuk','Menghitung email atau menunggu email pertama?','Atur laju email dan geser batas waktunya. Tangga naik satu setiap ada email. Buat jadwal baru untuk melihat hasil acak lain.',[
-  [{l:4,t:.25,act:'contoh'},'Seperempat jam pertama','Garis jingga menandai menit ke-15, yaitu 0,25 jam. Email pertama baru masuk pada menit ke-21. Berapa email yang sudah masuk saat mencapai garis jingga?','Geser ke satu jam'],
+  [{l:4,t:.25,act:'contoh'},'Seperempat jam pertama','Jadwal ini contoh yang sudah dipilih. Garis jingga menandai menit ke-15, yaitu 0,25 jam. Email pertama baru masuk pada menit ke-21, jadi sampai garis jingga belum ada email.','Geser ke satu jam'],
   [{l:4,t:1},'Batasnya sampai satu jam','Tangga sudah naik beberapa kali. Tinggi tangga di garis jingga adalah banyaknya email sampai saat itu.','Buat jadwal acak'],
-  [{l:4,t:1,act:'baru'},'Jadwal acak yang baru','Jarak antar-email diundi dari Exponential. Banyaknya email berubah setiap kali diundi, dan rata-ratanya 4 per jam.']
+  [{l:4,t:1,act:'baru'},'Jadwal acak yang baru','Jarak antar-email diundi dari Exponential. Banyaknya email bisa berubah setiap kali diundi. Menurut model, rata-ratanya 4 per jam.']
 ],()=>{
   let jarak,contoh=true
   const buat=()=>{const a=[];for(let s=0;s<31;){const d=acakExpo();a.push(d);s+=d}return a}
@@ -365,8 +365,8 @@ const LOMPATCONTOH=[168,172,165,180,176,171,184,179]
 const tandaiRekor=h=>{let m=-Infinity;return h.map(x=>x>m?(m=x,true):false)}
 const lompat=n=>seq(n,()=>175+8*acakZ())
 define('rekor','5.7',0,'Rekor lompat','Makin lama, rekor makin jarang pecah','Atur banyak pelompat dan lompat lagi. Titik jingga memecahkan rekor. Garis putus-putus adalah rekor yang berlaku saat itu.',[
-  [{n:5,act:'contoh'},'Lima pelompat','Pelompat keempat mencapai 180 cm. Pelompat kelima hanya mencapai 176 cm. Di contoh ini ia belum mengalahkan rekor sebelumnya.','Lompat acak'],
-  [{n:10,act:'lompat'},'Sepuluh lompatan acak','Pelompat kesepuluh hanya punya peluang 1/10 untuk memecahkan rekor. Dia harus mengalahkan sembilan orang.','Ulangi 1.000 kali'],
+  [{n:5,act:'contoh'},'Lima pelompat','Pelompat keempat mencapai 180 cm. Pelompat kelima hanya mencapai 176 cm. Di contoh ini ia belum mengalahkan rekor sebelumnya.','Undi sepuluh lompatan'],
+  [{n:10,act:'lompat'},'Sepuluh lompatan acak','Pelompatnya sekarang sepuluh. Pelompat terakhir punya peluang 1/10 untuk memecahkan rekor, karena dia harus mengalahkan sembilan orang.','Ulangi 1.000 kali'],
   [{n:10,act:'seribu'},'Rata-rata dari 1.000 lomba','Rata-rata hasil acak seharusnya dekat dengan 1 + 1/2 + 1/3 sampai 1/10, yaitu sekitar 2,93.']
 ],()=>{
   let h=[],contoh=true,uji=null
@@ -399,10 +399,10 @@ const TIGA=[
   {nama:'Normal',tulis:'N(5, 4)',f:x=>phi((x-5)/2)/2,F:x=>Phi((x-5)/2),sd:2,potong:[-2,16]},
   {nama:'Exponential',tulis:'Expo(1/5)',f:x=>x<0?0:.2*Math.exp(-x/5),F:x=>x<0?0:-Math.expm1(-x/5),sd:5,potong:[0,16]}
 ]
-define('tigakurva','5.8',0,'Tiga kurva','Rata-ratanya sama, peluangnya berbeda','Pilih distribusi waktu pelanggan di kasir. Ketiganya punya rata-rata 5 menit. Atur kedua batas dan baca luasnya.',[
+define('tigakurva','5.8',0,'Tiga kurva','Rata-ratanya sama, peluangnya berbeda','Pilih distribusi waktu tunggu di kasir. Ketiganya punya rata-rata 5 menit. Atur kedua batas dan baca luasnya.',[
   [{k:0,a:2,b:5},'Uniform','Semua waktu dari 0 sampai 10 menit punya tinggi yang sama. Selang 2 sampai 5 menit mengambil 3 dari 10 menit.','Ganti ke Normal'],
-  [{k:1,a:2,b:5},'Normal','Waktunya menumpuk di sekitar 5 menit. Selang yang sama sekarang memuat lebih banyak peluang.','Ganti ke Exponential'],
-  [{k:2,a:2,b:5},'Exponential','Banyak pelanggan selesai dengan cepat, dan sedikit yang sangat lama. Luas di antara 2 dan 5 menit kembali turun.']
+  [{k:1,a:2,b:5},'Normal','Waktunya menumpuk di sekitar 5 menit, jadi selang yang sama memuat lebih banyak peluang. Model Normal di sini hanya pendekatan, karena waktu tunggu tidak mungkin negatif.','Ganti ke Exponential'],
+  [{k:2,a:2,b:5},'Exponential','Banyak pelanggan menunggu sebentar, dan sedikit yang menunggu sangat lama. Luas di antara 2 dan 5 menit kembali turun.']
 ],()=>[pick('k','Distribusi',['Uniform','Normal','Exponential'])+range('a','Batas pertama',0,15,2,' menit',.5)+range('b','Batas kedua',0,15,5,' menit',.5),({k,a,b})=>{
   const d=TIGA[k],lo=Math.min(a,b),hi=Math.max(a,b),p=d.F(hi)-d.F(lo),X=skalaX(-2,16),Y=skalaY(.215,142,22),[c,e]=d.potong
   const dalam=daerah(d.f,batas(lo,c,e),batas(hi,c,e),X,Y),tepi=`M${P(X(c))} ${P(Y(0))}L`+garis(d.f,c,e,X,Y,160).slice(1)+`L${P(X(e))} ${P(Y(0))}`

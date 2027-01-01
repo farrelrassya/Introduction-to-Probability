@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§2.4 · Conditional probabilities are probabilities · Introduction to Probability</title>
-<meta name="description" content="Satu dari dua koin dipilih secara acak. Koin biasa dan koin berat sebelah punya peluang berbeda untuk menghasilkan gambar. Tiga lemparan pertama semuanya menghasilkan gambar.">
+<meta name="description" content="Satu dari dua koin dipilih secara acak. Peluang gambar 50% pada koin biasa dan 75% pada koin berat sebelah. Koin yang terpilih dilempar tiga kali, dan semuanya gambar. Berapa peluang gambar lagi?">
 <link rel="icon" href="die.svg" type="image/svg+xml">
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="conditional.css?v=2.1">
 <link rel="stylesheet" href="flow.css?v=4.0">
-<script defer src="tutorial.js?v=4.2"></script>
-<script defer src="conditional.js?v=4.2"></script>
-<link rel="stylesheet" href="volume.css?v=1.2">
+<script defer src="tutorial.js?v=4.3"></script>
+<script defer src="conditional.js?v=4.3"></script>
+<link rel="stylesheet" href="volume.css?v=1.3">
 </head>
 <body data-chapter="2" data-section="2.4">
 <a class="skip" href="#main">Lewati navigasi</a>
@@ -23,7 +23,7 @@
 <aside><details open id="chapters"><summary>Chapter 02 <small>Daftar isi</small></summary>
 <div class="links"><a href="conditioning.html" data-progress="2.1"><span>2.1</span> Informasi baru<i></i></a><a href="conditional-probability.html" data-progress="2.2"><span>2.2</span> Peluang bersyarat<i></i></a><a href="bayes.html" data-progress="2.3"><span>2.3</span> Aturan Bayes dan peluang total<i></i></a><a href="evidence.html" aria-current="page" data-progress="2.4"><span>2.4</span> Memperbarui prediksi<i></i></a><a href="independence.html" data-progress="2.5"><span>2.5</span> Kejadian yang saling bebas<i></i></a><a href="updating.html" data-progress="2.6"><span>2.6</span> Menggabungkan hasil tes<i></i></a><a href="monty-hall.html" data-progress="2.7.1"><span>2.7.1</span> Masalah Monty Hall<i></i></a><a href="first-step.html" data-progress="2.7.2"><span>2.7.2</span> Analisis langkah pertama<i></i></a><a href="paradoxes.html" data-progress="2.8"><span>2.8</span> Kekeliruan membaca persentase<i></i></a><a href="recap-02.html" data-progress="2.9"><span>2.9</span> Rangkuman peluang bersyarat<i></i></a><a href="lab-02.html" data-progress="2.10"><span>2.10</span> Praktik Python<i></i></a></div></details>
 <div class="track"><progress max="11" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
-<main id="main"><div class="intro"><p class="eyebrow">§2.4 &nbsp; / &nbsp; Memperbarui prediksi</p><h1>Setelah tiga kali muncul gambar, berapa peluang muncul gambar lagi?</h1><p>Satu dari dua koin dipilih secara acak. Koin biasa dan koin berat sebelah punya peluang berbeda untuk menghasilkan gambar. Tiga lemparan pertama semuanya menghasilkan gambar.</p><p class="firstIdea">Tiga gambar membuat kita lebih yakin koin yang terpilih berat sebelah. Untuk menebak hasil berikutnya, kedua koin tetap perlu diperhitungkan. Di sini H berarti gambar dan T berarti angka.</p></div>
+<main id="main"><div class="intro"><p class="eyebrow">§2.4 &nbsp; / &nbsp; Memperbarui prediksi</p><h1>Setelah tiga kali muncul gambar, berapa peluang muncul gambar lagi?</h1><p>Satu dari dua koin dipilih secara acak. Peluang gambar 50% pada koin biasa dan 75% pada koin berat sebelah. Koin yang terpilih dilempar tiga kali, dan semuanya gambar. Koin yang sama akan dilempar sekali lagi.</p><p class="firstIdea">Tiga gambar membuat kita lebih yakin koin yang terpilih berat sebelah. Untuk menebak hasil berikutnya, kedua koin tetap perlu diperhitungkan. Di sini H berarti gambar dan T berarti angka.</p></div>
 <nav class="shortcut" aria-label="Langsung ke eksperimen"><a href="#predict">Koin ↓</a><a href="#panel">Suara bulat ↓</a><a href="#quiz">Kuis ↓</a></nav><details class="formulaNav" id="rumus"><summary>Rumus dan penurunan <span>6</span></summary><div><a href="#rumus-1">Peluang H berikutnya ↓</a><a href="#rumus-2">Peluang di dalam E ↓</a><a href="#rumus-3">Bayes dan peluang total di dalam E ↓</a><a href="#rumus-4">Kalau semua suara bulat ↓</a><a href="#rumus-5">Kalau ada yang berbeda pendapat ↓</a><a href="#rumus-6">Tiga cara memasukkan B dan C ↓</a></div></details>
 <section class="lab" id="predict" aria-labelledby="predict-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="predict-title">Apakah lemparan berikutnya menghasilkan H?</h2></div><p class="instruction">Koin biasa menghasilkan H separuh waktu. Koin berat sebelah menghasilkan H tiga perempat waktu. Ubah jumlah H dan T yang sudah terlihat. T adalah sisi satunya.</p><div class="workspace" data-lab="predict"></div></section>
 <section class="prose"><h2>Tetap hitung orang dari kelompok yang sama</h2><p>Misalkan 70% pengunjung pusat olahraga yang datang pagi berenang, 50% berlatih beban, dan 30% melakukan keduanya. Dari setiap 100 pengunjung pagi, 70 + 50 − 30 = 90 melakukan setidaknya satu kegiatan itu.</p><p>Berarti 10 dari 100 pengunjung <strong>pagi</strong> tidak melakukan keduanya. Dari data ini kita belum tahu kebiasaan pengunjung sore. Selama kita membahas kelompok yang sama, aturan peluang di Chapter 1 tetap bisa dipakai.</p></section>

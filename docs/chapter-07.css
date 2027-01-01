@@ -15,7 +15,19 @@ body[data-chapter] .hero7 p.rinci7{display:grid;max-width:none;font-size:15px;li
 .hero7 .rinci7>*{grid-area:1/1;font-style:normal}
 .hero7 .rinci7 i::before{content:attr(data-t);visibility:hidden}
 .hero7 .hujan7,.hero7 output{font-variant-numeric:tabular-nums}
-.hero7 .newDemo .btns{margin-top:14px}
+.catatan7{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.catatan7 button{display:grid;gap:2px;align-content:start;text-align:left;padding:9px 10px;border:1px solid #bfd3ca;border-radius:12px;background:#fff;color:var(--ink);font-size:13px;line-height:1.35;font-weight:500}
+.catatan7 b{font-size:14px}
+body[data-chapter] .hero7 p.judul7{margin:14px 0 0;max-width:none;font-size:14px;line-height:1.4;font-weight:650;color:var(--deep)}
+.catatan7 em{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums}
+.catatan7 button[aria-pressed=true]{border-color:var(--green);background:#e6f2ec;box-shadow:inset 0 0 0 1px var(--green)}
+/* What the two records mean, always visible under the cover. */
+.arti7{padding:30px 0 6px}
+.arti7 h2{margin:0 0 12px;font-size:clamp(25px,2.6vw,32px);line-height:1.15}
+.arti7>div{display:grid;grid-template-columns:1fr 1fr;gap:0 6%}
+.arti7 p{margin:0 0 12px;line-height:1.6;color:#2f4b51}
+.arti7 p.small{max-width:82ch;font-size:15px}
+.coverMath .equation h3+.displayMath+.displayMath+h3{margin-top:20px}
 .hero7 .newDemo .slider{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;gap:4px}
 .hero7 .newDemo .slider input{margin-bottom:0}
 /* Three numbered parts inside the long first lesson. */
@@ -39,6 +51,7 @@ body[data-chapter] .hero7 p.rinci7{display:grid;max-width:none;font-size:15px;li
 .tabel7.rata th,.tabel7.rata td{text-align:left}
 .view .bola7{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
 @media(max-width:740px){
+ .arti7{padding-top:24px}.arti7>div{grid-template-columns:1fr}
  body[data-chapter] .hero7 h1{font-size:clamp(40px,11vw,54px)}
  .part7{padding:16px 16px 14px;margin:34px auto 20px}
  .tabel7 table{font-size:14px}.tabel7 thead th{font-size:13px}.tabel7 th,.tabel7 td{padding:8px 5px}

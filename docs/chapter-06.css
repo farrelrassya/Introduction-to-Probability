@@ -5,7 +5,10 @@
 .hero6 .gaji6{margin-top:12px}
 .hero6 .gaji6 .metrics{margin-top:8px}
 body[data-chapter] .hero6 .gaji6 .metric:last-child strong{color:#35708c}
-.hero6 .total6{font-size:15px;line-height:1.45;color:#354e55;margin:10px 0 0}
+body[data-chapter] .hero6 p.total6{display:grid;max-width:none;font-size:15px;line-height:1.45;color:#354e55;margin:10px 0 0}
+.total6>*{grid-area:1/1;min-width:0}
+.total6 i{visibility:hidden;font-style:normal}
+.total6 i::before{content:attr(data-t)}
 .hero6 .newDemo .btns{margin-top:14px}
 .hero6 .newDemo .slider{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;gap:4px}
 .hero6 .newDemo .slider input{margin-bottom:0}
@@ -14,4 +17,4 @@ body[data-chapter] .hero6 .gaji6 .metric:last-child strong{color:#35708c}
 .deret6 i{font-style:normal;color:var(--quiet);font-size:14px}
 .dadu6{height:36px;margin:4px 0}
 .dadu6 b{font-size:31px}
-@media(max-width:475px){.hero6 .total6{font-size:14px}.deret6 span,.deret6 b{padding:3px 5px;font-size:13px}}
+@media(max-width:475px){body[data-chapter] .hero6 p.total6{font-size:14px}.deret6 span,.deret6 b{padding:3px 5px;font-size:13px}}

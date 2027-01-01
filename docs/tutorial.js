@@ -5,8 +5,8 @@ const walkthroughs={
   weather:[
     [{p:30,days:10},'Kira-kira berapa hari hujan?','Peluang hujan tiap hari 30%. Dari 10 hari, kira-kira berapa hari yang bakal hujan?','Undi 10 hari','Rata-ratanya 3 hari, karena 30% dari 10 adalah 3. Tiga payung di gambar menunjukkan rata-rata itu. Cuacanya belum diundi.'],
     [{p:30,days:10,act:'test'},'Hasil 10 hari pertama','Hitung payung yang muncul. Cuaca tiap hari diundi terpisah, jadi hari hujannya bisa lebih atau kurang dari tiga.','Tambah 10 hari'],
-    [{p:30,days:10,act:'test'},'Totalnya jadi 20 hari','Gambar cuma menampilkan 10 hari terakhir. Angka “Hujan sejauh ini” menghitung semua 20 hari yang sudah diundi.','Tambah 100 hari'],
-    [{p:30,days:100,act:'test'},'Totalnya jadi 120 hari','Bandingkan “Hujan sejauh ini” dengan 30%. Makin banyak hari yang diundi, biasanya hasilnya makin dekat ke 30%. Sesekali, tambahan hari justru membuatnya menjauh.']
+    [{p:30,days:10,act:'test'},'Totalnya jadi 20 hari','Sepuluh hari baru ditambahkan ke sepuluh hari tadi. Gambar cuma menampilkan 10 hari terakhir. Angka “Hujan sejauh ini” menghitung semua 20 hari.','Tambah 100 hari'],
+    [{p:30,days:100,act:'test'},'Totalnya jadi 120 hari','Seratus hari baru masuk ke catatan yang sama. Bandingkan “Hujan sejauh ini” dengan 30%. Makin banyak hari yang diundi, biasanya hasilnya makin dekat ke 30%. Sesekali, tambahan hari justru membuatnya menjauh.']
   ],
   pebbles:[
     [{set:0},'Kerikil di kelompok A','Ada sembilan kerikil dengan peluang terambil yang sama. Kelompok A adalah lima kerikil hijau di dalam garis utuh.','Lihat kelompok B','Nomor 5 ada di pojok kanan bawah kelompok A. Ingat tempatnya, karena nomor ini muncul lagi di kelompok B.'],
@@ -15,10 +15,10 @@ const walkthroughs={
     [{set:2},'Masuk A atau B','Gabungan ditulis A ∪ B. Isinya semua kerikil yang masuk A, masuk B, atau masuk keduanya.','','A punya 5 kerikil dan B punya 4. Jumlahnya 9, tapi nomor 5 terhitung dua kali. Kurangi satu, hasilnya 8 dari 9 kerikil. Yang ada di luar cuma nomor 7.']
   ],
   coins:[
-    [{act:'tails'},'Mulai dari sepuluh T','H dan T adalah dua sisi koin. Kita susun dulu hasilnya tanpa melempar, supaya polanya gampang dilihat.','Balik koin pertama','Semua koin masih T, jadi belum ada pasangan HH.'],
-    [{act:'f0'},'Baru satu H','Koin di posisi 1 sudah jadi H. Apakah satu H bisa membentuk pasangan HH?','Balik koin kedua','Belum bisa. Pasangan HH butuh dua H yang bersebelahan, sedangkan koin di posisi 2 masih T.'],
-    [{act:'f1'},'Dua H bersebelahan','Koin di posisi 1 dan 2 membentuk satu pasangan HH. Kalau koin di posisi 3 juga jadi H, ada berapa pasangan?','Balik koin ketiga','Koin di posisi 2 boleh dihitung lagi bersama koin di posisi 3. Coba tebak jumlahnya sebelum lanjut.'],
-    [{act:'f2'},'Tiga H, dua pasangan','Pasangan pertama ada di posisi 1 dan 2. Pasangan kedua ada di posisi 2 dan 3.','','Kedua pasangan memakai koin di posisi 2. Coba ketuk koin itu supaya jadi T lagi. Kedua pasangan HH akan hilang.']
+    [{act:'tails'},'Mulai dari sepuluh T','H dan T adalah dua sisi koin. Kita susun dulu hasilnya tanpa melempar, supaya polanya gampang dilihat. Koinnya boleh kamu ketuk untuk membaliknya.','Balik koin pertama','Semua koin di contoh ini T, jadi belum ada pasangan HH.'],
+    [{act:'f0'},'Mulai dari satu H','Contoh ini dimulai dengan H di posisi 1 saja. Apakah satu H bisa membentuk pasangan HH?','Balik koin kedua','Belum bisa. Pasangan HH butuh dua H yang bersebelahan, sedangkan koin di posisi 2 masih T.'],
+    [{act:'f1'},'Mulai dari dua H bersebelahan','Contoh ini dimulai dengan H di posisi 1 dan 2, jadi ada satu pasangan HH. Kalau koin di posisi 3 juga jadi H, ada berapa pasangan?','Balik koin ketiga','Koin di posisi 2 boleh dihitung lagi bersama koin di posisi 3. Coba tebak jumlahnya sebelum lanjut.'],
+    [{act:'f2'},'Mulai dari tiga H, dua pasangan','Contoh ini dimulai dengan H di posisi 1, 2, dan 3. Pasangan pertama ada di posisi 1 dan 2. Pasangan kedua ada di posisi 2 dan 3.','','Kedua pasangan memakai koin di posisi 2. Coba ketuk koin itu supaya jadi T lagi. Kedua pasangan HH akan hilang.']
   ],
   dice:[
     [{s:12},'Kapan jumlahnya 12?','Tiap kotak adalah satu hasil lemparan dua dadu, dan angkanya adalah jumlah kedua dadu. Kotak hijau menandai jumlah 12.','Cari jumlah 11','Jumlah 12 cuma muncul dari 6 dan 6. Itu satu dari 36 kotak, jadi peluangnya 1/36.'],
@@ -51,13 +51,13 @@ const walkthroughs={
     [{six:30},'Peluang angka 6 naik ke 50%','Semua dadu dibuat berat sebelah. Peluang tiap dadu menunjukkan 6 naik dari 1/6 ke 30/60, sama dengan 50%.','','Permainan ketiga sekarang punya peluang menang terbesar. Dari 18 dadu rata-rata muncul 9 angka enam, jauh di atas syarat 3. Peluang kalahnya di bawah 0,1%, sedangkan peluang kalah di permainan pertama sekitar 1,6%.']
   ],
   stars:[
-    [{n:2,k:3,act:'reset'},'Tiga permen di kotak kiri','Ada tiga permen yang sama dan dua kotak. Pada baris bintang, satu bintang mewakili satu permen. Garis tegak memisahkan isi kotak kiri dan kotak kanan.','Geser satu ke kanan','Ketiga bintang ada di kiri garis. Kotak kiri berisi 3 permen dan kotak kanan kosong.'],
-    [{act:'r0'},'Dua di kiri, satu di kanan','Satu permen pindah ke kotak kanan. Lihat letak garis di antara bintang.','Geser satu lagi','Dua bintang ada di kiri garis dan satu di kanan. Garisnya bergeser satu tempat, dan jumlah permennya tetap tiga.'],
-    [{act:'r0'},'Satu di kiri, dua di kanan','Garis bisa ditaruh sebelum bintang pertama, di antara dua bintang, atau setelah bintang terakhir. Coba hitung semua tempatnya.','','Garis punya 4 tempat, dan tiap tempat memberi satu cara membagi permen. Isi kotak kiri dan kanannya bisa (3, 0), (2, 1), (1, 2), atau (0, 3).']
+    [{n:2,k:3,act:'reset'},'Mulai dengan tiga permen di kiri','Ada tiga permen yang sama dan dua kotak. Pada baris bintang, satu bintang mewakili satu permen. Garis tegak memisahkan isi kotak kiri dan kotak kanan.','Geser satu ke kanan','Di awal contoh, ketiga bintang ada di kiri garis. Kotak kiri berisi 3 permen dan kotak kanan kosong.'],
+    [{act:'r0'},'Mulai dengan dua di kiri, satu di kanan','Contoh ini dimulai setelah satu permen pindah ke kotak kanan. Lihat letak garis di antara bintang.','Geser satu lagi','Dua bintang ada di kiri garis dan satu di kanan. Garisnya bergeser satu tempat, dan jumlah permennya tetap tiga.'],
+    [{act:'r0'},'Mulai dengan satu di kiri, dua di kanan','Garis bisa ditaruh sebelum bintang pertama, di antara dua bintang, atau setelah bintang terakhir. Coba hitung semua tempatnya.','','Garis punya 4 tempat, dan tiap tempat memberi satu cara membagi permen. Isi kotak kiri dan kanannya bisa (3, 0), (2, 1), (1, 2), atau (0, 3).']
   ],
   captain:[
-    [{n:3,k:2},'Pilih dua dari tiga orang','A dan B masuk tim, sedangkan C tidak ikut. Bintang menunjukkan A sebagai kapten. Berapa pilihan kapten untuk tim ini?','Jadikan B kapten','Ada 2 pilihan, yaitu A atau B. Siapa pun kaptennya, anggota timnya tetap A dan B.'],
-    [{n:3,k:2,act:'c1'},'Timnya sama, kaptennya beda','Bintangnya pindah ke B. Selain AB, tim yang mungkin adalah AC dan BC.','Tambah satu calon','Kalau tim dipilih dulu, ada 3 tim dan tiap tim punya 2 calon kapten. Kalau kapten dipilih dulu, ada 3 calon kapten dan tiap kapten punya 2 calon teman. Hasilnya sama-sama 6.'],
+    [{n:3,k:2},'Pilih dua dari tiga orang','Kita pakai contoh yang lebih kecil dulu. A dan B masuk tim, sedangkan C tidak ikut. Bintang menandai kapten, dan di awal contoh kaptennya A. Berapa pilihan kapten untuk tim ini?','Jadikan B kapten','Ada 2 pilihan, yaitu A atau B. Siapa pun kaptennya, anggota timnya tetap A dan B.'],
+    [{n:3,k:2,act:'c1'},'Timnya sama, kaptennya beda','Di awal contoh ini kaptennya B. Tim AB dengan kapten B berbeda dari tim AB dengan kapten A. Selain AB, tim yang mungkin adalah AC dan BC.','Tambah satu calon','Kalau tim dipilih dulu, ada 3 tim dan tiap tim punya 2 calon kapten. Kalau kapten dipilih dulu, ada 3 calon kapten dan tiap kapten punya 2 calon teman. Hasilnya sama-sama 6.'],
     [{n:4,k:2,act:'c1'},'Empat calon, tetap berdua','Kalau kapten dipilih dulu, ada 4 calon kapten dan 3 calon teman. Kalau tim dipilih dulu, ada 6 pasangan dan tiap pasangan punya 2 calon kapten.','','Hasil 4 × 3 dan 6 × 2 sama-sama 12. Kedua cara menghitung tim berdua yang punya satu kapten.']
   ],
   vander:[
@@ -65,8 +65,8 @@ const walkthroughs={
     [{m:2,n:2,k:2},'D ikut dari kelas 12','Tiap kelas punya dua siswa setelah D bergabung. Lihat baris 1 + 1. Kenapa ada 4 tim campuran?','','Ada 2 pilihan siswa kelas 11 dan 2 pilihan siswa kelas 12, jadi tim campurannya 2 × 2 = 4. Tambahkan tim AB dan tim CD, totalnya 6. Tiap tim masuk ke tepat satu baris, sehingga tidak ada yang terhitung dua kali.']
   ],
   mass:[
-    [{w:1,set:0},'Satu tiket untuk tiap kerikil','Tiap kerikil punya satu tiket undian, dan kamu mengambil satu tiket. Nomor 1 sampai 5 masuk kelompok A. Berapa tiket yang membuat A terjadi?','Tambah tiket nomor 5','Kelompok A punya 5 dari 9 tiket. Semua tiket punya peluang terambil yang sama, jadi peluang A adalah 5/9.'],
-    [{w:2,set:0},'Nomor 5 punya dua tiket','Kerikilnya tetap sembilan, tapi tiketnya jadi sepuluh. Tiket tambahan itu milik nomor 5, yang termasuk kelompok A.','Lihat irisan A dan B','Tiket milik A bertambah dari 5 jadi 6, dan total tiket bertambah dari 9 jadi 10. Peluang A naik dari 5/9 ke 6/10.'],
+    [{w:1,set:0},'Awalnya nomor 5 punya satu tiket','Sebagai pembanding, semua nomor dulu punya satu tiket, termasuk nomor 5. Kamu mengambil satu tiket. Nomor 1 sampai 5 masuk kelompok A. Berapa tiket yang membuat A terjadi?','Tambah tiket nomor 5','Kelompok A punya 5 dari 9 tiket. Semua tiket punya peluang terambil yang sama, jadi peluang A adalah 5/9.'],
+    [{w:2,set:0},'Sekarang nomor 5 punya dua tiket','Ini undian di pertanyaan awal. Nomornya tetap sembilan, tapi tiketnya jadi sepuluh. Tiket tambahan itu milik nomor 5, yang termasuk kelompok A.','Lihat irisan A dan B','Tiket milik A bertambah dari 5 jadi 6, dan total tiket bertambah dari 9 jadi 10. Peluang A naik dari 5/9 ke 6/10.'],
     [{w:2,set:3},'Masuk A dan B sekaligus','Cuma nomor 5 yang masuk kelompok A dan kelompok B. Berapa peluang tiket nomor 5 yang terambil?','','Nomor 5 punya 2 dari 10 tiket, jadi peluangnya 20%. Waktu tiketnya cuma satu, peluangnya 1/9 atau sekitar 11%.']
   ],
   overlap:[
@@ -80,7 +80,7 @@ const walkthroughs={
     [{act:'sim'},'Bandingkan dengan 100 dek','Kartu di layar masih dari dek tadi. Angka “Dek yang menang” menghitung 100 dek lain yang dikocok terpisah.','','Tiga kartu punya 6 urutan, dan 4 di antaranya punya minimal satu kartu yang cocok. Peluang menangnya 4/6 atau 66,67%. Hasil dari 100 dek bisa meleset dari angka itu karena kocokannya acak.']
   ],
   birthdays:[
-    [{k:23,t:2,n:1000,heavy:0},'Satu kelas berisi 23 orang','Kita cari kelas yang punya minimal dua orang dengan tanggal lahir sama. Kelas dengan beberapa pasangan yang cocok tetap dihitung satu kali.','Undi 1.000 kelas','Dari 23 orang ada 253 pasangan, dan tiap pasangan bisa saja punya tanggal lahir yang sama. Pasangan sebanyak itu membuat peluang ada yang cocok sekitar 51%.'],
+    [{k:23,t:2,n:1000,heavy:0},'Satu kelas berisi 23 orang','Kita cari kelas yang punya minimal dua orang dengan tanggal lahir sama, siapa pun orangnya. Kelas dengan beberapa pasangan yang cocok tetap dihitung satu kali.','Undi 1.000 kelas','Dari 23 orang ada 253 pasangan, dan tiap pasangan bisa saja punya tanggal lahir yang sama. Pasangan sebanyak itu membuat peluang ada yang cocok sekitar 51%.'],
     [{act:'run'},'Hasil 1.000 kelas','Bandingkan batang “Hasil simulasi” dengan “Peluang dari rumus”. Tanggal lahirnya diundi secara acak, jadi keduanya bisa sedikit berbeda.','Cari tiga yang sama'],
     [{t:3,act:'run'},'Tiga orang, satu tanggal lahir','Isi kelasnya tetap 23 orang, tapi minimal tiga orang harus punya tanggal lahir yang sama.','Ubah jadi 88 orang','Setelah dua orang cocok, masih perlu orang ketiga yang lahir di tanggal itu. Kejadian ini jauh lebih jarang, jadi peluangnya turun dari sekitar 51% ke sekitar 1,3%.'],
     [{k:88,act:'run'},'Satu kelas berisi 88 orang','Kita masih mencari minimal tiga orang dengan tanggal lahir sama. Bandingkan peluangnya dengan kelas berisi 23 orang.','','Makin banyak orang, makin banyak kelompok tiga orang yang bisa cocok. Peluangnya naik ke sekitar 51%. Kalau 365 tanggal punya peluang yang sama, 88 adalah jumlah orang terkecil yang membuat peluangnya mencapai 50%.']
@@ -97,13 +97,13 @@ const walkthroughs={
   ],
   sky:[
     [{sky:0},'Catatan cuaca 100 hari','Satu kotak mewakili satu hari, dan kotak hijau berarti hari itu hujan. Anggap kamu baru bangun dan belum melihat langit.','Pilih pagi mendung','Cuaca pagi belum diketahui. Kita menghitung semua hari. Dari 100 hari, 20 di antaranya hujan, jadi peluang hujannya 20%.'],
-    [{sky:1},'Ternyata paginya mendung','Kamu membuka tirai dan melihat langit mendung. Kita pakai 30 pagi yang mendung di tiga baris teratas. Kotak hari lain jadi abu-abu.','Coba pagi tanpa mendung','Dari 30 hari yang paginya mendung, 18 hari turun hujan. Peluang hujan naik dari 20% ke 60%, karena 70 hari yang disisihkan hampir semuanya kering.'],
+    [{sky:1},'Ternyata paginya mendung','Kamu membuka tirai dan melihat langit mendung. Kita pakai 30 pagi yang mendung di tiga baris teratas. Kotak hari lain jadi abu-abu.','Coba pagi tanpa mendung','Dari 30 hari yang paginya mendung, 18 hari turun hujan. Kita membagi 18 dengan 30, karena 70 pagi lain tidak mendung seperti pagi ini. Hasilnya 60%, naik dari 20%. Kalau dibagi 20, yang terjawab adalah seberapa sering hari hujan diawali mendung.'],
     [{sky:2},'Kalau paginya tidak mendung','Kita pakai 70 pagi yang tidak mendung di tujuh baris bawah. Coba cari kotak hijaunya.','','Dari 70 pagi yang tidak mendung, 2 berakhir hujan. Peluangnya sekitar 3%. Peluang yang dihitung hanya dari hari yang cocok dengan petunjuk disebut peluang bersyarat.']
   ],
   family:[
     [{family:0},'Kakaknya perempuan','P berarti perempuan dan L berarti laki-laki. Huruf kiri adalah kakak, huruf kanan adalah adik. PL berarti kakaknya perempuan dan adiknya laki-laki.','Minimal satu P','Keluarga dengan kakak perempuan adalah PP dan PL. Dari dua keluarga itu, cuma PP yang kedua anaknya perempuan. Peluangnya 1/2.'],
     [{family:1},'Minimal ada satu perempuan','Kamu cuma tahu ada anak perempuan di keluarga itu. Anak itu bisa kakaknya atau adiknya, jadi keluarga LP ikut dihitung.','Undi satu anak','Keluarga yang cocok ada tiga, yaitu PP, PL, dan LP. Cuma PP yang kedua anaknya perempuan, jadi peluangnya turun dari 1/2 ke 1/3.'],
-    [{family:2},'Anak yang kamu temui perempuan','Pilih satu keluarga secara acak, lalu undi anak mana yang akan kita temui. Ternyata anak itu perempuan.','','Di PP ada 2 cara bertemu anak perempuan, lewat kakaknya atau adiknya. Di PL dan LP masing-masing ada 1 cara. Dari 4 cara itu, 2 berasal dari PP, jadi peluangnya kembali ke 1/2.']
+    [{family:2},'Anak yang kamu temui perempuan','Tadi kita menyaring keluarga yang punya anak perempuan. Sekarang caranya lain. Kita pilih satu keluarga secara acak, lalu undi satu anak untuk ditemui. Ternyata anak itu perempuan.','','Di PP ada 2 cara bertemu anak perempuan, lewat kakaknya atau adiknya. Di PL dan LP masing-masing ada 1 cara. Dari 4 cara itu, 2 berasal dari PP, jadi peluangnya kembali ke 1/2.']
   ],
   cards:[
     [{cards:0,replace:0},'Kartu pertama hati','Dari 52 kartu, 26 berwarna merah, yaitu 13 hati dan 13 wajik. Kartu pertama ternyata hati dan tidak dikembalikan. Berapa kartu merah yang tersisa?','Balik pertanyaannya','Tersisa 25 kartu merah di antara 51 kartu. Peluang kartu kedua merah adalah 25/51, sekitar 49%.'],
@@ -116,7 +116,7 @@ const walkthroughs={
     [{given:1,weight:2},'Nomor 5 punya dua tiket','Kerikil dipilih lewat undian tiket. Nomor 5 punya dua tiket, sedangkan nomor 6, 8, dan 9 masing-masing punya satu.','','Empat kerikil di B punya 2 + 1 + 1 + 1 = 5 tiket. Dua tiket milik nomor 5, jadi peluang A setelah tahu B terjadi naik dari 1/4 ke 2/5.']
   ],
   screen:[
-    [{prior:1,sens:95,spec:95},'Hanya 100 orang punya kondisi D','D adalah kondisi yang dicari lewat tes. Dari 10.000 orang, 100 punya D dan 9.900 tidak. Lihat kolom Positif untuk kedua kelompok.','Ubah jadi 10% punya D','Dari 100 orang dengan D, 95 positif. Dari 9.900 orang tanpa D, 495 juga positif dan disebut positif palsu. Totalnya 590 orang positif, dan 95 di antaranya punya D. Peluangnya 95/590, sekitar 16%.'],
+    [{prior:1,sens:95,spec:95},'Hanya 100 orang punya kondisi D','D adalah kondisi yang dicari lewat tes. Dari 10.000 orang, 100 punya D dan 9.900 tidak. Lihat kolom Positif untuk kedua kelompok.','Ubah jadi 10% punya D','Dari 100 orang dengan D, 95 positif. Itulah 95/100 atau 95%. Dari 9.900 orang tanpa D, 495 juga positif dan disebut positif palsu. Totalnya 590 orang positif. Fred salah satu dari 590 orang itu, jadi peluang dia punya D adalah 95/590, sekitar 16%.'],
     [{prior:10},'Orang dengan D jadi 1.000','Orang yang punya D bertambah dari 100 jadi 1.000. Ketepatan tesnya tetap sama.','Hilangkan positif palsu','Dari 1.400 orang yang positif, 950 punya D dan 450 positif palsu. Peluang punya D naik dari sekitar 16% ke sekitar 68%, karena orang dengan D sepuluh kali lebih banyak.'],
     [{spec:100},'Tidak ada lagi positif palsu','Semua orang tanpa D sekarang mendapat hasil negatif. Lihat angka nol di baris “Tanpa D”, kolom Positif.','','Semua 950 orang yang positif punya D, jadi peluangnya 100%. Tes ini masih melewatkan 50 orang dengan D yang hasilnya negatif.']
   ],
@@ -141,7 +141,7 @@ const walkthroughs={
   ],
   pairs:[
     [{events:0},'Dua lemparan koin','H dan T adalah dua sisi koin. A berarti lemparan pertama H. B berarti lemparan kedua H. C berarti kedua lemparan hasilnya sama.','Bandingkan A dan C','Dari empat urutan, cuma HH yang membuat A dan B sama-sama terjadi. Peluangnya 1/4, sama dengan peluang A kali peluang B, yaitu 1/2 × 1/2. Karena keduanya sama, A dan B saling bebas.'],
-    [{events:1},'Kalau lemparan pertama H','Kalau A terjadi, urutannya HH atau HT. Dari dua urutan itu, cuma HH yang membuat C terjadi.','Pakai ketiga syarat','Peluang C setelah tahu A adalah 1/2. Sebelum tahu A, peluang C juga 1/2. A dan C saling bebas, begitu juga B dan C.'],
+    [{events:1},'Kalau lemparan pertama H','Di pembuka, kabar “hasilnya sama” membuat kita tahu lemparan kedua juga H. Sekarang arahnya dibalik. Kita baru tahu lemparan pertama H, lalu bertanya berapa peluang kedua hasilnya sama.','Pakai ketiga syarat','Urutannya tinggal HH atau HT, dan cuma HH yang hasilnya sama. Peluang C setelah tahu A adalah 1/2. Sebelum tahu A, peluang C juga 1/2, dari HH dan TT. Jadi A dan C saling bebas, begitu juga B dan C.'],
     [{events:3},'Kalau A dan B sama-sama terjadi','Kalau A dan B terjadi, urutannya pasti HH. Kedua lemparan hasilnya sama, jadi C pasti ikut terjadi.','','Peluang A, B, dan C terjadi bersama adalah peluang HH, yaitu 1/4. Kalau ketiganya saling bebas, peluangnya harus 1/2 × 1/2 × 1/2 = 1/8. Tiap pasangan saling bebas, tapi ketiganya bersama tidak.']
   ],
   hidden:[
@@ -153,7 +153,7 @@ const walkthroughs={
     [{h:10},'Peluang lapar turun ke 10%','Dari 100 bayi, sekitar 10 lapar dan 50 lelah. Lima bayi lapar sekaligus lelah, jadi mereka terhitung di kedua kelompok.','','Sekitar 10 + 50 − 5 = 55 bayi menangis. Lima di antaranya lapar sekaligus lelah, jadi peluangnya 5/55 atau sekitar 9%. Pembaginya 55 karena kita cuma melihat bayi yang menangis.']
   ],
   reports:[
-    [{r:100,negative:0},'Laporan kedua hanya salinan','Satu dari 100 orang punya kondisi D. Tes pertama hasilnya positif. Petugas lalu mengirim foto hasil itu sebagai laporan kedua. Berapa kali tes dilakukan?','Lakukan tes baru','Tesnya baru satu kali. Setelah hasil positif itu, peluang punya D sekitar 16%. Foto dari hasil yang sama tidak membawa informasi baru, jadi peluangnya tetap.'],
+    [{r:100,negative:0},'Laporan kedua hanya salinan','Satu dari 100 orang punya kondisi D. Tes pertama hasilnya positif. Petugas lalu mengirim foto hasil itu sebagai laporan kedua. Berapa kali tes dilakukan?','Lakukan tes baru','Tesnya baru satu kali. Dari 10.000 orang, 95 orang dengan D dan 495 orang tanpa D mendapat hasil positif. Peluang punya D setelah satu hasil positif adalah 95/590, sekitar 16%. Foto dari hasil yang sama tidak membawa informasi baru, jadi peluangnya tetap.'],
     [{r:0,negative:0},'Tes baru juga positif','Petugas melakukan tes baru dan hasilnya positif. Di kelompok dengan D maupun tanpa D, hasil tes pertama tidak memengaruhi tes kedua.','Ganti jadi negatif','Dari 590 orang yang positif di tes pertama, 95 punya D dan 495 tidak. Yang positif lagi di tes kedua sekitar 90 orang dengan D dan 25 orang tanpa D. Peluang punya D naik dari sekitar 16% ke 90/115, sekitar 78%.'],
     [{negative:1},'Positif, lalu negatif','Tes kedua hasilnya negatif. Tes ini keliru pada 5% orang dengan D dan 5% orang tanpa D.','','Tingkat kesalahannya sama di kedua kelompok, jadi satu hasil negatif membatalkan pengaruh satu hasil positif. Peluang punya D kembali ke 1%, sama seperti sebelum tes.']
   ],
@@ -173,8 +173,8 @@ const walkthroughs={
     [{win:51},'Peluang A naik ke 51%','Giliran A yang sedikit lebih unggul di tiap ronde. Token awalnya tetap 100 lawan 100.','','Peluang A memenangi seluruh permainan naik ke sekitar 98,2%. Keunggulan kecil di tiap ronde juga menumpuk selama ribuan ronde.']
   ],
   reverse:[
-    [{good:90},'Satu tanda, dua pertanyaan','Ada 90 barang bagus. Ada juga 10 barang yang diberi tanda, misalnya stiker. Dari 10 barang bertanda itu, 9 bagus dan 1 cacat.','Tambah 810 tanpa tanda','Kalau kita pilih dari 90 barang bagus, 9 di antaranya bertanda. Itu 10%. Kalau kita pilih dari 10 barang bertanda, 9 di antaranya bagus. Itu 90%. Sembilan barangnya sama. Kelompok pembandingnya berbeda.'],
-    [{good:900},'Barang bagus jadi 900','Kita menambah 810 barang bagus tanpa tanda. Barang bertanda tetap 10, dan 9 di antaranya bagus.','','Dari 900 barang bagus, 9 bertanda, jadi peluangnya turun dari 10% ke 1%. Dari 10 barang bertanda, 9 bagus, jadi peluangnya tetap 90%.']
+    [{good:90},'Sembilan barang, dua pembagi','Ada 90 barang yang lolos pemeriksaan. Sembilan di antaranya berstiker. Ada satu barang berstiker lain yang tidak lolos, jadi barang berstiker seluruhnya 10.','Tambah 810 tanpa stiker','Dari 90 barang yang lolos, 9 berstiker. Itu 10%. Dari 10 barang berstiker, 9 lolos. Itu 90%. Sembilan barangnya sama, pembaginya berbeda.'],
+    [{good:900},'Barang yang lolos jadi 900','Kita menambah 810 barang lolos tanpa stiker. Barang berstiker tetap 10, dan 9 di antaranya lolos.','','Dari 900 barang yang lolos, 9 berstiker, jadi peluangnya turun dari 10% ke 1%. Dari 10 barang berstiker, 9 lolos, jadi peluangnya tetap 90%.']
   ],
   omission:[
     [{subset:0},'Semua 100 kasus','Di contoh rekaan ini, semua kasus adalah pembunuhan istri (M). G berarti suami pelakunya. A berarti suami pernah melakukan kekerasan terhadap istrinya.','Pilih yang ada riwayat','Dari 100 kasus, 20 pelakunya suami (G), jadi peluangnya 20%. Dua baris berikutnya memisahkan kasus dengan riwayat kekerasan (A) dan kasus tanpa riwayat itu.'],
@@ -187,7 +187,7 @@ const walkthroughs={
     [{heart:100},'Hanya operasi jantung','Lihat dua titik di ujung kanan grafik. Di sana semua pasien menjalani operasi jantung.','','Untuk operasi jantung, Hibbert berhasil sekitar 78% dan Nick 20%. Untuk melepas plester, Hibbert berhasil 100% dan Nick 90%. Nick unggul di data gabungan karena 90 dari 100 pasiennya melepas plester, tindakan yang lebih mudah.']
   ],
   days:[
-    [{day:0},'Hari Senin keluar HHH','Satu koin diambil secara acak, bisa koin biasa atau koin berat sebelah yang lebih sering memberi H. Hari Senin, koin itu dilempar tiga kali dan hasilnya HHH.','Selasa keluar H','HHH lebih sering muncul pada koin berat sebelah, jadi peluang koin biasa turun dari 50% ke sekitar 23%. Hari Selasa, koin yang sama dilempar sekali lagi.'],
+    [{day:0},'Hari Senin keluar HHH','Satu koin diambil secara acak. Peluang H 50% pada koin biasa dan 75% pada koin berat sebelah. Hari Senin, koin itu dilempar tiga kali dan hasilnya HHH.','Selasa keluar H','HHH lebih sering muncul pada koin berat sebelah, jadi peluang koin biasa turun dari 50% ke sekitar 23%. Hari Selasa, koin yang sama dilempar sekali lagi.'],
     [{day:1},'Hari Selasa keluar H lagi','Lemparan hari Selasa menghasilkan H, jadi sudah ada empat H berturut-turut dari koin yang sama.','Coba Selasa keluar T','H lebih sering muncul pada koin berat sebelah, jadi peluang koin biasa turun lagi dari sekitar 23% ke sekitar 16%. Di contoh berikutnya, kita ganti hasil hari Selasa dengan T.'],
     [{day:2},'Kalau hari Selasa keluar T','Hasil hari Senin tetap HHH, tapi lemparan hari Selasa menghasilkan T. Totalnya tetap empat lemparan.','','Peluang T pada koin biasa 50%, sedangkan pada koin berat sebelah 25%. T lebih sering muncul pada koin biasa, jadi peluang koin biasa naik dari sekitar 23% ke 37%.']
   ],

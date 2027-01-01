@@ -118,6 +118,10 @@ body[data-chapter] .intro .firstIdea{margin-top:12px;padding:0 0 0 16px;border-l
 .wait5 .tally3 small{color:#245445;font-size:15px}
 .wait5 .tally3 b{font-size:19px;margin-top:4px}
 .case5{font-size:15px;line-height:1.45;color:#354e55}
+.wait5 .tahan5{display:grid}
+.tahan5>*{grid-area:1/1;min-width:0}
+.tahan5 i{visibility:hidden;font-style:normal}
+.tahan5 i::before{content:attr(data-t)}
 .hero5 .newDemo .slider{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;gap:4px}
 .hero5 .newDemo .slider input{margin-bottom:0}
 @media(max-width:440px){.slots5{gap:3px}.slots5 b{font-size:14px}.wait5 .tally3 b{font-size:17px}.case5{font-size:14px}}

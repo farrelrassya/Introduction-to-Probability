@@ -9,9 +9,9 @@ function dice3(fn,k){
     return `<span class="${z===k?'spotV':''}" title="${x} dan ${y}">${z}</span>`
   }).join('')+'</div>'
 }
-define('peta','3.1',0,'Dua koin','Dari urutan ke angka','Pilih urutan dan aturan. Kotak berbingkai menunjukkan hasil pilihanmu.',[
-  [{i:1,j:0},'Gambar lalu angka','G berarti gambar dan A berarti angka. Pada GA, ada satu gambar. Perhatikan angka di bawah GA.','Balik jadi AG'],
-  [{i:2,j:0},'Angkanya tetap satu','Urutan berubah, jumlah gambar tetap sama. Bagaimana kalau kita hanya peduli pada lemparan pertama?','Cek yang pertama'],
+define('peta','3.1',0,'Dua koin','Dari urutan ke bilangan','Pilih urutan koin dan cara mencatatnya. Kotak berbingkai menunjukkan hasil pilihanmu.',[
+  [{i:1,j:0},'Gambar lalu angka','G berarti gambar dan A berarti angka. Kita catat berapa kali gambar muncul. Pada GA ada satu gambar, jadi lihat bilangan 1 di bawah GA.','Balik jadi AG'],
+  [{i:2,j:0},'Catatannya tetap 1','Urutan berubah, jumlah gambar tetap sama. Bagaimana kalau kita hanya peduli pada lemparan pertama?','Cek yang pertama'],
   [{i:2,j:2},'Apakah yang pertama G?','Pada AG, yang pertama adalah A. Kita catat 0 untuk tidak dan 1 untuk ya.','Bandingkan dengan GA'],
   [{i:1,j:2},'Sekarang yang pertama G','Dua urutan yang tadi sama-sama memberi satu gambar sekarang punya nilai berbeda.']
 ],()=>[pick('i','Urutan',outcomes3,1)+pick('j','Yang dicatat',['Banyak G','Banyak A','G di awal?']),({i,j})=>{
@@ -26,15 +26,15 @@ define('jumlah','3.2',0,'Jumlah dadu','Dari 36 kotak ke 11 batang','Pilih jumlah
   const b=seq(11,i=>6-Math.abs(5-i))
   return [dice3((x,y)=>x+y,k)+hist(b.map(x=>x/36),{active:k-2,labels:seq(11,i=>i+2),title:'Peluang tiap jumlah'})+metrics(['Jumlah '+k,b[k-2]+' / 36'],['Peluang',pct(b[k-2]/36)]),`Ada ${b[k-2]} pasangan yang jumlahnya ${k}. Setiap pasangan punya peluang 1/36. Tinggi batang jingga adalah jumlah peluang pasangan itu.`]
 }])
-define('cekpmf','3.2',3,'Cek PMF','Apakah daftar peluang ini masuk akal?','Ubah bobot nilai tengah. Kedua ujung tetap 25%.',[
+define('cekpmf','3.2',3,'Cek PMF','Apakah daftar peluang ini masuk akal?','Ubah peluang nilai tengah. Peluang di kedua ujung tetap 25%.',[
   [{m:25},'Periksa jumlahnya','Tiga nilai diberi peluang 25% masing-masing. Sudahkah semua hasil mendapat bagian?','Naikkan ke 60%'],
   [{m:60},'Sekarang kelebihan','Tinggi setiap batang masih di bawah 100%. Coba jumlahkan ketiganya.','Coba 50%'],
   [{m:50},'Semua hasil terhitung','Bandingkan dengan jumlah gambar dari dua lemparan koin seimbang. Ada dua urutan untuk nilai 1.']
 ],()=>[range('m','Bobot di 1',0,100,25,'%',5),({m})=>[hist([.25,m/100,.25],{active:1,limit:1,title:'Bobot untuk 0, 1, dan 2'})+metric('Jumlah bobot',(50+m)+'%'),m===50?'Ketiganya tidak negatif dan jumlahnya 100%. Ini PMF yang sah.':`25% + ${m}% + 25% = ${m+50}%. ${m<50?'Masih kurang':'Kelebihan'} ${Math.abs(50-m)} poin persentase.`]])
 define('ring','3.3',0,'Lemparan','Berapa kali bola masuk?','Atur banyak lemparan, peluang masuk dan target. Batang jingga menunjukkan peluang tepat sebanyak target.',[
-  [{n:4,p:50,k:4},'Empat kali masuk','Sebelum mencari peluang tepat dua bola masuk, coba hitung peluang keempatnya masuk. Hanya ada satu urutan, yaitu MMMM. M berarti masuk.','Cari tepat dua'],
-  [{n:4,p:50,k:2},'Pilih dua posisi','Lihat keenam urutan. Setiap urutan punya dua M dan dua tanda silang.','Naikkan peluang'],
-  [{n:4,p:80,k:2},'Lebih mudah masuk','Peluang tepat dua justru turun. Tiga atau empat bola masuk kini lebih sering terjadi.']
+  [{n:4,p:50,k:4},'Mulai dari empat kali masuk','Kita mencari peluang tepat dua bola masuk, tapi mulai dari kasus yang lebih mudah. M berarti masuk. Supaya keempatnya masuk, urutannya hanya MMMM.','Cari tepat dua'],
+  [{n:4,p:50,k:2},'Tepat dua dari empat','Peluang satu lemparan masuk 50%. Peluang tepat dua dari empat masuk adalah 37,5%, gabungan enam urutan. Setiap urutan punya dua M dan dua tanda silang.','Jadikan peluang masuk 80%'],
+  [{n:4,p:80,k:2},'Peluang satu lemparan jadi 80%','Peluang tepat dua dari empat justru turun. Tiga atau empat bola masuk kini lebih sering terjadi.']
 ],()=>{
   return [range('n','Banyak lemparan',1,12,4)+range('p','Peluang masuk',1,99,50,'%')+range('k','Target masuk',0,12,4),({n,p,k})=>{
     const v=seq(n+1,i=>bin(n,p/100,i))
@@ -60,9 +60,9 @@ define('sampel','3.4',2,'Kelompok sampel','Berapa kelompok yang cocok?','Pilih i
   return [hist(seq(6,i=>hg(w,b,5,i)),{active:k,title:s?'Banyak as':'Banyak bola putih'})+metric('Kelompok yang cocok',number(a*c)+' / '+number(C(w+b,5)),pct(p,4)),a*c?`Ada ${number(a)} cara memilih ${k} ${s?'as':'bola putih'} dan ${number(c)} cara memilih ${5-k} sisanya. Kalikan kedua hitungan itu.`:`Target ini mustahil. Jumlah yang tersedia hanya ${w} ${s?'as':'putih'} dan ${b} ${s?'kartu lain':'hitam'}.`]
 }])
 define('kertas','3.5',0,'Undian','Mencari nomor 100','Geser jumlah kertas yang diambil. Kedua cara memakai topi dengan isi awal yang sama.',[
-  [{n:1},'Satu pengambilan','Sebelum kita mengambil kertas kedua, kedua cara ini memberi peluang yang sama.','Ambil lima'],
-  [{n:5},'Ada peluang mengulang','Saat kertas dikembalikan, mungkin kita mengambil kertas yang sama lagi. Cek selisih persentasenya.','Ambil seratus'],
-  [{n:100},'Periksa semua nomor','Kalau kertas disimpan di luar, kita sudah melihat seluruh isi topi. Bagaimana dengan cara satunya?']
+  [{n:1},'Satu pengambilan','Persentase di layar adalah peluang nomor 100 keluar minimal sekali. Dengan satu pengambilan, kedua cara memberi peluang yang sama.','Jadi lima pengambilan'],
+  [{n:5},'Total lima pengambilan','Saat kertas dikembalikan, mungkin kita mengambil kertas yang sama lagi. Cek selisih persentasenya.','Jadi seratus pengambilan'],
+  [{n:100},'Total seratus pengambilan','Kalau kertas disimpan di luar, kita sudah melihat seluruh isi topi. Bagaimana dengan cara satunya?']
 ],()=>[range('n','Banyak pengambilan',1,100,1),({n})=>[hint('Peluang mendapat nomor 100 setidaknya sekali')+meter('Dikembalikan',1-.99**n)+meter('Tidak dikembalikan',n/100,true),n===1?'Hanya satu dari 100 kertas yang bertuliskan 100. Peluang mendapatkannya dalam sekali ambil adalah 1%.':`Tanpa pengembalian, kita pasti melihat ${n} nomor berbeda, jadi peluangnya ${n}%. Kalau kertas dikembalikan, nomor bisa berulang. Peluang melewatkan nomor 100 setiap kali adalah 99%. Dalam ${n} kali pengambilan, peluang selalu luput adalah 0,99<sup>${n}</sup> = ${pct(.99**n)}. Sisanya ${pct(1-.99**n)}.`]])
 function stair3(a){
   // The two figures share the same origin, vertical unit and tick positions.
@@ -82,24 +82,24 @@ function stair3(a){
   return '<div class="pairPlot">'+svg(312,152,top,'Peluang 0, 1, 2, 3, 4 gambar berturut-turut 1, 4, 6, 4, 1 dari 16')+svg(312,152,low,'Peluang sampai '+number(a)+' gambar adalah '+m+' dari 16')+'</div>'+hint('Skala kedua grafik sama. Tiap batang di atas setinggi lompatan tepat di bawahnya.')
 }
 define('tangga','3.6',0,'PMF dan CDF','Geser batas di antara dua bilangan','Pilih batas. Batang jingga ikut dijumlahkan. Titik jingga menandai hasil penjumlahan pada grafik bawah.',[
-  [{a:1},'Sampai satu gambar','Dua batang jingga mewakili 0 dan 1 gambar. Ada 1 + 4 urutan dari total 16.','Geser ke 1,5'],
-  [{a:1.5},'Tetap lima urutan','Batas bergerak, tapi belum ada batang baru yang terlewati. Ikuti titik jingga di garis datar.','Geser ke 2'],
-  [{a:2},'Enam urutan ikut masuk','Titik di grafik bawah naik sebesar tinggi batang untuk dua gambar. Coba cocokkan kedua angka.']
+  [{a:1},'Sampai satu gambar','Kita menghitung peluang paling banyak 1 gambar. Dua batang jingga mewakili 0 dan 1 gambar. Ada 1 + 4 urutan dari total 16.','Geser ke 1,5'],
+  [{a:1.5},'Tetap lima urutan','Angka 1,5 hanya batas, karena gambar tidak bisa muncul 1,5 kali. Yang dijumlahkan tetap batang 0 dan 1. Ikuti titik jingga di garis datar.','Geser ke 2'],
+  [{a:2},'Enam urutan ikut masuk','Batas sampai di 2, jadi batang untuk dua gambar ikut dijumlahkan. Titik di grafik bawah naik setinggi batang itu. Coba cocokkan kedua angka.']
 ],()=>[range('a','Batas',-1,5,1,'',.5),({a})=>{
   let b=[1,4,6,4,1],m=sum(b.filter((_,i)=>i<=a)),k=number(a)
   return [stair3(a)+metrics([`Tepat ${k}`,(b[a]||0)+' / 16'],[`Sampai ${k}`,m+' / 16']),`${a<0?'Jumlah gambar tidak mungkin negatif.':a>4?'Jumlah gambar tidak bisa melebihi empat, jadi semua hasil sudah ikut dihitung.':Number.isInteger(a)?'Pada '+k+' gambar, ada tambahan '+b[a]+' urutan.':'Tepat '+k+' gambar mustahil. Peluang kumulatifnya sama seperti di '+Math.floor(a)+'.'} Total sampai batas ini ${m}/16 = ${pct(m/16)}.`]
 }])
 
 define('langkah','3.7',0,'Posisi dan jarak','Satu perjalanan, dua cara mencatat','Pilih banyak langkah dan jarak. Bandingkan peluang posisi di kanan dengan peluang jarak yang sama di kedua arah.',[
-  [{n:4,k:2},'Dua langkah dari nol','Dua posisi bertanda jingga punya jarak dua dari titik awal. Di posisi mana saja itu?','Kembali ke nol'],
-  [{n:4,k:0},'Titik awal hanya satu','Kiri dan kanan bertemu di nol. Jangan menghitung batang di tengah dua kali.','Tambah satu langkah'],
+  [{n:4,k:2},'Empat langkah, berhenti di jarak 2','Dua posisi bertanda jingga punya jarak dua dari titik awal. Di posisi mana saja itu?','Cari jarak 0'],
+  [{n:4,k:0},'Empat langkah, kembali ke titik awal','Kiri dan kanan bertemu di nol. Jangan menghitung batang di tengah dua kali.','Tambah satu langkah'],
   [{n:5,k:0},'Lima langkah','Setelah jumlah langkah ganjil, kita tidak bisa kembali ke nol. Coba cari jarak yang mungkin.']
 ],()=>[range('n','Jumlah langkah',1,10,4)+range('k','Jarak ke nol',0,10,2),({n,k})=>{
   const pos=seq(n+1,j=>2*j-n),weights=pos.map((_,i)=>C(n,i)),a=pos.map((x,i)=>Math.abs(x)===k?i:-1).filter(i=>i>=0),ways=sum(a.map(i=>weights[i]))
   return [hist(weights,{labels:pos.map(v=>String(v).replace('-','−')),title:'Banyak lintasan ke tiap posisi',active:a})+metrics(['Posisi '+k,(weights[(n+k)/2]||0)+' / '+2**n],['Jarak '+k,ways+' / '+2**n]),ways? k?`Ada ${ways/2} lintasan ke −${k} dan ${ways/2} ke +${k}. Peluang jarak ${k} adalah ${pct(ways/2**n)}.`:`Ada ${ways} lintasan dengan jumlah langkah kiri dan kanan sama. Kita menghitungnya sekali.`:k>n?'Jarak tidak bisa melebihi banyak langkah.':'Jumlah langkah dan jarak harus sama-sama genap atau sama-sama ganjil.']
 }])
-define('maksimum','3.7',4,'Dadu terbesar','Kapan dua dadu menghasilkan maksimum yang sama?','Pilih nilai terbesar. Setiap kotak menunjukkan nilai yang lebih besar dari kedua dadu, atau angka bersama jika sama.',[
-  [{k:2},'Lihat sudut kiri atas','Maksimum dua muncul di (1, 2), (2, 1), dan (2, 2).','Coba maksimum 5'],
+define('maksimum','3.7',4,'Nilai terbesar','Berapa peluang tiap nilai terbesar dari sepasang dadu?','Pilih nilai terbesar yang dicari. Setiap kotak adalah satu pasangan dadu. Isinya angka yang lebih besar, atau angka yang sama kalau kedua dadu sama.',[
+  [{k:2},'Nilai terbesarnya 2','Lihat sudut kiri atas. Angka terbesar 2 muncul di (1, 2), (2, 1), dan (2, 2).','Cari nilai terbesar 5'],
   [{k:5},'Baris dan kolom bertemu','Ikuti deretan angka 5. Pojok tempat keduanya bertemu hanya dihitung sekali.','Naikkan ke 6'],
   [{k:6},'Tepi luar','Apa yang sama dari semua kotak jingga? Setidaknya satu dadu menunjukkan 6.']
 ],()=>[range('k','Nilai terbesar',1,6,2),({k})=>[dice3(Math.max,k)+metrics(['Maksimum '+k,(2*k-1)+' / 36'],['Peluang',pct((2*k-1)/36)]),`Ada ${k*k} pasangan dengan kedua angka paling tinggi ${k}. Keluarkan ${(k-1)**2} pasangan yang keduanya lebih kecil. Tersisa ${2*k-1} pasangan.`]])
@@ -116,10 +116,10 @@ define('pasangan','3.8',4,'Dua koin','Apakah hasil kedua masih bebas?','Pilih in
   const s=outcomes3.filter(t=>!z||(t[0]===t[1])===(z===1)),b=s.filter(t=>t[0]==='G'),p=b.filter(t=>t[1]==='G').length/b.length
   return [hint('Urutan yang masih mungkin')+'<div class="pillsV">'+s.map(t=>t[0]==='G'?`<b>${t}</b>`:`<span>${t}</span>`).join('')+'</div>'+hint('Hijau menandai G pada koin pertama.')+meter('G kedua',.5)+meter('G kedua jika pertama G',p,true),`Setelah tahu koin pertama G, tersisa ${b.join(' dan ')}. ${z?'Petunjuk tentang pasangan membuat kedua hasil saling bergantung.':'Koin kedua masih punya peluang ½ untuk menunjukkan G.'}`]
 }])
-define('fisher','3.9',0,'Dua kelas','Bagikan empat jawaban benar','Pilih berapa siswa kelas A yang menjawab benar. Jumlah siswa tiap kelas dan total jawaban benar tetap.',[
-  [{k:3},'Tiga dari kelas A','Lihat baris Benar. Jika tiga di A benar, berapa yang benar di B?','Pindah satu ke B'],
-  [{k:2},'Terbagi dua dan dua','Total baris dan kolom tetap. Peluang berubah karena banyak cara memilih nama ikut berubah.','Semua dari A'],
-  [{k:4},'Empat dari kelas A','Masih mungkin, tetapi hanya sedikit daftar nama yang cocok.']
+define('fisher','3.9',0,'Dua kelas','Dari kelas mana empat siswa itu?','Total dari kedua kelas ada empat siswa yang menjawab benar. Pilih berapa di antaranya yang dari kelas A. Banyak siswa di tiap kelas tetap.',[
+  [{k:3},'Tiga dari A, satu dari B','Lihat baris Benar. Totalnya empat dari dua kelas. Kalau tiga dari A, sisanya satu dari B.','Coba dua dan dua'],
+  [{k:2},'Dua dari A, dua dari B','Tidak ada siswa yang pindah kelas. Kita melihat kemungkinan lain untuk empat nama yang benar. Peluangnya berubah karena banyak pilihan namanya berubah.','Coba empat dari A'],
+  [{k:4},'Empat dari A, nol dari B','Masih mungkin, tetapi hanya sedikit daftar nama yang cocok.']
 ],()=>[range('k','Benar di A',0,4,3),({k})=>{
   const v=seq(5,i=>hg(6,4,4,i))
   return [grid(['Hasil','A','B','Total'],[['Benar',k,4-k,4],['Keliru',6-k,k,6],['Total',6,4,10]],0)+hist(v,{active:k,title:'Jumlah yang benar di A'})+metric('Peluang tepat '+k+' di A',pct(v[k])),`Kita bisa memilih ${k} siswa A dengan ${C(6,k)} cara dan ${4-k} siswa B dengan ${C(4,4-k)} cara. Ada ${C(6,k)*C(4,4-k)} daftar yang cocok dari 210.`]
@@ -142,8 +142,8 @@ define('pilih','3.10',0,'Pilih model','Satu undian, empat pertanyaan','Ganti per
   return [hint('Contoh hasil undian')+'<div class="pillsV">'+v.map(x=>q&&x>=80?`<b>${x}</b>`:`<span>${x}</span>`).join('')+'</div>'+metric('Catatan kita',[84,1,3,2][q])+metric('Model',['DUnif(1, …, 100)','Bern(0,21)','Bin(5, 0,21)','HGeom(21, 79, 5)'][q]),['Tiap nomor dari 1 sampai 100 punya peluang 1/100.','Nomor 84 memenuhi syarat, jadi indikatornya 1.','Nomor 84 bisa muncul lagi. Kelima percobaan saling bebas.','Yang lolos adalah 84 dan 99. Sekali satu nomor diambil, nomor itu tidak bisa muncul lagi.'][q]]
 }])
 define('fungsi','3.11',0,'PMF atau CDF','Satu angka, dua pertanyaan','Ubah batas dan pilihan tepat atau paling banyak. Peluang masuk 20% pada setiap lemparan.',[
-  [{k:3,c:0},'Tepat tiga','dbinom hanya membaca satu batang. Bandingkan dengan tinggi batang di sebelah kirinya.','Hitung sampai tiga'],
-  [{k:3,c:1},'Paling banyak tiga','pbinom juga menghitung nol, satu, dan dua keberhasilan.','Turun ke dua'],
+  [{k:3,c:0},'Tepat tiga','Ada lima lemparan. dbinom memberi tinggi satu batang saja, yaitu peluang tepat tiga masuk.','Hitung sampai tiga'],
+  [{k:3,c:1},'Paling banyak tiga','pbinom menjumlahkan tinggi empat batang, yaitu untuk nol, satu, dua, dan tiga bola masuk.','Turun ke dua'],
   [{k:2,c:1},'Sampai dua','Batang di angka tiga sekarang tidak ikut dihitung. Berapa besar penurunannya?']
 ],()=>[range('k','Batas',0,5,3)+pick('c','Pertanyaan',['Tepat','Paling banyak']),({k,c})=>{
   const v=seq(6,i=>bin(5,.2,i)),a=c?seq(k+1,i=>i):[k],p=sum(a.map(i=>v[i]))
