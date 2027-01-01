@@ -43,8 +43,8 @@ const walkthroughs={
   ],
   letters:[
     [{word:'ABC'},'Tiga huruf berbeda','Huruf A, B, dan C bisa disusun jadi ABC, ACB, BAC, BCA, CAB, dan CBA.','Ganti C dengan A','Huruf pertama punya 3 pilihan, huruf kedua 2, dan huruf ketiga 1. Ada 3 × 2 × 1 = 6 susunan. Perkalian ini ditulis 3! dan dibaca “tiga faktorial”.'],
-    [{word:'ABA'},'Ada dua huruf A','Kedua huruf A terlihat sama persis. Kalau tempatnya ditukar, kata yang kamu baca tidak berubah.','Coba AAA','Dalam enam susunan, tiap kata muncul dua kali karena kedua A bisa bertukar tempat. Bagi 6 dengan 2, hasilnya 3 kata, yaitu AAB, ABA, dan BAA.'],
-    [{word:'AAA'},'Ketiga hurufnya sama','Coba tukar dua huruf mana pun. Kata yang kamu baca tetap AAA.','','Keenam susunan menghasilkan kata yang sama. Bagi 6 dengan 6, hasilnya 1 kata.']
+    [{word:'ABA'},'Ada dua huruf A','Kedua huruf A terlihat sama persis. Kalau tempatnya ditukar, kata yang kamu baca tidak berubah.','Coba AAA','Kalau kedua A diberi nomor, ada enam susunan seperti tadi. Tanpa nomor, tiap kata muncul dua kali karena kedua A bisa bertukar tempat. Bagi 6 dengan 2, hasilnya 3 kata, yaitu AAB, ABA, dan BAA.'],
+    [{word:'AAA'},'Ketiga hurufnya sama','Coba tukar dua huruf mana pun. Kata yang kamu baca tetap AAA.','','Kalau ketiga A diberi nomor, ada enam susunan, dan semuanya terbaca AAA. Bagi 6 dengan 6, hasilnya 1 kata.']
   ],
   pepys:[
     [{six:10},'Tiga permainan dengan dadu biasa','Tiap batang adalah peluang menang satu permainan. Di permainan pertama, kamu butuh minimal 1 angka enam dari 6 dadu. Di permainan kedua minimal 2 dari 12 dadu, dan di permainan ketiga minimal 3 dari 18 dadu.','Naikkan peluang angka 6','Peluang satu dadu menunjukkan 6 adalah 10 dari 60, sama dengan 1/6. Permainan pertama punya peluang menang terbesar, sekitar 67%. Permainan kedua sekitar 62% dan permainan ketiga sekitar 60%.'],
@@ -61,8 +61,8 @@ const walkthroughs={
     [{n:4,k:2,act:'c1'},'Empat calon, tetap berdua','Kalau kapten dipilih dulu, ada 4 calon kapten dan 3 calon teman. Kalau tim dipilih dulu, ada 6 pasangan dan tiap pasangan punya 2 calon kapten.','','Hasil 4 × 3 dan 6 × 2 sama-sama 12. Kedua cara menghitung tim berdua yang punya satu kapten.']
   ],
   vander:[
-    [{m:2,n:1,k:2},'Pilih dua dari tiga siswa','A dan B dari kelas 11, C dari kelas 12. Baris 1 + 1 berarti satu siswa kelas 11 dan satu siswa kelas 12. Baca baris lain dengan cara yang sama.','Tambah siswa kelas 12','Tim campuran bisa AC atau BC. Tim yang semuanya kelas 11 cuma AB. Tim yang semuanya kelas 12 belum mungkin, karena siswanya baru C. Totalnya 3 tim.'],
-    [{m:2,n:2,k:2},'D ikut dari kelas 12','Tiap kelas punya dua siswa setelah D bergabung. Lihat baris 1 + 1. Kenapa ada 4 tim campuran?','','Ada 2 pilihan siswa kelas 11 dan 2 pilihan siswa kelas 12, jadi tim campurannya 2 × 2 = 4. Tambahkan tim AB dan tim CD, totalnya 6. Tiap tim masuk ke tepat satu baris, sehingga tidak ada yang terhitung dua kali.']
+    [{m:2,n:1,k:2},'Pilih dua dari tiga siswa','A dan B dari kelas 11, C dari kelas 12. Baris 1 + 1 berarti satu siswa kelas 11 dan satu siswa kelas 12. Baca baris lain dengan cara yang sama.','Tambah siswa kelas 12','Panitia campuran bisa AC atau BC. Panitia yang semuanya kelas 11 cuma AB. Panitia yang semuanya kelas 12 belum mungkin, karena siswanya baru C. Totalnya 3 panitia.'],
+    [{m:2,n:2,k:2},'D ikut dari kelas 12','Tiap kelas punya dua siswa setelah D bergabung. Lihat baris 1 + 1. Kenapa ada 4 panitia campuran?','','Ada 2 pilihan siswa kelas 11 dan 2 pilihan siswa kelas 12, jadi panitia campurannya 2 × 2 = 4. Tambahkan panitia AB dan CD, totalnya 6. Tiap panitia masuk ke tepat satu baris, sehingga tidak ada yang terhitung dua kali.']
   ],
   mass:[
     [{w:1,set:0},'Awalnya nomor 5 punya satu tiket','Sebagai pembanding, semua nomor dulu punya satu tiket, termasuk nomor 5. Kamu mengambil satu tiket. Nomor 1 sampai 5 masuk kelompok A. Berapa tiket yang membuat A terjadi?','Tambah tiket nomor 5','Kelompok A punya 5 dari 9 tiket. Semua tiket punya peluang terambil yang sama, jadi peluang A adalah 5/9.'],
@@ -97,7 +97,7 @@ const walkthroughs={
   ],
   sky:[
     [{sky:0},'Catatan cuaca 100 hari','Satu kotak mewakili satu hari, dan kotak hijau berarti hari itu hujan. Anggap kamu baru bangun dan belum melihat langit.','Pilih pagi mendung','Cuaca pagi belum diketahui. Kita menghitung semua hari. Dari 100 hari, 20 di antaranya hujan, jadi peluang hujannya 20%.'],
-    [{sky:1},'Ternyata paginya mendung','Kamu membuka tirai dan melihat langit mendung. Kita pakai 30 pagi yang mendung di tiga baris teratas. Kotak hari lain jadi abu-abu.','Coba pagi tanpa mendung','Dari 30 hari yang paginya mendung, 18 hari turun hujan. Kita membagi 18 dengan 30, karena 70 pagi lain tidak mendung seperti pagi ini. Hasilnya 60%, naik dari 20%. Kalau dibagi 20, yang terjawab adalah seberapa sering hari hujan diawali mendung.'],
+    [{sky:1},'Ternyata paginya mendung','Kamu membuka tirai dan melihat langit mendung. Kita pakai 30 pagi yang mendung di tiga baris teratas. Kotak hari lain jadi abu-abu.','Coba pagi tanpa mendung','Dari 30 hari yang paginya mendung, 18 hari turun hujan. Kita membagi 18 dengan 30, karena kita hanya membandingkan pagi ini dengan 30 pagi yang sama-sama mendung. Hasilnya 60%, naik dari 20%. Kalau dibagi 20, yang terjawab adalah seberapa sering hari hujan diawali mendung.'],
     [{sky:2},'Kalau paginya tidak mendung','Kita pakai 70 pagi yang tidak mendung di tujuh baris bawah. Coba cari kotak hijaunya.','','Dari 70 pagi yang tidak mendung, 2 berakhir hujan. Peluangnya sekitar 3%. Peluang yang dihitung hanya dari hari yang cocok dengan petunjuk disebut peluang bersyarat.']
   ],
   family:[
@@ -126,7 +126,7 @@ const walkthroughs={
     [{h:3},'Tiga H berturut-turut','Koin yang sama dilempar tiga kali dan hasilnya HHH. Kedua batang menunjukkan peluang HHH pada tiap jenis koin.','','Misalkan tiga lemparan itu diulang 64 kali untuk tiap koin. Rata-rata HHH muncul 8 kali pada koin biasa dan 27 kali pada koin berat sebelah. Dari 35 HHH, 8 berasal dari koin biasa, jadi peluangnya sekitar 23%.']
   ],
   unique:[
-    [{suspects:2,inn:1,guilty:80},'Dua tersangka, satu pelaku','Salah satu tersangka punya ciri yang disebut saksi. Batang pertama memakai kabar itu saja. Batang kedua juga memakai kabar bahwa tersangka lain sudah diperiksa dan tidak punya ciri tersebut.','Ubah jadi 101 orang','Tiap batang menunjukkan peluang orang yang cocok adalah pelakunya. Keduanya di atas 98%, karena tersangka lain cuma satu dan peluang orang tak bersalah punya ciri ini cuma 1%.'],
+    [{suspects:2,inn:1,guilty:80},'Dua tersangka, satu pelaku','Salah satu tersangka punya ciri yang disebut saksi. Batang pertama hanya memakai petunjuk itu. Batang kedua memakai satu petunjuk lagi, yaitu tersangka lain sudah diperiksa dan tidak punya ciri tersebut.','Ubah jadi 101 orang','Tiap batang menunjukkan peluang orang yang cocok adalah pelakunya. Keduanya di atas 98%, karena tersangka lain cuma satu dan peluang orang tak bersalah punya ciri ini cuma 1%.'],
     [{suspects:101},'Tersangkanya jadi 101 orang','Selain orang yang cocok, ada 100 tersangka lain. Peluang pelaku punya ciri ini 80%, sedangkan peluang orang tak bersalah punya ciri ini 1%.','','Dari 100 orang tak bersalah, rata-rata satu orang punya ciri ini secara kebetulan. Karena itu batang pertama turun ke sekitar 44%. Kalau semua tersangka lain sudah diperiksa dan tidak ada yang cocok, peluangnya sekitar 80%.']
   ],
   predict:[
@@ -135,13 +135,13 @@ const walkthroughs={
     [{t:1},'Setelah itu keluar T','Koin yang sama sudah memberi tiga H dan satu T. Peluang T pada koin biasa 50%, sedangkan pada koin berat sebelah 25%.','','T lebih sering muncul pada koin biasa, jadi peluang koin biasa naik dari sekitar 23% ke 37%. Peluang H berikutnya turun dari sekitar 69% ke 66%.']
   ],
   panel:[
-    [{judges:3,error:0},'Tiga penilai sepakat','Ketiga penilai memilih hukuman, dan masing-masing memutuskan tanpa terpengaruh yang lain. Sebelum ada suara, peluang terdakwa bersalah 50%.','Tambah gangguan 5%','Peluang satu penilai memilih hukuman 80% kalau terdakwa bersalah dan 20% kalau tidak. Tiga penilai jarang keliru bersamaan, jadi peluang terdakwa bersalah naik dari 50% ke sekitar 98%.'],
-    [{error:5},'Satu gangguan memengaruhi semua','Dalam 5 dari 100 kasus, satu gangguan membuat semua penilai memilih hukuman, termasuk untuk terdakwa yang tidak bersalah.','Ubah jadi 40 penilai','Tiga suara yang sama bisa berasal dari satu gangguan. Kemungkinan ini menurunkan peluang terdakwa bersalah dari sekitar 98% ke sekitar 90%.'],
+    [{judges:3,error:0},'Tiga penilai sepakat','Tiga penilai semuanya memilih “bersalah”, dan masing-masing memutuskan tanpa terpengaruh yang lain. Sebelum ada suara, peluang terdakwa bersalah 50%.','Tambah gangguan 5%','Peluang satu penilai memilih “bersalah” adalah 80% kalau terdakwa bersalah dan 20% kalau tidak. Tiga penilai jarang keliru bersamaan, jadi peluang terdakwa bersalah naik dari 50% ke sekitar 98%.'],
+    [{error:5},'Satu gangguan memengaruhi semua','Dalam 5 dari 100 kasus, satu gangguan membuat semua penilai memilih “bersalah”, termasuk untuk terdakwa yang tidak bersalah.','Ubah jadi 40 penilai','Tiga suara yang sama bisa berasal dari satu gangguan. Kemungkinan ini menurunkan peluang terdakwa bersalah dari sekitar 98% ke sekitar 90%.'],
     [{judges:40},'Empat puluh suara bulat','Cari titik untuk 40 penilai di sisi kanan grafik. Bandingkan tingginya dengan garis 50%.','','Tanpa gangguan, 40 penilai hampir mustahil sepakat semua. Suara bulat ini hampir pasti datang dari gangguan, yang bisa terjadi pada terdakwa bersalah maupun tidak. Peluang terdakwa bersalah kembali ke sekitar 50%.']
   ],
   pairs:[
     [{events:0},'Dua lemparan koin','H dan T adalah dua sisi koin. A berarti lemparan pertama H. B berarti lemparan kedua H. C berarti kedua lemparan hasilnya sama.','Bandingkan A dan C','Dari empat urutan, cuma HH yang membuat A dan B sama-sama terjadi. Peluangnya 1/4, sama dengan peluang A kali peluang B, yaitu 1/2 × 1/2. Karena keduanya sama, A dan B saling bebas.'],
-    [{events:1},'Kalau lemparan pertama H','Di pembuka, kabar “hasilnya sama” membuat kita tahu lemparan kedua juga H. Sekarang arahnya dibalik. Kita baru tahu lemparan pertama H, lalu bertanya berapa peluang kedua hasilnya sama.','Pakai ketiga syarat','Urutannya tinggal HH atau HT, dan cuma HH yang hasilnya sama. Peluang C setelah tahu A adalah 1/2. Sebelum tahu A, peluang C juga 1/2, dari HH dan TT. Jadi A dan C saling bebas, begitu juga B dan C.'],
+    [{events:1},'Kalau lemparan pertama H','Di pembuka, petunjuk “hasilnya sama” membuat kita tahu lemparan kedua juga H. Sekarang arahnya dibalik. Kita baru tahu lemparan pertama H, lalu bertanya berapa peluang kedua hasilnya sama.','Pakai ketiga syarat','Urutannya tinggal HH atau HT, dan cuma HH yang hasilnya sama. Peluang C setelah tahu A adalah 1/2. Sebelum tahu A, peluang C juga 1/2, dari HH dan TT. Jadi A dan C saling bebas, begitu juga B dan C.'],
     [{events:3},'Kalau A dan B sama-sama terjadi','Kalau A dan B terjadi, urutannya pasti HH. Kedua lemparan hasilnya sama, jadi C pasti ikut terjadi.','','Peluang A, B, dan C terjadi bersama adalah peluang HH, yaitu 1/4. Kalau ketiganya saling bebas, peluangnya harus 1/2 × 1/2 × 1/2 = 1/8. Tiap pasangan saling bebas, tapi ketiganya bersama tidak.']
   ],
   hidden:[
@@ -169,7 +169,7 @@ const walkthroughs={
   ],
   walk:[
     [{tokens:100,win:50},'A dan B sama kuat','A dan B masing-masing mulai dengan 100 token. Tiap ronde, yang kalah memberi satu token ke pemenang. Permainan selesai saat satu pemain punya semua 200 token.','Ubah peluang jadi 49%','Token awal A dan B sama, dan peluang menang tiap rondenya juga sama. Peluang A memenangi seluruh permainan 50%.'],
-    [{win:49},'Peluang A turun ke 49%','Peluang A menang satu ronde turun dari 50% ke 49%. Token awalnya tetap 100 lawan 100.','Naikkan jadi 51%','Peluang A memenangi seluruh permainan turun dari 50% ke sekitar 1,8%. Permainan ini bisa berlangsung ribuan ronde, dan kerugian kecil di tiap ronde terus menumpuk.'],
+    [{win:49},'Peluang A turun ke 49%','Peluang A menang satu ronde turun dari 50% ke 49%. Token awalnya tetap 100 lawan 100.','Naikkan jadi 51%','Peluang A memenangi seluruh permainan turun dari 50% ke sekitar 1,8%. Permainan ini bisa berlangsung ribuan ronde, dan di setiap ronde peluang A menang sedikit lebih kecil dari peluangnya kalah. Selisih itu berpengaruh besar setelah banyak ronde.'],
     [{win:51},'Peluang A naik ke 51%','Giliran A yang sedikit lebih unggul di tiap ronde. Token awalnya tetap 100 lawan 100.','','Peluang A memenangi seluruh permainan naik ke sekitar 98,2%. Keunggulan kecil di tiap ronde juga menumpuk selama ribuan ronde.']
   ],
   reverse:[
@@ -196,7 +196,7 @@ const walkthroughs={
     [{n:10000},'Undi 10.000 keluarga','Jumlah keluarga PP di kedua baris sama. Jumlah keluarga yang memenuhi syaratnya berbeda.','','Kalau kakaknya harus perempuan, sekitar separuh keluarga yang lolos adalah PP. Kalau syaratnya minimal satu perempuan, keluarga LP ikut lolos, sehingga bagian PP turun ke sekitar sepertiga.']
   ],
   'monty-sim':[
-    [{games:100},'Dua strategi di putaran yang sama','Kita coba strategi bertahan dan pindah pada 100 putaran dengan letak mobil yang sama. Di tiap putaran, tepat satu strategi menang.','Main 10.000 putaran','Bertahan menang kalau pilihan pertama benar. Pindah menang kalau pilihan pertama salah. Jumlah kemenangan kedua strategi selalu 100.'],
-    [{games:10000},'Hasil 10.000 putaran','Bandingkan panjang kedua batang. Seberapa dekat hasil strategi pindah dengan dua dari tiga putaran?','','Pilihan pertama benar di sekitar 1 dari 3 putaran dan salah di sekitar 2 dari 3 putaran. Karena itu pindah menang sekitar dua kali lebih sering daripada bertahan. Jumlah kemenangannya berubah tiap kali kamu mengundi.']
+    [{games:100},'Dua strategi di putaran yang sama','Kita main 100 putaran. Di awal tiap putaran kita mengundi lagi letak mobil, lalu strategi bertahan dan pindah dicoba pada letak yang sama. Di tiap putaran, tepat satu strategi menang.','Main 10.000 putaran','Bertahan menang kalau pilihan pertama benar. Pindah menang kalau pilihan pertama salah. Jumlah kemenangan kedua strategi selalu 100.'],
+    [{games:10000},'Hasil 10.000 putaran','Bandingkan panjang kedua batang. Seberapa dekat hasil strategi pindah dengan dua dari tiga putaran?','','Pilihan pertama benar di sekitar 1 dari 3 putaran dan salah di sekitar 2 dari 3 putaran. Karena itu pindah menang sekitar dua kali lebih sering daripada bertahan. Jumlah kemenangannya bisa berubah tiap kali kamu mengundi.']
   ]
 }

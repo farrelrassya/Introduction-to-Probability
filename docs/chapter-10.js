@@ -120,24 +120,24 @@ define('paket','10.1',0,'Lama pengiriman','Seberapa banyak paket yang bisa terla
 }])
 
 const HARGA=[1,2,3,4],BERAT=[[2,4,6,8],[8,2,4,6],[8,6,4,2]]
-define('garisnol','10.1',2,'Pasangan yang hilang','Apa yang berubah kalau pasangannya ditukar?','Setiap titik adalah satu pembeli. Harga dan berat di kedua buku catatan tidak berubah, hanya pasangannya. Geser kemiringan garis t, lalu lihat jarak tegak dari garis ke setiap titik.',[
-  [{p:0,t:1},'Berat selalu dua kali harga','Semua titik ada di satu garis lurus dari 0. Garis dengan t = 1 belum tepat, jadi masih ada jarak ke setiap titik.','Ubah t jadi 2'],
+define('garisnol','10.1',2,'Pasangan yang hilang','Apa yang berubah kalau pasangannya ditukar?','Di simulasi ini ada empat pembeli, dan setiap titik adalah satu pembeli. Harga dan berat di kedua buku catatan tidak berubah, hanya pasangannya. Geser kemiringan garis t, lalu lihat jarak tegak dari garis ke setiap titik.',[
+  [{p:0,t:1},'Berat sebanding dengan harga','Angka beratnya selalu dua kali angka harganya, misalnya 2 kg untuk 10 ribu per kg dan 4 kg untuk 20 ribu per kg. Semua titik ada di satu garis lurus dari 0. Garis dengan t = 1 belum tepat, jadi masih ada jarak ke setiap titik.','Ubah t jadi 2'],
   [{p:0,t:2},'Garisnya mengenai semua titik','Jaraknya 0 semua. Dalam keadaan ini, rata-rata hasil kali mencapai batas atasnya, yaitu 15.','Acak pasangannya'],
-  [{p:1,t:1.6},'Pasangannya diacak','Di sini t = 1,6 memberi jarak kuadrat yang paling kecil, tapi tidak 0. Rata-rata hasil kalinya turun menjadi 12. Batas atasnya tetap 15.']
+  [{p:1,t:1.6},'Pasangannya diacak','Di sini t = 1,6 membuat rata-rata kuadrat jarak tegaknya paling kecil, tapi tidak 0. Rata-rata hasil kalinya turun menjadi 12. Batas atasnya tetap 15.']
 ],()=>[pick('p','Pasangan harga dan berat',['Sebanding','Diacak','Dibalik'])+range('t','Kemiringan garis, t',0,4,1,'',.1),({p,t})=>{
   const y=BERAT[p],xy=sum(HARGA.map((x,i)=>x*y[i]))/4,q=sum(HARGA.map((x,i)=>(y[i]-t*x)**2))/4,tb=xy/7.5,X=skalaX(0,4.6,34,12),Y=skalaY(10,158,14),ujung=Math.min(4.6,10/Math.max(t,.001))
   let s=ruas(X(0),158,X(4.6),158,'#879b98')+ruas(X(0),158,X(0),14,'#879b98')+[1,2,3,4].map(v=>teks(X(v),176,v)).join('')+[2,4,6,8].map(v=>ruas(X(0)-4,Y(v),X(0),Y(v),'#879b98')+teks(X(0)-8,Y(v)+4.5,v,'var(--quiet)','end')).join('')
   s+=ruas(X(0),Y(0),X(ujung),Y(t*ujung),'var(--green)','style="stroke-width:2.4"')
   s+=HARGA.map((x,i)=>{const g=Math.min(10,t*x);return ruas(X(x),Y(y[i]),X(x),Y(g),'var(--rust)',PUTUS)}).join('')+HARGA.map((x,i)=>titik(X(x),Y(y[i]),6,JINGGA,'stroke="#fff" stroke-width="1.5"')).join('')
-  return [svg(W,182,s,`Empat pembeli dan garis dengan kemiringan ${num(t,1)}. Rata-rata hasil kali ${num(xy,1)}`)+hint('Mendatar, harga dalam puluh ribu rupiah per kg. Tegak, berat dalam kg.')+metrics(['Rata-rata jarak kuadrat',num(q,2)],['Rata-rata harga × berat',num(xy,1),'batas atas 15']),
-    (p===0?'Berat setiap pembeli dua kali harganya, jadi ada garis yang mengenai semua titik.':`Tidak ada garis dari 0 yang mengenai keempat titik. Jarak kuadrat paling kecil ${num(30-xy*xy/7.5,2)}, di t ${Math.abs(tb-+tb.toFixed(1))<1e-9?'=':'≈'} ${num(tb,2)}.`)+` Rata-rata uang per pembeli ${num(10*xy)} ribu rupiah. Dari kedua buku catatan saja, batas atasnya 150 ribu.`]
+  return [svg(W,182,s,`Empat pembeli dan garis dengan kemiringan ${num(t,1)}. Rata-rata hasil kali ${num(xy,1)}`)+hint('Mendatar, harga dalam puluh ribu rupiah per kg. Tegak, berat dalam kg.')+metrics(['Rata-rata kuadrat jarak tegak',num(q,2)],['Rata-rata harga × berat',num(xy,1),'batas atas 15']),
+    (p===0?'Di setiap pembelian, angka berat barang dalam kg dua kali angka harga per kg dalam puluh ribu rupiah, jadi ada garis yang mengenai semua titik.':`Tidak ada garis dari 0 yang mengenai keempat titik. Rata-rata kuadrat jarak tegak paling kecil ${num(30-xy*xy/7.5,2)}, di t ${Math.abs(tb-+tb.toFixed(1))<1e-9?'=':'≈'} ${num(tb,2)}.`)+` Rata-rata uang yang dibayar per pembeli ${num(10*xy)} ribu rupiah. Dari kedua buku catatan saja, batas atasnya 150 ribu.`]
 }])
 
 // No two of n birthdays within d days, on a circle of 365 days.
 const tanpaDekat=(n,d)=>{let p=1;for(let i=1;i<n;i++)p*=(365-n*d-i)/365;return Math.max(0,p)}
-define('hampirsama','10.1',5,'Ulang tahun berdekatan','Seberapa jauh batasnya dari peluang sebenarnya?','Geser banyak orangnya. Garis jingga adalah batas atas dari metode momen kedua. Garis hijau adalah peluang sebenarnya, kalau tidak ada dua ulang tahun yang berdekatan.',[
-  [{n:14,d:1},'14 orang, selisih paling banyak 1 hari','Batas atasnya sekitar 57%, dan peluang sebenarnya sekitar 46%. Jadi lebih mungkin ada pasangan yang berdekatan daripada tidak ada.','Tambah jadi 25 orang'],
-  [{n:25,d:1},'25 orang','Batas atasnya turun menjadi sekitar 29%. Peluang sebenarnya turun lebih cepat, menjadi sekitar 7%.','Hitung tanggal yang sama saja'],
+define('hampirsama','10.1',5,'Ulang tahun berdekatan','Seberapa jauh batasnya dari peluang sebenarnya?','Geser banyak orangnya. Garis jingga adalah batas atas dari metode momen kedua. Garis hijau adalah peluang sebenarnya bahwa tidak ada pasangan ulang tahun yang berdekatan.',[
+  [{n:14,d:1},'14 orang, selisih paling banyak 1 hari','Peluang tidak ada satu pun pasangan yang berdekatan paling besar 57,21%. Nilai sebenarnya sekitar 46%. Jadi peluang ada paling sedikit satu pasangan yang berdekatan sekitar 100% − 46% = 54%.','Tambah jadi 25 orang'],
+  [{n:25,d:1},'25 orang','Batas atas untuk peluang tidak ada pasangan yang berdekatan turun menjadi sekitar 29%. Nilai sebenarnya turun lebih cepat, menjadi sekitar 7%. Jadi peluang ada paling sedikit satu pasangan yang berdekatan sekitar 100% − 7% = 93%.','Hitung tanggal yang sama saja'],
   [{n:25,d:0},'25 orang, tanggalnya harus sama','Syarat pasangannya lebih ketat, jadi rata-rata banyak pasangannya lebih kecil. Peluang tidak ada pasangan naik lagi.']
 ],()=>[range('n','Banyak orang',2,40,14,' orang')+pick('d','Dihitung berdekatan kalau',['Tanggalnya sama','Selisih 0 atau 1 hari','Selisih 0 sampai 2 hari'],1),({n,d})=>{
   const mu=m=>C(m,2)*(2*d+1)/365,b=m=>1/(mu(m)+1),X=skalaX(2,40,40,14),Y=skalaY(1,150,16),kurva=(f,w)=>lekuk('M'+seq(39,i=>P(X(i+2))+' '+P(Y(f(i+2)))).join('L'),w),q=tanpaDekat(n,d)
@@ -154,7 +154,7 @@ const LENGKUNG=[
 ]
 define('jensen','10.1',7,'Fungsi dan rata-rata','Mana yang lebih besar?','X bernilai 5 − s atau 5 + s, masing-masing dengan peluang 1/2. Rata-ratanya selalu 5. Bulatan jingga adalah rata-rata dari fungsi, dan bulatan hijau adalah fungsi dari rata-rata.',[
   [{g:0,s:3},'Kebun 2 meter dan 8 meter','Rata-rata luasnya 34, sedangkan kebun dengan sisi 5 meter luasnya 25. Garis antara kedua titik ada di atas kurva.','Ganti fungsinya jadi akar'],
-  [{g:1,s:4},'Kurva yang melengkung ke bawah','Akar adalah fungsi cekung, jadi arahnya berbalik. Rata-rata dari akar 2, sedangkan akar dari rata-rata sekitar 2,24.','Hapus jarak kedua nilainya'],
+  [{g:1,s:4},'Kurva yang melengkung ke bawah','Sekarang s = 4, jadi X bernilai 1 atau 9. Akar adalah fungsi cekung, jadi arahnya berbalik. Rata-rata dari akar 2, sedangkan akar dari rata-rata sekitar 2,24.','Hapus jarak kedua nilainya'],
   [{g:1,s:0},'X selalu bernilai 5','Kedua nilainya sama, jadi X konstan. Rata-rata dari fungsi dan fungsi dari rata-rata juga sama.']
 ],()=>[pick('g','Fungsi',LENGKUNG.map(f=>f[0]))+range('s','Jarak dari rata-rata, s',0,4,3,'',.5),({g,s:h})=>{
   const [nama,f,top,tik,jenis]=LENGKUNG[g],a=5-h,b=5+h,m=(f(a)+f(b))/2,X=skalaX(0,10,36,12),Y=skalaY(top,156,12),awal=g===2?1/1.15:g===3?1:0
@@ -165,10 +165,10 @@ define('jensen','10.1',7,'Fungsi dan rata-rata','Mana yang lebih besar?','X bern
   return [svg(W,180,s,`${nama}. Rata-rata dari fungsi ${num(m,3)}, fungsi dari rata-rata ${num(f(5),3)}`)+metrics(['Rata-rata dari fungsi',num(m,3),'E(g(X))'],['Fungsi dari rata-rata',num(f(5),3),'g(E(X))']),h?`Nilai fungsinya ${num(f(a),3)} di x = ${num(a,1)} dan ${num(f(b),3)} di x = ${num(b,1)}. Rata-ratanya ${num(m,3)}. Fungsi ini ${jenis}, jadi E(g(X)) lebih ${jenis==='cembung'?'besar':'kecil'} dari g(E(X)).`:'X tidak berubah-ubah, jadi kedua angkanya sama. Jensen hanya bisa memberi beda kalau X punya lebih dari satu nilai.']
 }])
 
-define('skorlog','10.1',12,'Peluang yang kamu tulis','Apakah melebih-lebihkan keyakinan menguntungkan?','Keyakinanmu yang sebenarnya 70% untuk A, 20% untuk B, dan 10% untuk C. Geser peluang yang kamu tulis untuk A. Sisanya dibagi untuk B dan C dengan perbandingan 2 banding 1.',[
+define('skorlog','10.1',12,'Peluang yang kamu tulis','Apakah melebih-lebihkan keyakinan menguntungkan?','Keyakinanmu yang sebenarnya 70% untuk A, 20% untuk B, dan 10% untuk C. Geser peluang yang kamu tulis untuk A. Sisanya dibagi untuk B dan C dengan perbandingan 2 banding 1. Pembagian ini tidak sama dengan contoh 90%, 5%, dan 5% di penjelasan, jadi jangan bandingkan skornya langsung.',[
   [{r:70},'Menulis keyakinan yang sebenarnya','Rata-rata skornya paling tinggi di sini, sekitar −0,80.','Tulis 95% untuk A'],
-  [{r:95},'Lebih yakin dari yang sebenarnya','Kalau A benar, skormu memang lebih tinggi. Tapi kalau B atau C yang benar, skormu turun jauh. Rata-ratanya menjadi sekitar −1,12.','Tulis 35% untuk A'],
-  [{r:35},'Kurang yakin dari yang sebenarnya','Rata-rata skornya juga turun, menjadi sekitar −1,06. Menulis angka yang lebih aman dari keyakinanmu juga merugikan.']
+  [{r:95},'Lebih yakin dari yang sebenarnya','Kalau A benar, skormu memang lebih tinggi. Tapi kalau B atau C yang benar, skormu turun jauh. Rata-ratanya menjadi sekitar −1,13.','Tulis 35% untuk A'],
+  [{r:35},'Kurang yakin dari yang sebenarnya','Rata-rata skornya juga turun, menjadi sekitar −1,06. Menulis angka yang lebih rendah dari keyakinanmu untuk A juga menurunkan rata-ratanya.']
 ],()=>[range('r','Peluang yang ditulis untuk A',5,95,70,'%',5),({r})=>{
   const tulis=u=>[u,(1-u)*2/3,(1-u)/3],p=[.7,.2,.1],skor=u=>sum(tulis(u).map((v,i)=>p[i]*Math.log(v))),u=r/100,w=tulis(u),X=skalaX(0,1,40,22),Y=v=>28+(-.5-v)/2*116
   let s=[-.5,-1,-1.5,-2,-2.5].map(v=>ruas(X(0),Y(v),X(1),Y(v),'#e1e8e3')+teks(X(0)-6,Y(v)+4.5,num(v,1),'var(--quiet)','end')).join('')+sumbuPersen(X,150,[0,.25,.5,.75,1])
@@ -176,7 +176,7 @@ define('skorlog','10.1',12,'Peluang yang kamu tulis','Apakah melebih-lebihkan ke
   return [svg(W,174,s,`Menulis ${r}% untuk A memberi rata-rata skor ${num(skor(u),2)}. Nilai tertinggi ${num(skor(.7),2)} di 70%`)+hint('Mendatar, peluang yang ditulis untuk A. Tegak, rata-rata skor.')+metrics(['Rata-rata skormu',num(skor(u),2)],['Paling tinggi',num(skor(.7),2),'di 70%']),`Kamu menulis ${w.map(v=>num(100*v,1)+'%').join(', ').replace(/, ([^,]+%)$/,', dan $1')}. Skormu ${num(Math.log(w[0]),2)} kalau A benar, ${num(Math.log(w[1]),2)} kalau B benar, dan ${num(Math.log(w[2]),2)} kalau C benar.`]
 }])
 
-define('pilihT','10.1',15,'Memilih t','t mana yang memberi batas paling kecil?','Z mengikuti N(0, 1). Kurvanya adalah batas Chernoff untuk P(Z ≥ a) di setiap t. Garis hijau adalah peluang sebenarnya. Setiap garis datar 10 kali lebih kecil dari garis di atasnya.',[
+define('pilihT','10.1',15,'Memilih t','t mana yang memberi batas paling kecil?','Z mengikuti N(0, 1). Kurvanya adalah batas Chernoff untuk P(Z ≥ a) di setiap t. Yang dihitung cuma sisi kanan. Garis hijau adalah peluang sebenarnya. Setiap garis datar 10 kali lebih kecil dari garis di atasnya.',[
   [{a:3,t:1},'t = 1','Batasnya sekitar 8,2%. Ini benar, tapi masih jauh dari peluang sebenarnya, sekitar 0,13%.','Naikkan t jadi 3'],
   [{a:3,t:3},'t sama dengan a','Di sini batasnya paling kecil, sekitar 1,1%. Turunan dari pangkatnya 0 tepat di t = a.','Naikkan t jadi 5'],
   [{a:3,t:5},'t terlalu besar','Batasnya naik lagi menjadi sekitar 8,2%. Jadi t yang besar belum tentu lebih baik.']
@@ -184,26 +184,26 @@ define('pilihT','10.1',15,'Memilih t','t mana yang memberi batas paling kecil?',
   const f=u=>u*u/2-a*u,X=skalaX(0,6,52,12),L=Math.LN10,Y=v=>20+Math.min(5,Math.max(0,-v/L))*26,asli=Math.log(ekor(a)),ujung=Math.min(6,2*a),b=Math.exp(f(t)),nama=['100%','10%','1%','0,1%','0,01%','0,001%']
   let s=nama.map((n,i)=>ruas(X(0),20+26*i,X(6),20+26*i,i===5?'#879b98':'#e1e8e3')+teks(X(0)-6,24.5+26*i,n,'var(--quiet)','end')).join('')+seq(7,v=>teks(X(v),168,v)).join('')
   s+=ruas(X(0),Y(asli),X(6),Y(asli),'var(--green)','style="stroke-width:2.2"')+lekuk(garis(f,0,ujung,X,Y,120),'var(--rust)')+ruas(X(a),20,X(a),150,'var(--quiet)',PUTUS)+(f(t)<=0?titik(X(t),Y(f(t)),6,'var(--rust)','stroke="#fff" stroke-width="1.5"'):'')
-  return [svg(W,174,s,`Batas Chernoff di t = ${num(t,1)} adalah ${num(100*b,3)}%, peluang sebenarnya ${tulisP(ekor(a))}`)+hint('Mendatar, nilai t. Tegak, batas dan peluang.')+metrics(['Batas di t ini',b>1?'lebih dari 100%':pct(b,3)],['Peluang sebenarnya',pct(ekor(a),3),'garis hijau']),b>1?'Batasnya lebih dari 100%, jadi tidak memberi kabar apa pun. Coba t yang lebih dekat dengan a.':t===a?`t sama dengan a, jadi ini batas terkecil dari cara Chernoff, yaitu e pangkat −${num(a*a/2,3)}. Nilainya masih ${num(b/ekor(a),1)} kali peluang sebenarnya.`:`Batas terkecilnya ${pct(Math.exp(-a*a/2),3)}, di t = ${num(a,1)}. ${t<a?'Coba naikkan t.':'Coba turunkan t.'}`]
+  return [svg(W,174,s,`Batas Chernoff di t = ${num(t,1)} adalah ${num(100*b,3)}%, peluang sebenarnya ${tulisP(ekor(a))}`)+hint('Mendatar, nilai t. Tegak, batas dan peluang.')+metrics(['Batas di t ini',b>1?'lebih dari 100%':pct(b,3)],['Peluang sebenarnya',pct(ekor(a),3),'garis hijau']),b>1?'Batasnya lebih dari 100%, jadi tidak memberi informasi. Coba t yang lebih dekat dengan a.':t===a?`t sama dengan a, jadi ini batas terkecil dari cara Chernoff, yaitu e pangkat −${num(a*a/2,3)}. Nilainya masih ${num(b/ekor(a),1)} kali peluang sebenarnya.`:`Batas terkecilnya ${pct(Math.exp(-a*a/2),3)}, di t = ${num(a,1)}. ${t<a?'Coba naikkan t.':'Coba turunkan t.'}`]
 }])
 
 define('tigabatas','10.1',16,'Tiga batas untuk Normal','Batas mana yang paling dekat?','Geser a untuk melihat peluang ¦Z¦ lebih dari a. Semakin ke kanan letak titiknya, semakin kecil nilainya. Setiap garis tegak 1.000 kali lebih kecil dari garis di kirinya.'.replaceAll('¦','|'),[
   [{a:3},'Di a = 3','Peluang sebenarnya sekitar 0,27%. Markov memberi 27%, hampir 100 kali lipatnya. Chernoff paling dekat.','Turunkan a jadi 1'],
-  [{a:1},'Di a = 1','Chebyshev memberi tepat 100%, dan Chernoff malah lebih dari 100%. Di sini hanya Markov yang memberi kabar.','Naikkan a jadi 5'],
-  [{a:5},'Di a = 5','Chernoff turun sangat cepat. Markov dan Chebyshev turun lebih lambat, jadi jaraknya dari peluang sebenarnya makin besar.']
+  [{a:1},'Di a = 1','Chebyshev memberi tepat 100%, dan Chernoff malah lebih dari 100%. Batas seperti itu tidak memberi informasi, karena peluang memang tidak pernah lebih dari 100%. Di sini hanya Markov yang berguna.','Naikkan a jadi 5'],
+  [{a:5},'Di a = 5','Chernoff turun sangat cepat. Markov dan Chebyshev turun jauh lebih lambat daripada peluang sebenarnya. Selisihnya memang mengecil, tapi perbandingannya dengan peluang sebenarnya makin besar.']
 ],()=>[range('a','Nilai a',.5,5,3,'',.5),({a})=>{
   const v=[['Markov',Math.sqrt(2/Math.PI)/a],['Chebyshev',1/a**2],['Chernoff',2*Math.exp(-a*a/2)],['Sebenarnya',2*ekor(a)]],X=p=>108-Math.log10(p)*20.5,tik=[1,1e-3,1e-6]
   let s=tik.map(t=>ruas(X(t),14,X(t),150,'#d5dfda')+teks(X(t),168,num(100*t,4)+'%')).join('')
   s+=v.map(([n,p],i)=>{const y=32+32*i,w=i===3?'var(--green)':'var(--rust)';return teks(6,y+4.5,n,'var(--deep)','start',i===3?TEBAL:'')+titik(X(p),y,6.5,w,'stroke="#fff" stroke-width="1.5"')+teks(W-4,y+4.5,p>=1?number(100*p,0)+'%':pct(p,p<1e-4?5:p<.01?3:1),w,'end',TEBAL)}).join('')
   const terbaik=v.slice(0,3).reduce((x,y)=>y[1]<x[1]?y:x)
-  return [svg(W,174,s,v.map(([n,p])=>n+' '+num(100*p,5)+'%').join(', '))+metrics(['Batas paling kecil',terbaik[1]>=1?'tidak ada':terbaik[0]],['Dibanding sebenarnya',terbaik[1]>=1?'−':num(terbaik[1]/v[3][1],1)+' kali']),terbaik[1]>=1?'Ketiga batas paling sedikit 100%, jadi tidak memberi kabar apa pun. Peluang sebenarnya '+pct(v[3][1])+'.':`Ketiganya batas atas yang benar. Di a = ${num(a,1)}, ${terbaik[0]} yang paling kecil. ${v[2][1]>1?'Batas Chernoff lebih dari 100%, jadi tidak berguna di sini.':'Peluang sebenarnya tidak pernah lebih besar dari batas mana pun.'}`]
+  return [svg(W,174,s,v.map(([n,p])=>n+' '+num(100*p,5)+'%').join(', '))+metrics(['Batas paling kecil',terbaik[1]>=1?'tidak ada':terbaik[0]],['Dibanding sebenarnya',terbaik[1]>=1?'−':num(terbaik[1]/v[3][1],1)+' kali']),terbaik[1]>=1?'Ketiga batas paling sedikit 100%, jadi tidak memberi informasi. Peluang sebenarnya '+pct(v[3][1])+'.':`Ketiganya batas atas yang benar. Di a = ${num(a,1)}, ${terbaik[0]} yang paling kecil. ${v[2][1]>1?'Batas Chernoff lebih dari 100%, jadi tidak berguna di sini.':'Peluang sebenarnya tidak pernah lebih besar dari batas mana pun.'}`]
 }])
 
 // ---------------------------------------------------------------- 10.2
 define('lintasan','10.2',0,'Enam orang melempar koin','Apakah proporsinya menuju 50%?','Setiap garis adalah satu orang yang terus melempar koin seimbang. Geser sampai lemparan ke berapa garisnya ditampilkan.',[
   [{n:20},'Baru 20 lemparan','Proporsinya masih melompat-lompat. Satu hasil saja masih bisa menggeser garisnya cukup jauh.','Lanjut sampai 100 lemparan'],
   [{n:100},'Setelah 100 lemparan','Garisnya mulai merapat ke 50%. Simpangan baku proporsinya sekarang 5 poin persentase.','Lanjut sampai 500 lemparan'],
-  [{n:500},'Setelah 500 lemparan','Simpangan bakunya tinggal sekitar 2,2 poin persentase. Setiap orang tetap punya jalur sendiri, tapi semuanya mendekat ke angka yang sama.']
+  [{n:500},'Setelah 500 lemparan','Simpangan bakunya tinggal sekitar 2,2 poin persentase. Garis setiap orang masih naik turun dan sesekali menjauh, tapi sekarang semuanya sudah dekat dengan 50%.']
 ],()=>{
   const ambil=r=>seq(6,()=>{let a=0;return seq(500,i=>{a+=r()<.5;return a/(i+1)})}),W6=['#35708c','#e9955f','#48aa90','#9a6bb0','#b5623b','#5f7f3b']
   let d=ambil(acakan(1021))
@@ -219,17 +219,17 @@ define('lintasan','10.2',0,'Enam orang melempar koin','Apakah proporsinya menuju
 // Exact probability that the share of heads misses 50% by more than e percentage points. Only whole numbers are compared.
 const meleset=(n,e)=>sum(seq(n+1,k=>Math.abs(2*k-n)*50>n*e?bin(n,.5,k):0))
 define('luarbatas','10.2',2,'Meleset lebih dari batas','Seberapa cepat peluangnya mengecil?','Grafiknya menunjukkan sebaran proporsi angka untuk banyak orang yang masing-masing melempar n kali. Warna jingga adalah bagian yang meleset lebih dari jarak yang dipilih.',[
-  [{n:100,e:1},'100 lemparan, jarak 10 poin','Chebyshev menjamin paling banyak 25% orang meleset lebih dari 10 poin. Peluang sebenarnya sekitar 3,5%.','Tambah jadi 300 lemparan'],
+  [{n:100,e:1},'100 lemparan, jarak 10 poin','Meleset lebih dari 10 poin persentase berarti proporsinya di bawah 40% atau di atas 60%. Menurut Chebyshev, peluangnya untuk satu orang paling besar 25%. Peluang sebenarnya sekitar 3,5%.','Tambah jadi 300 lemparan'],
   [{n:300,e:1},'300 lemparan, jarak 10 poin','Batasnya turun menjadi sekitar 8,3%. Peluang sebenarnya tinggal sekitar 0,04%.','Persempit jaraknya jadi 5 poin'],
   [{n:300,e:0},'300 lemparan, jarak 5 poin','Jaraknya lebih ketat, jadi peluangnya naik lagi. Kalau lemparannya terus ditambah, peluang ini juga menuju 0.']
 ],()=>[range('n','Banyak lemparan, n',20,500,100,'',20)+pick('e','Jarak dari 50%',['5 poin persentase','10 poin persentase'],1),({n,e})=>{
   const j=[5,10][e],p=meleset(n,j),b=.25/(n*(j/100)**2),X=skalaX(.2,.8,16,16),k0=Math.ceil(.2*n-1e-9),k1=Math.floor(.8*n+1e-9),q=seq(k1-k0+1,i=>bin(n,.5,k0+i)),top=Math.max(...q)*1.08,Y=skalaY(top,140,22),l=(X(.8)-X(.2))/(.6*n)
   let s=q.map((v,i)=>{const k=k0+i;return v/top<.002?'':kotak(X(k/n)-l/2+.15*Math.min(1,l/3),Y(v),l-.3*Math.min(1,l/3),140-Y(v),Math.abs(2*k-n)*50>n*j?JINGGA:HIJAU)}).join('')
   s+=sumbuPersen(X,140,[.2,.3,.4,.5,.6,.7,.8])+[.5-j/100,.5+j/100].map(v=>ruas(X(v),22,X(v),140,'var(--rust)',PUTUS)+label(X(v),15,num(100*v)+'%')).join('')
-  return [svg(W,164,s,`Dari ${n} lemparan, peluang meleset lebih dari ${j} poin ${tulisP(p)}`)+hint('Gambar hanya memuat proporsi 20% sampai 80%, tapi peluangnya dihitung dari semua kemungkinan. Bagian jingga yang sangat kecil bisa tidak terlihat.')+metrics(['Batas Chebyshev',persenBatas(b)],['Peluang sebenarnya',pct(p),'hitungan tepat']),`${b>=1?'Batasnya paling sedikit 100%, jadi belum memberi kabar apa pun. Tambah lemparannya.':`Batasnya ¼ ÷ (${n} × ${num(j/100)}²) = ${pct(b)}.`} Simpangan baku proporsinya ${num(50/Math.sqrt(n),1)} poin persentase.`]
+  return [svg(W,164,s,`Dari ${n} lemparan, peluang meleset lebih dari ${j} poin ${tulisP(p)}`)+hint('Gambar hanya memuat proporsi 20% sampai 80%, tapi peluangnya dihitung dari semua kemungkinan. Bagian jingga yang sangat kecil bisa tidak terlihat.')+metrics(['Batas Chebyshev',persenBatas(b)],['Peluang sebenarnya',pct(p),'hitungan tepat']),`${b>=1?'Batasnya paling sedikit 100%, jadi belum memberi informasi. Tambah lemparannya.':`Batasnya ¼ ÷ (${n} × ${num(j/100)}²) = ${pct(b)}.`} Simpangan baku proporsinya ${num(50/Math.sqrt(n),1)} poin persentase.`]
 }])
 
-define('tenggelam','10.2',5,'Setelah lima angka berturut-turut','Siapa yang membuat proporsinya kembali?','Lima lemparan pertama sudah keluar angka semua. Geser banyak lemparan berikutnya. Kurva hijau adalah rata-rata proporsi, dan garis jingga adalah satu contoh lanjutan lemparannya.',[
+define('tenggelam','10.2',5,'Setelah lima angka berturut-turut','Kenapa proporsinya kembali mendekati 50%?','Lima lemparan pertama sudah keluar angka semua. Geser banyak lemparan berikutnya. Kurva hijau adalah rata-rata proporsi, dan garis jingga adalah satu contoh lanjutan lemparannya.',[
   [{m:0},'Baru lima lemparan','Proporsi angkanya 100%. Peluang gambar di lemparan berikutnya tetap 50%.','Lempar 15 kali lagi'],
   [{m:15},'15 lemparan lagi','Rata-rata ada 7,5 angka dari 15 lemparan baru. Rata-rata proporsinya turun menjadi 62,5%.','Lempar sampai 95 kali lagi'],
   [{m:95},'95 lemparan lagi','Rata-rata proporsinya tinggal 52,5%. Rata-rata kelebihan angkanya tetap 2,5, sama seperti di awal.']
@@ -248,7 +248,7 @@ define('tenggelam','10.2',5,'Setelah lima angka berturut-turut','Siapa yang memb
 
 const BAWAH=[['Lonceng, e pangkat −x²',x=>Math.exp(-x*x),.746824132812427],['Parabola, x²',x=>x*x,1/3]]
 define('titikacak','10.2',6,'Mengukur luas dengan titik','Seberapa dekat perkiraannya?','Titiknya tersebar merata di kotak dengan luas 1. Titik hijau ada di bawah kurva. Bagian titik hijau adalah perkiraan luas daerah di bawah kurva.',[
-  [{f:0,n:100},'100 titik','Perkiraannya sudah kasar terlihat. Simpangan baku perkiraan ini sekitar 0,04.','Tambah jadi 1.000 titik'],
+  [{f:0,n:100},'100 titik','Dengan 100 titik, perkiraannya masih kasar. Simpangan baku perkiraan ini sekitar 0,04.','Tambah jadi 1.000 titik'],
   [{f:0,n:1000},'1.000 titik','Titiknya 10 kali lebih banyak. Simpangan bakunya turun menjadi sekitar 0,014, kira-kira sepertiga dari yang tadi.','Ganti kurvanya jadi parabola'],
   [{f:1,n:1000},'Kurva yang lain','Cara yang sama dipakai untuk parabola. Luas sebenarnya 1/3. Kamu hanya perlu tahu apakah sebuah titik ada di bawah kurva.']
 ],()=>{
@@ -262,7 +262,7 @@ define('titikacak','10.2',6,'Mengukur luas dengan titik','Seberapa dekat perkira
   }]
 })
 
-define('tangga','10.2',7,'Tangga dari data','Seperti apa CDF dari data?','Setiap data menaikkan tangga sebesar 1/n. Garis jingga adalah CDF sebenarnya, yaitu Eksponensial dengan rata-rata 5 menit. Empat data pertama adalah contoh tetap. Tombolnya mengundi semua data dari Eksponensial itu.',[
+define('tangga','10.2',7,'Tangga dari data','Seperti apa CDF dari data?','Setiap data menaikkan tangga sebesar 1/n. Garis jingga adalah CDF sebenarnya, yaitu Eksponensial dengan rata-rata 5 menit. Empat data pertama adalah contoh tetap, dan data berikutnya diambil acak. Tombolnya mengganti semua data dengan angka acak dari Eksponensial itu.',[
   [{n:4,x:6},'Empat pembeli','Tiga dari empat pembeli menunggu paling lama 6 menit, jadi tangganya setinggi 75% di sana.','Tambah jadi 40 pembeli'],
   [{n:40,x:6},'40 pembeli','Anak tangganya lebih kecil. Bentuknya mulai mengikuti CDF yang sebenarnya.','Tambah jadi 200 pembeli'],
   [{n:200,x:6},'200 pembeli','Tangganya hampir menempel pada kurva. Simpangan baku tinggi tangga di satu titik paling besar sekitar 3,5 poin persentase.']
@@ -277,20 +277,20 @@ define('tangga','10.2',7,'Tangga dari data','Seperti apa CDF dari data?','Setiap
     a.forEach((v,i)=>{if(v<20)t+=`H${P(X(v))}V${P(Y((i+1)/n))}`})
     t+=`H${P(X(20))}`
     const s=[0,.25,.5,.75,1].map(v=>ruas(X(0),Y(v),X(20),Y(v),v?'#e1e8e3':'#879b98')+teks(X(0)-6,Y(v)+4.5,num(100*v)+'%','var(--quiet)','end')).join('')+[0,5,10,15,20].map(v=>teks(X(v),169,v)).join('')+ruas(X(x),16,X(x),150,'var(--quiet)',PUTUS)+lekuk(garis(F,0,20,X,Y),'var(--rust)')+lekuk(t)+titik(X(x),Y(k/n),5.5,'var(--green)','stroke="#fff" stroke-width="1.5"')
-    return [svg(W,176,s,`CDF empiris dari ${n} data. Di ${x} menit tingginya ${tulisP(k/n)}`)+hint('Waktu menunggu dalam menit. Tegak, bagian data yang paling besar x.')+metrics(['Dari data',pct(k/n,1),`${k} dari ${n}`],['CDF sebenarnya',pct(F(x),1)]),`${pertama?`${n===4?'Datanya':'Empat data pertama'} 2, 5, 6, dan 11 menit. `:''}${k===0?'Tidak ada':k} dari ${n} data yang nilainya paling besar ${x} menit. ${k===n?'Tangganya sudah sampai 100% di sini.':'Sisanya lebih lama.'}`]
+    return [svg(W,176,s,`CDF empiris dari ${n} data. Di ${x} menit tingginya ${tulisP(k/n)}`)+hint('Waktu menunggu dalam menit. Tegak, bagian data yang tidak lebih dari x.')+metrics(['Dari data',pct(k/n,1),`${k} dari ${n}`],['CDF sebenarnya',pct(F(x),1)]),`${pertama?`${n===4?'Datanya':'Empat data pertama'} 2, 5, 6, dan 11 menit. `:''}${k===0?'Tidak ada satu pun':k} dari ${n} waktu tunggu tidak lebih dari ${x} menit. ${k===n?'Tangganya sudah sampai 100% di sini.':'Sisanya lebih lama.'}`]
   }]
 })
 
 // ---------------------------------------------------------------- 10.3
-define('koinlonceng','10.3',0,'Proporsi dari banyak orang','Seperti apa sebaran proporsinya?','Bayangkan banyak orang, dan setiap orang melempar koin seimbang n kali. Grafiknya menunjukkan sebaran proporsi angka mereka. Pilihan kedua membagi jarak dari 50% dengan simpangan bakunya.',[
+define('koinlonceng','10.3',0,'Proporsi dari banyak orang','Seperti apa sebaran proporsinya?','Bayangkan banyak orang, dan setiap orang melempar koin seimbang n kali. Grafiknya menunjukkan sebaran proporsi angka mereka. Pilihan kedua mengganti angka di sumbu datar. Setiap proporsi dikurangi 50%, lalu dibagi simpangan bakunya. Untuk 100 lemparan, 45% menjadi −1 dan 55% menjadi +1, karena simpangan bakunya 5 poin persentase.',[
   [{n:100,v:0},'100 lemparan per orang','Hampir semua orang mendapat proporsi antara 40% dan 60%. Grafiknya berbentuk lonceng dengan puncak di 50%.','Tambah jadi 400 lemparan'],
-  [{n:400,v:0},'400 lemparan per orang','Loncengnya makin sempit. Kalau lemparannya terus ditambah, lonceng ini makin rapat di 50% dan bentuknya sulit dilihat.','Perbesar jaraknya'],
-  [{n:400,v:1},'Jarak dibagi simpangan baku','Setelah dibagi dengan simpangan bakunya, lebar lonceng tidak lagi mengecil. Bentuknya mengikuti kurva Normal, yaitu garis hijau tua.']
-],()=>[range('n','Lemparan per orang',10,400,100,' kali',10)+pick('v','Yang digambar',['Proporsi angka','Jarak ÷ simpangan baku']),({n,v})=>{
+  [{n:400,v:0},'400 lemparan per orang','Loncengnya makin sempit. Kalau lemparannya terus ditambah, lonceng ini makin rapat di 50% dan bentuknya sulit dilihat.','Ganti sumbunya jadi selisih ÷ simpangan baku'],
+  [{n:400,v:1},'Selisih dibagi simpangan baku','Untuk 400 lemparan, simpangan bakunya 2,5 poin persentase. Jadi 47,5% ada di −1, 50% di 0, dan 52,5% di +1. Di sumbu ini lebar loncengnya tidak lagi mengecil, dan bentuknya mengikuti kurva Normal, yaitu garis hijau tua.']
+],()=>[range('n','Lemparan per orang',10,400,100,' kali',10)+pick('v','Yang digambar',['Proporsi angka','Selisih ÷ simpangan baku']),({n,v})=>{
   const sd=.5/Math.sqrt(n),q=seq(n+1,k=>bin(n,.5,k)),dalam=k=>5*k>=2*n&&5*k<=3*n,p=sum(q.filter((_,k)=>dalam(k))),X=v?skalaX(-4,4,16,16):skalaX(.2,.8,16,16),kx=k=>v?(k/n-.5)/sd:k/n,l=X(kx(1))-X(kx(0)),top=v?.44:1.08*Math.max(...q),tinggi=b=>v?b*n*sd:b,Y=skalaY(top,146,18)
   let s=q.map((b,k)=>{const x=X(kx(k));return x<12||x>W-12||tinggi(b)/top<.002?'':kotak(x-l/2+Math.min(.4,l/8),Y(tinggi(b)),l-Math.min(.8,l/4),146-Y(tinggi(b)),!v&&!dalam(k)?JINGGA:HIJAU)}).join('')
   s+=v?lekuk(garis(phi,-4,4,X,Y),'var(--deep)')+sumbu(X,146,[-3,-2,-1,0,1,2,3]):sumbuPersen(X,146,[.2,.3,.4,.5,.6,.7,.8])
-  return [svg(W,170,s,`Sebaran proporsi angka dari ${n} lemparan. Peluang 40% sampai 60% ${tulisP(p)}`)+hint(v?'Banyak simpangan baku dari 50%.':'Proporsi angka. Hijau ada di antara 40% dan 60%. Tinggi puncaknya disamakan.')+metrics(['Antara 40% dan 60%',pct(p)],[v?'Simpangan baku proporsi asli':'Simpangan baku proporsi',num(100*sd,2),'poin persentase']),v?'Ini sebaran yang sama, hanya skala mendatarnya yang berbeda. Simpangan bakunya sekarang selalu 1, berapa pun banyak lemparannya.':`Simpangan baku proporsinya 50% ÷ √${n}, jadi sekitar ${num(100*sd,2)} poin persentase. Batas 40% dan 60% berjarak ${num(.1/sd,2)} simpangan baku dari 50%.`]
+  return [svg(W,170,s,`Sebaran proporsi angka dari ${n} lemparan. Peluang 40% sampai 60% ${tulisP(p)}`)+hint(v?'Selisih dari 50% dalam simpangan baku. Minus berarti di bawah 50%.':'Proporsi angka. Hijau ada di antara 40% dan 60%. Tinggi puncaknya disamakan.')+metrics(['Antara 40% dan 60%',pct(p)],[v?'Simpangan baku proporsi asli':'Simpangan baku proporsi',num(100*sd,2),'poin persentase']),v?'Ini sebaran yang sama, hanya skala mendatarnya yang berbeda. Simpangan bakunya sekarang selalu 1, berapa pun banyak lemparannya.':`Simpangan baku proporsinya 50% ÷ √${n}, jadi sekitar ${num(100*sd,2)} poin persentase. Batas 40% dan 60% berjarak ${num(.1/sd,2)} simpangan baku dari 50%.`]
 }])
 
 // Distribution of the mean of n values as [position, density] bars, on the standardised axis.
@@ -313,7 +313,7 @@ const BENTUK=[
 define('empatbentuk','10.3',2,'Empat bentuk awal','Berapa banyak data sampai mirip Normal?','Pilih distribusi data dan banyak data dalam satu sampel. Batang atau daerah hijau adalah sebaran rata-rata sampel. Garis jingga adalah Normal dengan rata-rata dan varians yang sama. Skalanya ikut diperbesar.',[
   [{d:2,n:0},'Satu data dari Expo(1)','Bentuknya miring dan jauh dari lonceng. Dengan n = 1, rata-rata sampel sama dengan datanya sendiri.','Rata-ratakan 30 data'],
   [{d:2,n:2},'Rata-rata 30 data','Bentuknya sudah mirip lonceng, tapi ekor kanannya masih sedikit lebih panjang.','Ganti datanya jadi Beta(0,8, 0,8)'],
-  [{d:3,n:1},'Rata-rata 5 data dari Beta','Data aslinya paling sering muncul di kedua ujung. Karena simetris, rata-rata dari 5 data saja sudah mirip Normal.']
+  [{d:3,n:1},'Rata-rata 5 data dari Beta','Data aslinya paling sering muncul di kedua ujung. Untuk Beta(0,8, 0,8) ini, rata-rata dari 5 data sudah mirip Normal. Datanya simetris dan nilainya selalu di antara 0 dan 1. Simetri saja belum menjamin 5 data cukup.']
 ],()=>[pick('d','Distribusi satu data',BENTUK.map(b=>b.nama),2)+pick('n','Banyak data, n',BANYAK.map(String)),({d,n:i})=>{
   const b=BENTUK[d],n=BANYAK[i],s0=b.sd/Math.sqrt(n),z=x=>(x-b.mu)/s0,X=skalaX(-3.6,3.6,14,14),atas=b.mu+s0
   let s='',p,f=phi,maks=phi(0)
@@ -333,7 +333,7 @@ define('empatbentuk','10.3',2,'Empat bentuk awal','Berapa banyak data sampai mir
     p=1-integral(h,a,1,800)
   }
   s+=ruas(X(-3.6),146,X(3.6),146,'#879b98')+[-3,0,3].map(u=>ruas(X(u),146,X(u),150,'#879b98')+teks(X(u),165,num(b.mu+u*s0,b.d))).join('')
-  return [svg(W,170,s,`Sebaran rata-rata ${n} data dari ${b.nama}, dengan kurva Normal`)+hint('Nilai rata-rata sampel. Lebar gambarnya selalu sekitar 7 simpangan baku.'+(b.ekor?' Batang untuk Beta adalah pendekatan numerik.':''))+metrics(['Lebih dari 1 SD di atas μ',pct(p,1),'rata-rata sampel'],['Menurut Normal',pct(ekor(1),1)]),`Rata-rata dari ${n} data punya nilai harapan ${num(b.mu)} dan simpangan baku ${num(s0,3)}. ${Math.abs(p-ekor(1))<.01?'Peluang ekornya sudah dekat dengan Normal.':'Peluang ekornya masih berbeda dari Normal.'}`]
+  return [svg(W,170,s,`Sebaran rata-rata ${n} data dari ${b.nama}, dengan kurva Normal`)+hint('Nilai rata-rata sampel. Lebar gambarnya selalu sekitar 7 simpangan baku.'+(b.ekor?' Batang untuk Beta adalah pendekatan numerik.':''))+metrics(['Lebih dari 1 simpangan baku di atas μ',pct(p,1),'rata-rata sampel'],['Menurut Normal',pct(ekor(1),1)]),`Rata-rata dari ${n} data punya nilai harapan ${num(b.mu)} dan simpangan baku ${num(s0,3)}. ${Math.abs(p-ekor(1))<.01?'Peluang ekornya sudah dekat dengan Normal.':'Peluang ekornya masih berbeda dari Normal.'}`]
 }])
 
 define('koreksi','10.3',6,'Luas satu batang','Normal atau Poisson yang lebih dekat?','Batangnya adalah Bin(40, p). Garis jingga adalah Normal dengan rata-rata dan varians yang sama. Warna jingga menunjukkan luas Normal dari k − ½ sampai k + ½.',[
@@ -351,8 +351,8 @@ define('koreksi','10.3',6,'Luas satu batang','Normal atau Poisson yang lebih dek
 // Prices cover many sizes, so small ones keep three significant digits.
 const harga=x=>x>=1000?number(Math.round(x)):x>=10?num(x,1):x>=.001?number(+x.toPrecision(2),6):'kurang dari 0,001'
 const LN34=Math.log(3.4)
-define('saham','10.3',7,'Naik 70% atau turun 50%','Ke mana kebanyakan harga bergerak?','Setiap garis tipis adalah satu kemungkinan jalur harga, mulai dari 100. Setiap garis datar 100 kali lebih besar dari garis di bawahnya. Kurva jingga adalah rata-rata harga dari hitungan.',[
-  [{n:10},'Setelah 10 hari','Rata-ratanya naik menjadi sekitar 259. Padahal peluang harganya di bawah 100 sudah lebih dari 60%.','Lanjut sampai 30 hari'],
+define('saham','10.3',7,'Naik 70% atau turun 50%','Ke mana kebanyakan harga bergerak?','Setiap garis tipis adalah satu kemungkinan jalur harga, mulai dari 100. Setiap garis datar 100 kali lebih besar dari garis di bawahnya. Kurva jingga adalah rata-rata harga menurut hitungan untuk semua kemungkinan jalur, bukan rata-rata 40 jalur di gambar.',[
+  [{n:10},'Setelah 10 hari','Kalau semua kemungkinan jalur dirata-ratakan, harganya sekitar 259. Padahal peluang satu jalur berakhir di bawah 100 lebih dari 60%.','Lanjut sampai 30 hari'],
   [{n:30},'Setelah 30 hari','Rata-rata hitungannya sekitar 1.745. Kebanyakan jalur ada jauh di bawahnya.','Lanjut sampai 100 hari'],
   [{n:100},'Setelah 100 hari','Peluang harganya di bawah 100 sekitar 90%. Rata-ratanya sekitar 1,4 juta, karena jalur yang sangat jarang bisa bernilai luar biasa besar.']
 ],()=>{
@@ -414,7 +414,7 @@ define('bentukchi','10.4',2,'Bentuk χ²','Apa yang berubah kalau derajat bebasn
 const ULANG=5000
 define('variansampel','10.4',3,'Lima bungkus kopi','Derajat bebasnya n atau n − 1?','Komputer menimbang n bungkus, menghitung (n − 1)S²/σ², lalu mengulanginya 5.000 kali. Berat bungkusnya Normal. Cocokkan batang hijaunya dengan kurva jingga.',[
   [{n:5,k:1},'Coba 5 derajat bebas','Kurvanya terlalu ke kanan dibandingkan batangnya. Rata-rata simulasinya dekat dengan 4, sedangkan rata-rata kurva ini 5.','Pakai n − 1 derajat bebas'],
-  [{n:5,k:0},'Coba 4 derajat bebas','Sekarang kurvanya cocok. Lima selisih dari rata-rata selalu berjumlah 0, jadi hanya empat yang bebas.','Timbang 12 bungkus'],
+  [{n:5,k:0},'Coba 4 derajat bebas','Sekarang kurvanya cocok. Lima selisih dari rata-rata selalu berjumlah 0, jadi empat selisih sudah menentukan yang kelima.','Timbang 12 bungkus'],
   [{n:12,k:0},'12 bungkus','Hal yang sama berlaku untuk n yang lain. Di sini derajat bebasnya 11.']
 ],()=>{
   const ambil=r=>{const v=seq(13,()=>new Float64Array(ULANG));for(let i=0;i<ULANG;i++){let s=0,q=0;for(let j=1;j<=12;j++){const z=acakZ(r);s+=z;q+=z*z;v[j][i]=Math.max(0,q-s*s/j)}}return v}
@@ -443,13 +443,13 @@ define('ekort','10.4',5,'Ekor yang lebih tebal','Kapan Student t sudah mirip Nor
 
 // ---------------------------------------------------------------- 10.5
 define('botol','10.5',0,'Rata-rata isi botol','Seberapa jauh rata-ratanya bisa meleset?','Isi botol punya simpangan baku 6 ml dan rata-rata 500 ml. Geser banyak botol dan jaraknya. Kurvanya adalah pendekatan Normal untuk rata-rata isi botol.',[
-  [{n:36,d:2},'36 botol, meleset 2 ml','Simpangan baku rata-ratanya 1 ml. Chebyshev menjamin peluangnya paling besar 25%. Pendekatan Normal memberi sekitar 4,6%.','Kurangi jadi 9 botol'],
-  [{n:9,d:2},'9 botol, meleset 2 ml','Simpangan bakunya 2 ml, sama dengan jaraknya. Batas Chebyshev 100%, jadi tidak memberi kabar apa pun.','Tambah jadi 144 botol'],
+  [{n:36,d:2},'36 botol, meleset 2 ml','Simpangan baku rata-ratanya 1 ml. Apa pun bentuk distribusinya, Chebyshev menjamin peluang meleset 2 ml atau lebih paling besar 25%. Kalau 36 botol dianggap cukup untuk pendekatan Normal, peluangnya sekitar 4,6%.','Kurangi jadi 9 botol'],
+  [{n:9,d:2},'9 botol, meleset 2 ml','Simpangan bakunya 2 ml, sama dengan jaraknya. Batas Chebyshev 100%, jadi tidak memberi informasi. Peluang memang tidak pernah lebih dari 100%.','Tambah jadi 144 botol'],
   [{n:144,d:2},'144 botol, meleset 2 ml','Simpangan bakunya tinggal 0,5 ml. Jarak 2 ml sekarang sama dengan 4 simpangan baku, jadi sangat jarang terjadi.']
 ],()=>[range('n','Banyak botol',4,144,36,' botol')+range('d','Meleset paling sedikit',1,5,2,' ml',.5),({n,d})=>{
   const sd=6/Math.sqrt(n),z=d/sd,b=1/z**2,p=2*ekor(z),X=skalaX(490,510,14,14),f=x=>phi((x-500)/sd)/sd,Y=skalaY(1.12*f(500),146,24)
   const s=isi(daerah(f,500-d,500+d,X,Y),MUDA)+isi(daerah(f,490,500-d,X,Y,140),JINGGA)+isi(daerah(f,500+d,510,X,Y,140),JINGGA)+lekuk(garis(f,490,510,X,Y,200))+sumbu(X,146,[490,495,500,505,510])+[500-d,500+d].map(v=>ruas(X(v),24,X(v),146,'var(--rust)',PUTUS)).join('')+(d>=2?[500-d,500+d].map(v=>label(X(v),16,num(v,1))).join(''):label(X(500),16,`${num(500-d,1)} sampai ${num(500+d,1)}`))
-  return [svg(W,170,s,`Rata-rata ${n} botol punya simpangan baku ${num(sd,2)} ml. Batas Chebyshev ${num(100*b,2)}%, pendekatan Normal ${tulisP(p)}`)+hint('Rata-rata isi botol dalam ml. Tinggi puncaknya disamakan.')+metrics(['Simpangan baku',num(sd,2)+' ml',`6 ÷ √${n}`],['Batas Chebyshev',persenBatas(b)],['Pendekatan Normal',pct(p)]),`${num(d,1)} ml sama dengan ${num(z,2)} simpangan baku. ${b>=1?'Batas Chebyshev paling sedikit 100%, jadi tidak memberi kabar apa pun.':'Chebyshev berlaku apa pun bentuk distribusi isinya.'} Pendekatan Normal butuh botol yang cukup banyak.`]
+  return [svg(W,170,s,`Rata-rata ${n} botol punya simpangan baku ${num(sd,2)} ml. Batas Chebyshev ${num(100*b,2)}%, pendekatan Normal ${tulisP(p)}`)+hint('Rata-rata isi botol dalam ml. Tinggi puncaknya disamakan.')+metrics(['Simpangan baku',num(sd,2)+' ml',`6 ÷ √${n}`],['Batas Chebyshev',persenBatas(b)],['Pendekatan Normal',pct(p)]),`${num(d,1)} ml sama dengan ${num(z,2)} simpangan baku. ${b>=1?'Batas Chebyshev paling sedikit 100%, jadi tidak memberi informasi.':'Chebyshev berlaku apa pun bentuk distribusi isinya.'} Pendekatan Normal butuh botol yang cukup banyak.`]
 }])
 
 const TITIK=[['HGeom',52,22],['Bin',158,22],['Pois',264,22],['Beta',52,92],['Gamma',158,92],['NBin',264,92],['χ²',52,162],['Normal',158,162],['t',94,226],['Cauchy',222,226]]
@@ -480,7 +480,7 @@ define('petalimit','10.5',4,'Peta distribusi','Jalan mana yang baru di bab ini?'
 }])
 
 // ---------------------------------------------------------------- 10.6
-define('lingkaran','10.6',0,'Titik di persegi','Seberapa dekat perkiraan π?','Titiknya tersebar merata di persegi dengan sisi 2. Lingkarannya menyentuh keempat sisi. Geser banyak titiknya dan lihat perkiraannya.',[
+define('lingkaran','10.6',0,'Titik di persegi','Seberapa dekat perkiraan π?','Titiknya tersebar merata di persegi dengan sisi 2. Lingkarannya menyentuh keempat sisi. Geser banyak titiknya dan lihat perkiraannya. Simulasi ini memakai paling banyak 2.000 titik, sedangkan kode R dan Python di bawah memakai sejuta titik.',[
   [{n:100},'100 titik','Simpangan baku perkiraannya sekitar 0,16. Jadi wajar kalau meleset satu atau dua persepuluh dari π.','Tambah jadi 1.000 titik'],
   [{n:1000},'1.000 titik','Di sini 785 titik jatuh di dalam lingkaran, jadi perkiraannya 3,14. Dengan titik lain, perkiraannya bisa 3,09 atau 3,20.','Tambah jadi 2.000 titik'],
   [{n:2000},'2.000 titik','Simpangan bakunya turun menjadi sekitar 0,037. Perkiraan yang sudah dekat bisa sedikit menjauh lagi. Yang makin kecil adalah selisih yang biasa terjadi.']
@@ -496,7 +496,7 @@ define('lingkaran','10.6',0,'Titik di persegi','Seberapa dekat perkiraan π?','T
 })
 
 const BARIS=10000
-define('duabelas','10.6',4,'10.000 rata-rata','Apakah 12 data sudah cukup?','Setiap baris tabel berisi n angka acak. Komputer merata-ratakan setiap baris, jadi ada 10.000 rata-rata. Garis jingga adalah Normal dengan rata-rata dan varians yang sama.',[
+define('duabelas','10.6',4,'10.000 rata-rata','Apakah 12 data sudah cukup?','Tabelnya punya 10.000 baris, dan setiap baris berisi n angka acak. Setiap baris dirata-ratakan menjadi satu angka. Histogramnya dibuat dari 10.000 rata-rata itu. Garis jingga adalah Normal dengan rata-rata dan varians yang sama.',[
   [{d:0,n:12},'12 data Uniform','Bentuknya sudah sangat mirip lonceng, walaupun satu data Uniform sebarannya rata.','Ganti datanya jadi Eksponensial'],
   [{d:1,n:12},'12 data Eksponensial','Masih miring ke kanan. Kemencengannya menurut hitungan sekitar 0,58.','Tambah jadi 30 data'],
   [{d:1,n:30},'30 data Eksponensial','Kemencengannya turun menjadi sekitar 0,37. Bentuknya lebih dekat dengan Normal, tapi belum simetris.']

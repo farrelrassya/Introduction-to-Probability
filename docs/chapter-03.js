@@ -27,7 +27,7 @@ define('jumlah','3.2',0,'Jumlah dadu','Dari 36 kotak ke 11 batang','Pilih jumlah
   return [dice3((x,y)=>x+y,k)+hist(b.map(x=>x/36),{active:k-2,labels:seq(11,i=>i+2),title:'Peluang tiap jumlah'})+metrics(['Jumlah '+k,b[k-2]+' / 36'],['Peluang',pct(b[k-2]/36)]),`Ada ${b[k-2]} pasangan yang jumlahnya ${k}. Setiap pasangan punya peluang 1/36. Tinggi batang jingga adalah jumlah peluang pasangan itu.`]
 }])
 define('cekpmf','3.2',3,'Cek PMF','Apakah daftar peluang ini masuk akal?','Ubah peluang nilai tengah. Peluang di kedua ujung tetap 25%.',[
-  [{m:25},'Periksa jumlahnya','Tiga nilai diberi peluang 25% masing-masing. Sudahkah semua hasil mendapat bagian?','Naikkan ke 60%'],
+  [{m:25},'Periksa jumlahnya','Nilai 0, 1, dan 2 masing-masing diberi peluang 25%. Kalau tidak ada nilai lain, jumlah ketiganya harus 100%. Apakah sudah?','Naikkan ke 60%'],
   [{m:60},'Sekarang kelebihan','Tinggi setiap batang masih di bawah 100%. Coba jumlahkan ketiganya.','Coba 50%'],
   [{m:50},'Semua hasil terhitung','Bandingkan dengan jumlah gambar dari dua lemparan koin seimbang. Ada dua urutan untuk nilai 1.']
 ],()=>[range('m','Bobot di 1',0,100,25,'%',5),({m})=>[hist([.25,m/100,.25],{active:1,limit:1,title:'Bobot untuk 0, 1, dan 2'})+metric('Jumlah bobot',(50+m)+'%'),m===50?'Ketiganya tidak negatif dan jumlahnya 100%. Ini PMF yang sah.':`25% + ${m}% + 25% = ${m+50}%. ${m<50?'Masih kurang':'Kelebihan'} ${Math.abs(50-m)} poin persentase.`]])
@@ -52,7 +52,7 @@ define('wadah','3.4',0,'Wadah bola','Lihat isi wadah setelah satu bola keluar','
   return ['<div class="nodesV">'+seq(10,i=>{let k=i<6?'b':'span';return `<${k} class="${out&&i===(c===1?0:6)?'missingV':''}">${i<6?'P':'H'}</${k}>`}).join('')+'</div>'+hint('P = putih · H = hitam')+metrics(['Putih tersisa',w+' / '+n],['Peluang putih',pct(w/n)]),`${out?'Satu bola '+(c===1?'putih':'hitam')+' disimpan di luar.':c?'Bola sudah dikembalikan.':'Semua bola masih di dalam.'} Peluang putih pada pengambilan berikutnya ${w}/${n}.`]
 }])
 define('sampel','3.4',2,'Kelompok sampel','Berapa kelompok yang cocok?','Pilih isi populasi dan target jumlah benda yang ditandai. Setiap sampel berisi lima benda berbeda.',[
-  [{s:0,k:3},'Tiga putih, dua hitam','Banyak cara memilih dua warna dikalikan. Lalu bandingkan dengan semua kelompok lima bola.','Coba nol putih'],
+  [{s:0,k:3},'Tiga putih, dua hitam','Jumlah cara memilih 3 dari 6 bola putih dikalikan jumlah cara memilih 2 dari 4 bola hitam. Hasilnya dibagi jumlah seluruh kelompok lima bola.','Coba nol putih'],
   [{s:0,k:0},'Hitamnya tidak cukup','Nol putih berarti harus ada lima hitam. Kita hanya punya empat.','Ganti dengan kartu'],
   [{s:1,k:3},'Tiga as di tangan','Sekarang kelompok pertama berisi empat as. Kelompok kedua berisi 48 kartu lain.']
 ],()=>[pick('s','Populasi',['6 putih, 4 hitam','4 as, 48 lainnya'])+range('k','Target putih atau as',0,5,3),({s,k})=>{
@@ -101,14 +101,14 @@ define('langkah','3.7',0,'Posisi dan jarak','Satu perjalanan, dua cara mencatat'
 define('maksimum','3.7',4,'Nilai terbesar','Berapa peluang tiap nilai terbesar dari sepasang dadu?','Pilih nilai terbesar yang dicari. Setiap kotak adalah satu pasangan dadu. Isinya angka yang lebih besar, atau angka yang sama kalau kedua dadu sama.',[
   [{k:2},'Nilai terbesarnya 2','Lihat sudut kiri atas. Angka terbesar 2 muncul di (1, 2), (2, 1), dan (2, 2).','Cari nilai terbesar 5'],
   [{k:5},'Baris dan kolom bertemu','Ikuti deretan angka 5. Pojok tempat keduanya bertemu hanya dihitung sekali.','Naikkan ke 6'],
-  [{k:6},'Tepi luar','Apa yang sama dari semua kotak jingga? Setidaknya satu dadu menunjukkan 6.']
+  [{k:6},'Tepi luar','Di semua kotak jingga, setidaknya satu dadu menunjukkan 6.']
 ],()=>[range('k','Nilai terbesar',1,6,2),({k})=>[dice3(Math.max,k)+metrics(['Maksimum '+k,(2*k-1)+' / 36'],['Peluang',pct((2*k-1)/36)]),`Ada ${k*k} pasangan dengan kedua angka paling tinggi ${k}. Keluarkan ${(k-1)**2} pasangan yang keduanya lebih kecil. Tersisa ${2*k-1} pasangan.`]])
 define('bebas','3.8',0,'Dua dadu','Apa yang bisa kita tebak dari angka pertama?','Ubah hasil pertama atau sumber angka kedua. Grafik menunjukkan peluang untuk angka kedua setelah angka pertama diketahui.',[
   [{x:2,m:0},'Atas dan bawah','Dadu memperlihatkan 2. Jumlah sisi yang berlawanan selalu 7. Berapa angka di bawah?','Pakai dadu lain'],
   [{x:2,m:1},'Dua dadu terpisah','Keduanya seimbang dan dilempar secara bebas. Perhatikan enam batang yang sama tinggi.','Ganti angka pertama'],
   [{x:6,m:1},'Dadu pertama berubah','Meskipun dadu pertama menunjukkan 6, peluang tiap angka di dadu kedua tetap sama.']
 ],()=>[range('x','Angka pertama',1,6,2)+pick('m','Angka kedua',['Sisi bawah','Dadu lain']),({x,m})=>[hint('Angka pertama = '+x+' · '+(m?'Dadu lain':'Sisi bawah dadu yang sama'))+hist(seq(6,i=>m?1/6:Number(i===6-x)),{labels:[1,2,3,4,5,6],title:'Peluang angka kedua',limit:1})+metric('Nilai yang masih mungkin',m?'1 sampai 6':7-x),m?'Hasil pertama tidak mengubah peluang angka kedua. Tiap sisi tetap punya peluang 1/6.':`Angka di bawah pasti 7 − ${x} = ${7-x}. Sebelum tahu angka pertama, keenam nilai sama mungkin.`]])
-define('pasangan','3.8',4,'Dua koin','Apakah hasil kedua masih bebas?','Pilih informasi tentang kedua koin. Periksa peluang G di koin kedua sebelum dan sesudah kita tahu koin pertama G.',[
+define('pasangan','3.8',4,'Dua koin','Apakah kedua koin masih saling bebas setelah ada petunjuk?','Pilih informasi tentang kedua koin. Periksa peluang G di koin kedua sebelum dan sesudah kita tahu koin pertama G.',[
   [{z:0},'Tidak ada petunjuk','Di antara GG dan GA, berapa kali huruf kedua G? Bandingkan dengan keempat urutan.','Hasilnya sama'],
   [{z:1},'Kita tahu keduanya sama','Tinggal GG dan AA. Kalau koin pertama G, urutan mana yang tersisa?','Hasilnya berbeda'],
   [{z:2},'Sekarang harus berbeda','Cek lagi peluang G di koin kedua jika koin pertama G.']
@@ -125,7 +125,7 @@ define('fisher','3.9',0,'Dua kelas','Dari kelas mana empat siswa itu?','Total da
   return [grid(['Hasil','A','B','Total'],[['Benar',k,4-k,4],['Keliru',6-k,k,6],['Total',6,4,10]],0)+hist(v,{active:k,title:'Jumlah yang benar di A'})+metric('Peluang tepat '+k+' di A',pct(v[k])),`Kita bisa memilih ${k} siswa A dengan ${C(6,k)} cara dan ${4-k} siswa B dengan ${C(4,4-k)} cara. Ada ${C(6,k)*C(4,4-k)} daftar yang cocok dari 210.`]
 }])
 define('limit','3.9',2,'Perbesar wadah','Ambil lima bola dari wadah yang makin besar','Pilih ukuran wadah dan target bola putih. Proporsi putih selalu 60%.',[
-  [{n:10,k:3},'Sepuluh bola','Bandingkan peluang tepat tiga putih dengan dan tanpa pengembalian.','Perbesar 10 kali'],
+  [{n:10,k:3},'Sepuluh bola','Ambil lima bola. Bandingkan peluang tepat tiga putih kalau bola disimpan di luar dengan peluangnya kalau bola selalu dikembalikan.','Perbesar 10 kali'],
   [{n:100,k:3},'Seratus bola','Kita masih mengambil lima. Perubahan komposisi wadah sekarang lebih kecil.','Coba seribu'],
   [{n:1000,k:3},'Seribu bola','Kedua hasil mendekat. Masih ada selisih kecil karena lima bola tetap diambil.']
 ],()=>[choose('n','Isi wadah',[[10,'10'],[100,'100'],[1000,'1.000']],10)+range('k','Target putih',0,5,3),({n,k})=>{
@@ -149,7 +149,7 @@ define('fungsi','3.11',0,'PMF atau CDF','Satu angka, dua pertanyaan','Ubah batas
   const v=seq(6,i=>bin(5,.2,i)),a=c?seq(k+1,i=>i):[k],p=sum(a.map(i=>v[i]))
   return [hist(v,{active:a,title:'Banyak lemparan yang masuk'})+hint(`<code>${c?'p':'d'}binom(${k}, 5, 0.2)</code>`)+metric('Peluang',number(p,6),pct(p,4)),`Kita menghitung ${a.length} batang. ${c?'Semua jumlah dari 0 sampai '+k+' ikut dihitung.':'Hanya nilai '+k+' yang ikut dihitung.'}`]
 }])
-define('bobot','3.11',2,'Undian berbobot','Seberapa dekat frekuensi dengan peluang?','Undi lagi untuk membuat sampel baru. Setiap undian saling bebas.',[
+define('bobot','3.11',2,'Undian berbobot','Seberapa dekat frekuensi dengan peluang?','Undian ini memberi 0, 1, 5, atau 10 poin dengan peluang yang sudah ditentukan di kolom Model. Tombol “Undi lagi” membuat sampel baru. Bandingkan persentase di sampel dengan peluang di Model.',[
   [{n:10},'Sepuluh undian acak','Bandingkan kolom model dan hasil sampel. Nilai 1 punya peluang paling besar.','Undi 100 kali'],
   [{n:100},'Seratus undian baru','Setiap nilai boleh muncul berulang kali. Perhatikan seberapa sering nilai 10 muncul.','Undi 10.000 kali'],
   [{n:10000},'Sampel yang lebih besar','Frekuensi relatif biasanya makin dekat dengan peluangnya, meski tidak harus tepat sama.']

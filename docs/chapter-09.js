@@ -93,7 +93,7 @@ labs.kedai9=root=>{
 const menitKe=v=>num(v,1)+' menit'
 define('bus','9.1',0,'Menunggu bus','Kalau sudah menunggu, berapa rata-rata sisanya?','Geser lama waktu yang sudah lewat. Bagian abu-abu tidak mungkin lagi, karena busnya belum datang. Segitiga menunjukkan rata-rata waktu datang sejak kamu tiba di halte.',[
   [{s:10},'Sudah menunggu 10 menit','Busnya belum datang, jadi waktu datangnya ada di menit ke-10 sampai ke-30. Titik tengahnya menit ke-20, yaitu 10 menit lagi.','Kembali ke awal, baru tiba di halte'],
-  [{s:0},'Baru tiba di halte','Belum ada kabar apa pun. Semua waktu dari 0 sampai 30 menit masih mungkin, dan rata-ratanya 15 menit.','Coba sudah 24 menit'],
+  [{s:0},'Baru tiba di halte','Kamu baru tiba. Semua waktu dari 0 sampai 30 menit masih mungkin, dan rata-ratanya 15 menit.','Coba sudah 24 menit'],
   [{s:24},'Sudah menunggu 24 menit','Tinggal 6 menit yang mungkin. Rata-rata totalnya naik menjadi 27 menit, tapi sisanya tinggal 3 menit.']
 ],()=>[range('s','Sudah menunggu',0,29,10,' menit'),({s:w})=>{
   const X=skalaX(0,30,14,14),m=(w+30)/2
@@ -103,7 +103,7 @@ define('bus','9.1',0,'Menunggu bus','Kalau sudah menunggu, berapa rata-rata sisa
   return [svg(W,180,s,`Setelah ${w} menit tanpa bus, rata-rata waktu datang menit ke-${num(m,1)}`)+hint('Menit sejak kamu tiba di halte.')+metrics(['Rata-rata total sejak tiba',menitKe(m)],['Rata-rata sisa menunggu',menitKe(m-w)]),w?`Kemungkinan yang tersisa ada di menit ke-${w} sampai ke-30. Rata-rata totalnya (${w} + 30) ÷ 2 = ${num(m,1)} menit. Dari waktu itu ${w} menit sudah lewat, jadi sisanya rata-rata ${num(m-w,1)} menit.`:'Kamu baru tiba, jadi rata-rata total dan rata-rata sisanya sama, yaitu 15 menit.']
 }])
 
-define('saringhari','9.1',2,'60 hari menunggu','Hari mana saja yang ikut dihitung?','Satu titik adalah waktu menunggu di satu hari buatan. Geser batasnya. Hanya titik jingga, yaitu hari dengan waktu menunggu lebih lama dari batas, yang dirata-ratakan.',[
+define('saringhari','9.1',2,'60 hari menunggu','Hari mana saja yang ikut dihitung?','Satu titik adalah waktu menunggu di satu hari simulasi. Geser batasnya. Hanya titik jingga, yaitu hari dengan waktu menunggu lebih lama dari batas, yang dirata-ratakan.',[
   [{s:10},'Lebih dari 10 menit','Hari dengan waktu menunggu paling lama 10 menit tidak dihitung. Rata-rata dari hari yang tersisa dekat dengan 20 menit.','Hitung semua hari'],
   [{s:0},'Semua hari dihitung','Batasnya 0 menit, jadi tidak ada hari yang dibuang. Rata-ratanya dekat dengan 15 menit.','Naikkan batas jadi 27 menit'],
   [{s:27},'Lebih dari 27 menit','Hari yang tersisa tinggal sedikit. Kalau syaratnya jarang terjadi, rata-ratanya dihitung dari sedikit data saja.']
@@ -125,9 +125,9 @@ define('saringhari','9.1',2,'60 hari menunggu','Hari mana saja yang ikut dihitun
 
 const KECIL=[50,100,200,400],LIHAT=[0,50,100,200,400,800]
 define('amplop','9.1',5,'Dua amplop','Apakah isi amplopmu memberi petunjuk?','Di simulasi ini, amplop yang kecil berisi 50, 100, 200, atau 400 ribu dengan peluang yang sama. Amplop besar selalu dua kalinya. Pilih isi amplopmu. Kotak jingga adalah keadaan yang cocok dengan isi itu.',[
-  [{x:2},'Isinya 100 ribu','Ada dua keadaan yang cocok. Amplop lain bisa berisi 50 atau 200 ribu, dengan rata-rata 125 ribu. Di sini menukar memang menguntungkan secara rata-rata.','Lihat kalau isinya 800 ribu'],
+  [{x:2},'Isinya 100 ribu','Ada dua keadaan yang cocok. Amplop lain bisa berisi 50 atau 200 ribu, dengan rata-rata 125 ribu. Kalau isinya 100 ribu, menukar memang menguntungkan secara rata-rata.','Lihat kalau isinya 800 ribu'],
   [{x:5},'Isinya 800 ribu','Hanya satu keadaan yang cocok. Kamu pasti memegang amplop besar, dan menukar membuatmu rugi 400 ribu. Jadi peluang 50 banding 50 tidak berlaku untuk semua isi.','Tutup lagi amplopnya'],
-  [{x:0},'Belum dibuka','Semua delapan keadaan masih mungkin. Keuntungan di beberapa isi habis oleh kerugian besar di 800 ribu. Rata-rata keuntungan dari menukar 0.']
+  [{x:0},'Belum dibuka','Sekarang isi amplopmu tidak diketahui, jadi kedelapan keadaan masih mungkin. Untuk isi 50 sampai 400 ribu, menukar rata-rata untung. Untuk isi 800 ribu, menukar rugi 400 ribu. Kalau semuanya dirata-ratakan, keuntungannya 0.']
 ],()=>[pick('x','Isi amplopmu',['Belum dibuka','50 ribu','100 ribu','200 ribu','400 ribu','800 ribu'],2),({x})=>{
   const v=LIHAT[x],sel=KECIL.flatMap((k,i)=>[[i,0,k,2*k],[i,1,2*k,k]]),cocok=sel.filter(c=>!x||c[2]===v),lain=rerata(cocok.map(c=>c[3])),punya=rerata(cocok.map(c=>c[2]))
   const w=142,h=36,x0=14
@@ -142,14 +142,14 @@ const ribu=(v,d=1)=>num(v*1000,d)+' ribu'
 define('misteri','9.1',6,'Kotak misteri','Adakah harga yang membuatmu untung?','Geser harga yang kamu tawarkan. Batang hijau adalah nilai barang yang membuat tawaranmu diterima. Bandingkan rata-rata nilainya dengan harga yang kamu bayar.',[
   [{b:600},'Tawar 600 ribu','Tawaran diterima kalau nilai barangnya paling tinggi 900 ribu. Rata-rata nilainya 450 ribu, padahal kamu membayar 600 ribu.','Turunkan jadi 200 ribu'],
   [{b:200},'Tawar 200 ribu','Sekarang hanya barang sampai 300 ribu yang bisa kamu dapat. Rata-rata nilainya 150 ribu, masih lebih rendah dari harga yang dibayar.','Naikkan jadi 800 ribu'],
-  [{b:800},'Tawar 800 ribu','Tawaran pasti diterima, jadi kabar itu tidak mengubah apa pun. Rata-rata nilai barangnya 500 ribu, dan rata-rata ruginya 300 ribu.','Coba tawar 0'],
+  [{b:800},'Tawar 800 ribu','Tawaran ini diterima berapa pun nilai barangnya, jadi dugaanmu tentang nilainya tidak berubah. Rata-rata nilai barangnya 500 ribu, dan rata-rata ruginya 300 ribu.','Coba tawar 0'],
   [{b:0},'Tawar 0','Tawaran hanya diterima kalau nilai barangnya tepat 0, dan peluangnya 0. Rata-rata hasilnya 0, yang terbaik di antara semua harga.']
 ],()=>[range('b','Harga tawaran',0,1000,600,' ribu',50),({b:h})=>{
   const b=h/1000,c=Math.min(1,1.5*b),m=c/2,X=skalaX(0,1,16,16),e=untungSemua(b),Y=v=>140+(-v)/.5*72
   let s=teks(16,14,'Nilai barang yang tawarannya diterima','var(--deep)','start',TEBAL)+kotak(X(0),22,X(1)-X(0),18,ABU,'rx="3"')+kotak(X(0),22,X(c)-X(0),18,HIJAU,'rx="3"')+(b?segitiga(X(m),42)+label(X(m),64,`rata-rata ${num(1000*m)}`,'var(--deep)'):teks(X(0),64,'tidak ada yang diterima','var(--deep)','start'))
   s+=ruas(X(b),16,X(b),46,'var(--rust)','style="stroke-width:3"')+label(X(b),84,`kamu membayar ${num(h)}`)
   s+=teks(16,116,'Rata-rata untung untuk semua tawaran','var(--deep)','start',TEBAL)+ruas(X(0),Y(0),X(1),Y(0),'#879b98')+lekuk(garis(untungSemua,0,1,X,Y))+titik(X(b),Y(e),5.5,'var(--rust)','stroke="#fff" stroke-width="1.5"')+teks(X(1),Y(0)-5,'0','var(--quiet)','end')+[0,.5,1].map(v=>teks(X(v),234,num(1000*v),'var(--quiet)',v===0?'start':v===1?'end':'middle')).join('')
-  return [svg(W,240,s,`Tawaran ${h} ribu diterima dengan peluang ${tulisP(c)}. Rata-rata untung untuk semua tawaran ${ribu(e)}`)+hint('Sumbu datar dalam ribu rupiah. Kurva di bawah angka 0 berarti rugi.')+metrics(['Peluang diterima',pct(c,1)],['Rata-rata untung kalau diterima',b?ribu(m-b):'Tidak ada'],['Rata-rata untung semua tawaran',ribu(e)]),!b?'Kamu tidak membayar apa pun dan hampir pasti tidak mendapat apa pun.':c<1?`Tawaranmu diterima kalau nilai barangnya paling tinggi ${num(1000*c)} ribu. Rata-rata nilainya ${num(1000*m,1)} ribu, selalu tiga perempat dari harga yang kamu bayar.`:`Semua barang bisa kamu dapat, dengan rata-rata nilai 500 ribu. Harganya ${h} ribu, jadi kamu rata-rata rugi ${num(1000*(b-.5))} ribu.`]
+  return [svg(W,240,s,`Tawaran ${h} ribu diterima dengan peluang ${tulisP(c)}. Rata-rata untung untuk semua tawaran ${ribu(e)}`)+hint('Sumbu datar dalam ribu rupiah. Kurva di bawah angka 0 berarti rugi.')+metrics(['Peluang diterima',pct(c,1)],['Rata-rata untung kalau diterima',b?ribu(m-b):'Tidak ada'],['Rata-rata untung semua tawaran',ribu(e)]),!b?'Kamu tidak membayar apa pun dan hampir pasti tidak mendapat apa pun.':c<1?`Tawaranmu diterima kalau nilai barangnya paling tinggi ${num(1000*c)} ribu. Rata-rata nilainya ${num(1000*m,1)} ribu, yaitu tiga perempat dari harga yang kamu bayar. Perbandingan ini berlaku selama tawarannya masih bisa ditolak.`:`Semua barang bisa kamu dapat, dengan rata-rata nilai 500 ribu. Harganya ${h} ribu, jadi kamu rata-rata rugi ${num(1000*(b-.5))} ribu.`]
 }])
 
 // Coin patterns. State 0 is the start, 1 means the last toss helps, 2 means finished.
@@ -159,7 +159,7 @@ const ikuti=(koin,p)=>{
   return koin.map(k=>{if(q<2)q=q===0?+(k==='G'):k===POLA[p][1]?2:p?1:0;return q})
 }
 define('polakoin','9.1',8,'GG dan GA','Kenapa GG rata-rata lebih lama?','Pilih polanya, lalu geser batas lemparan yang boleh dibuka. Kalau polanya sudah lengkap sebelum batas itu, sisanya tetap tertutup. Lingkaran bawah menunjukkan kemajuanmu. Angka di bawahnya adalah rata-rata banyak lemparan lagi dari keadaan itu.',[
-  [{p:0,k:2},'Menunggu GG, sudah ada satu G','Lemparan terakhir G. Kalau berikutnya G, selesai. Kalau A, kemajuan ini hilang. Rata-ratanya masih 4 lemparan lagi.','Buka lemparan ke-3'],
+  [{p:0,k:2},'Menunggu GG, sudah ada satu G','Karena lemparan terakhir G, rata-rata masih perlu 4 lemparan lagi. Kalau berikutnya G, selesai. Kalau berikutnya A, kita kembali ke awal dan rata-rata perlu 6 lemparan lagi.','Buka lemparan ke-3'],
   [{p:0,k:3},'Muncul A, mulai lagi','G tadi tidak berguna lagi untuk pola GG. Rata-ratanya kembali menjadi 6 lemparan lagi.','Ganti polanya jadi GA'],
   [{p:1,k:3},'Untuk GA, tiga lemparan ini cukup','Deretan yang sama sudah memuat GA di lemparan ke-2 dan ke-3.','Lihat awal GA'],
   [{p:1,k:0},'Sebelum lemparan pertama','Untuk GA rata-ratanya 4 lemparan. Setelah ada G, kemajuannya tidak bisa hilang.']
@@ -187,7 +187,7 @@ const jalan=(r,maks=400)=>{
 define('jalanacak','9.1',9,'Jalan acak','Seberapa sering titik yang jauh dikunjungi?','Geser titik tujuannya, lalu jalankan satu perjalanan baru dari 0. Perjalanan selesai saat kembali ke 0. Titik jingga menandai kunjungan ke tujuan.',[
   [{b:2},'Tujuannya titik 2','Di contoh ini, titik 2 dikunjungi beberapa kali sebelum kembali ke 0. Peluang sampai di titik 2 adalah 25%.','Pindahkan tujuan ke titik 6'],
   [{b:6},'Tujuannya titik 6','Perjalanan yang sama tidak pernah sampai di titik 6. Peluang sampainya hanya sekitar 8,3%. Tapi kalau sampai, rata-rata ada 12 kunjungan.','Jalankan perjalanan lain'],
-  [{b:6,act:'ulang'},'Satu perjalanan lagi','Kebanyakan perjalanan kembali ke 0 sebelum sampai di titik 6. Sesekali ada yang sampai dan mengunjunginya berkali-kali. Rata-rata dari semua perjalanan tetap 1 kunjungan.']
+  [{b:6,act:'ulang'},'Satu perjalanan lagi','Kebanyakan perjalanan kembali ke 0 sebelum sampai di titik 6. Sesekali ada yang sampai dan mengunjunginya berkali-kali. Kalau semua perjalanan dihitung, termasuk yang tidak pernah sampai, rata-ratanya tetap 1 kunjungan.']
 ],()=>{
   const r0=acakan(95)
   let a=[0,1,2,1,2,3,2,3,4,3,2,1,2,1,0]
@@ -206,25 +206,25 @@ const cm=(v,d=1)=>num(v,d)+' cm'
 define('potongpita','9.2',0,'Potong pita','Apa yang berubah setelah potongan pertama terlihat?','Geser panjang bagian kiri setelah potongan pertama. Gambar atas berlaku sebelum pita dipotong. Gambar bawah berlaku setelah panjang itu diketahui. Kurva yang lebih tinggi berarti potongan kedua lebih sering jatuh di dekat titik itu.',[
   [{x:60},'Bagian kirinya 60 cm','Potongan kedua jatuh di mana saja dari 0 sampai 60 cm. Rata-rata bagian paling kiri sekarang 30 cm.','Coba kalau bagian kirinya 20 cm'],
   [{x:20},'Bagian kirinya 20 cm','Ruang untuk potongan kedua lebih sempit. Rata-ratanya turun menjadi 10 cm.','Coba 90 cm'],
-  [{x:90},'Bagian kirinya 90 cm','Rata-ratanya naik menjadi 45 cm. Angka 25 cm di gambar atas adalah rata-rata sebelum semua ini diketahui.']
+  [{x:90},'Bagian kirinya 90 cm','Rata-ratanya naik menjadi 45 cm. Angka 25 cm di gambar atas tidak berubah, karena dihitung sebelum pita dipotong.']
 ],()=>[range('x','Bagian kiri setelah potongan pertama',10,100,60,' cm',5),({x})=>{
   const X=skalaX(0,100,14,14),g=y=>-Math.log(Math.max(y,.3)/100)/100,Y1=skalaY(.06,80,24),Y2=skalaY(.11,186,118)
   let s=teks(14,14,'Sebelum pita dipotong','var(--deep)','start',TEBAL)+isi(daerah(g,.3,100,X,v=>Math.max(24,Y1(v))),MUDA)+lekuk(garis(g,.3,100,X,v=>Math.max(24,Y1(v))))+ruas(X(0),80,X(100),80,'#879b98')+segitiga(X(25),81)+teks(X(25)+9,94,'rata-rata 25','var(--deep)','start')
   s+=teks(14,112,`Setelah bagian kirinya ${x} cm`,'var(--deep)','start',TEBAL)+kotak(X(0),Y2(1/x),X(x)-X(0),186-Y2(1/x),'#fbe3d0',`stroke="${JINGGA}"`)+ruas(X(0),186,X(100),186,'#879b98')+segitiga(X(x/2),187,'var(--rust)')+label(X(x/2),207,'rata-rata '+num(x/2,1))
   s+=sumbu(X,216,[0,25,50,75,100])
-  return [svg(W,240,s,`Kalau bagian kiri ${x} cm, rata-rata bagian paling kiri ${cm(x/2)}`)+hint('Panjang bagian paling kiri setelah dua potongan (cm).')+metrics(['Sebelum pita dipotong','25 cm'],[`Setelah bagian kiri ${x} cm`,cm(x/2)]),`Kalau bagian kirinya ${x} cm, potongan kedua tersebar merata dari 0 sampai ${x} cm. Rata-ratanya ${x} ÷ 2 = ${num(x/2,1)} cm. Untuk setiap panjang ada satu rata-rata, yaitu separuhnya.`]
+  return [svg(W,240,s,`Kalau bagian kiri ${x} cm, rata-rata bagian paling kiri ${cm(x/2)}`)+hint('Panjang bagian paling kiri setelah dua potongan (cm).')+metrics(['Rata-rata sebelum dipotong','25 cm'],[`Rata-rata kalau bagian kiri ${x} cm`,cm(x/2)]),`Kalau bagian kirinya ${x} cm, potongan kedua tersebar merata dari 0 sampai ${x} cm. Rata-ratanya ${x} ÷ 2 = ${num(x/2,1)} cm. Untuk setiap panjang ada satu rata-rata, yaitu separuhnya.`]
 }])
 
-define('ratapita','9.2',3,'2.000 pita','Apa bedanya X/2 dengan Y?','Setiap putaran memotong satu pita dua kali. Pilih apa yang dicatat. X/2 dicatat setelah potongan pertama. Y dicatat setelah potongan kedua.',[
+define('ratapita','9.2',3,'2.000 pita','Apa bedanya X/2 dengan Y?','Setiap putaran memotong satu pita dua kali. Pilih apa yang dicatat. X/2 adalah tebakan untuk Y, dicatat setelah potongan pertama. Y adalah panjang yang sebenarnya, diukur setelah potongan kedua.',[
   [{v:0},'Catat X/2','Nilainya tersebar merata dari 0 sampai 50 cm, karena hanya mengikuti potongan pertama. Rata-ratanya sekitar 25 cm.','Catat Y'],
   [{v:1},'Catat Y','Rata-ratanya juga sekitar 25 cm, tapi sebarannya lebih lebar. Potongan kedua menambah ketidakpastian.']
 ],()=>{
   const ambil=r=>seq(2000,()=>{const x=100*r();return [x/2,x*r()]})
   let data=ambil(acakan(921))
-  return [pick('v','Yang dicatat',['X/2, rata-rata setelah potongan pertama','Y, panjang yang sebenarnya'])+button('ulang','Potong 2.000 pita lain'),({v},aksi)=>{
+  return [pick('v','Yang dicatat',['X/2, tebakan setelah potongan pertama','Y, panjang yang sebenarnya'])+button('ulang','Potong 2.000 pita lain'),({v},aksi)=>{
     if(aksi==='ulang')data=ambil(sembarang())
     const a=data.map(d=>d[v]),m=rerata(a),sd=Math.sqrt(rerata(a.map(x=>(x-m)**2))),h=seq(20,i=>a.filter(x=>Math.min(19,Math.floor(x/5))===i).length/a.length),X=skalaX(0,100,14,14),Y=skalaY(.24,140,14),s=h.map((p,i)=>kotak(X(5*i)+.8,Y(p),X(5)-X(0)-1.6,140-Y(p),v?JINGGA:HIJAU)).join('')+sumbu(X,140,[0,25,50,75,100])+segitiga(X(m),142)
-    return [svg(W,164,s,`Sebaran ${v?'Y':'X/2'} dari 2.000 pita, rata-rata ${cm(m)}`)+hint(`${v?'Panjang bagian paling kiri':'Separuh bagian kiri setelah potongan pertama'} (cm). Segitiga menunjukkan rata-ratanya.`)+metrics(['Rata-rata',cm(m),'menurut hitungan 25'],['Simpangan baku',cm(sd),`menurut hitungan ${v?'22':'14,4'}`]),v?'Y menerima ketidakpastian dari kedua potongan. Simpangan bakunya lebih besar daripada X/2.':'X/2 adalah E(Y | X). Nilainya berubah dari satu pita ke pita lain, jadi ia variabel acak dengan rata-rata dan simpangan bakunya sendiri.']
+    return [svg(W,164,s,`Sebaran ${v?'Y':'X/2'} dari 2.000 pita, rata-rata ${cm(m)}`)+hint(`${v?'Panjang bagian paling kiri':'Separuh bagian kiri setelah potongan pertama'} (cm). Segitiga menunjukkan rata-ratanya.`)+metrics(['Rata-rata',cm(m),'menurut hitungan 25'],['Simpangan baku',cm(sd),`menurut hitungan ${v?'22':'14,4'}`]),v?'Y bergantung pada kedua potongan, jadi simpangan bakunya lebih besar daripada simpangan baku X/2.':'X/2 adalah E(Y | X). Nilainya berubah dari satu pita ke pita lain, jadi ia variabel acak dengan rata-rata dan simpangan bakunya sendiri.']
   }]
 })
 
@@ -250,7 +250,7 @@ define('struk','9.3',0,'Satu struk','Kalau hanya totalnya yang diketahui, berapa
     if(aksi==='ulang')data=ambil(sembarang())
     const bagi=data.map(d=>{const q=d.slice(0,n),j=sum(q);return q.map(v=>v/j*t)}),X=skalaX(0,150,14,14),m=t/n,warna=[JINGGA,'#a9d3c3','#7fbfa9','#c6e0d6','#93c9b6']
     let s=bagi.slice(0,8).map((q,i)=>{let x=0;return q.map((v,j)=>{const k=kotak(X(x),12+16*i,X(x+v)-X(x),12,warna[j]);x+=v;return k}).join('')}).join('')+ruas(X(m),6,X(m),144,'var(--deep)',PUTUS)+sumbu(X,146,[0,50,100,150])
-    return [svg(W,170,s,`Delapan rincian dengan total ${t} ribu untuk ${n} orang. Rata-rata belanja Ana ${num(m,1)} ribu`)+hint('Delapan contoh rincian, dalam ribu rupiah. Warna lain untuk teman-teman Ana.')+metrics(['Rata-rata belanja Ana menurut rumus',num(m,1)+' ribu'],['Rata-rata di 1.000 rincian',num(rerata(bagi.map(q=>q[0])),1)+' ribu']),`Ana dan ${n-1} ${n>2?'temannya':'teman'} punya distribusi belanja yang sama. Jadi rata-ratanya ${t} ÷ ${n} = ${num(m,1)} ribu. Simulasi ini memakai belanja yang mengikuti Eksponensial.`]
+    return [svg(W,170,s,`Delapan rincian dengan total ${t} ribu untuk ${n} orang. Rata-rata belanja Ana ${num(m,1)} ribu`)+hint('Delapan contoh rincian, dalam ribu rupiah. Warna lain untuk teman-teman Ana.')+metrics(['Rata-rata belanja Ana menurut rumus',num(m,1)+' ribu'],['Rata-rata di 1.000 rincian',num(rerata(bagi.map(q=>q[0])),1)+' ribu']),`Belanja Ana dan ${n-1} ${n>2?'temannya':'teman'} saling bebas dan mengikuti distribusi yang sama. Jadi rata-ratanya ${t} ÷ ${n} = ${num(m,1)} ribu. Simulasi ini memakai belanja yang mengikuti Eksponensial.`]
   }]
 })
 
@@ -262,7 +262,7 @@ define('tanda','9.3',4,'Z atau Z²','Apa yang masih belum diketahui?','Pilih ang
   const X=skalaX(-3,3,14,14),Y=skalaY(.42,126,16),titikZ=t?(z?[-Math.abs(z),Math.abs(z)]:[0]):[z],q=z*z
   let s=isi(daerah(phi,-3,3,X,Y),MUDA)+lekuk(garis(phi,-3,3,X,Y))+sumbu(X,126,[-3,-2,-1,0,1,2,3])
   s+=titikZ.map(v=>ruas(X(v),126,X(v),Y(phi(v)),'var(--rust)','style="stroke-width:3"')+titik(X(v),Y(phi(v)),5.5,'var(--rust)')).join('')
-  return [svg(W,150,s,t?`Z kuadrat ${num(q)}. Nilai Z yang mungkin ${titikZ.map(v=>num(v,1)).join(' dan ')}`:`Z sudah diketahui, ${num(z,1)}`)+hint('Nilai Z. Kurvanya adalah PDF Normal baku.')+(t?metrics(['Yang terlihat, Z²',num(q)],['Perkiraan untuk Z','0']):metrics(['Yang terlihat, Z',num(z,1)],['Perkiraan untuk Z²',num(q)])),t?(z?`Tinggi kurva di ${num(Math.abs(z),1)} dan ${num(-Math.abs(z),1)} sama, jadi kedua nilai itu sama mungkin. Rata-ratanya 0.`:'Z² = 0 hanya punya satu kemungkinan, yaitu Z = 0.'):`Kalau Z = ${num(z,1)}, Z² pasti ${num(q)}. Perkiraannya selalu tepat.`]
+  return [svg(W,150,s,t?`Z kuadrat ${num(q)}. Nilai Z yang mungkin ${titikZ.map(v=>num(v,1)).join(' dan ')}`:`Z sudah diketahui, ${num(z,1)}`)+hint('Nilai Z. Kurvanya adalah PDF Normal baku.')+(t?metrics(['Yang terlihat, Z²',num(q)],['Perkiraan untuk Z','0']):metrics(['Yang terlihat, Z',num(z,1)],['Perkiraan untuk Z²',num(q)])),t?(z?`Kurva Normal baku simetris di sekitar 0. Jadi kalau cuma kuadratnya yang diketahui, ${num(Math.abs(z),1)} dan ${num(-Math.abs(z),1)} sama mungkin. Rata-ratanya 0.`:'Z² = 0 hanya punya satu kemungkinan, yaitu Z = 0.'):`Kalau Z = ${num(z,1)}, Z² pasti ${num(q)}. Perkiraannya selalu tepat.`]
 }])
 
 define('tigakelas','9.3',6,'Tiga kelas','Bagaimana rata-rata kelas digabungkan?','Geser banyak murid di setiap kelas. Lebar batang adalah banyak murid, dan tingginya rata-rata nilai kelas itu. Pilih apakah tingkat murid yang terpilih sudah diketahui.',[
@@ -292,7 +292,7 @@ define('sisatebakan','9.3',8,'Sisa tebakan','Masih adakah pola di sisanya?','Ada
   s+=t<2?ruas(X(.6),Y(t?a+b*.6:my),X(5.4),Y(t?a+b*5.4:my),'var(--deep)','style="stroke-width:2.6"'):JAM.map(x=>ruas(X(x-.36),Y(f(x)),X(x+.36),Y(f(x)),'var(--deep)','style="stroke-width:3.2"')).join('')
   s+=MURID.map(([x,y],i)=>titik(X(x+((i%4)-1.5)*.13),Y(y),4,'var(--green)','stroke="#fff"')).join('')+sumbu(X,150,JAM)
   const k=[korelasi(x=>x),korelasi(x=>x*x)]
-  return [svg(W,174,s,`Rata-rata galat kuadrat ${num(mse,1)}. Korelasi sisa dengan X ${num(k[0])}, dengan X kuadrat ${num(k[1])}`)+hint('Lama belajar (jam) ke kanan, nilai ke atas. Garis gelap adalah tebakan.')+metrics(['Rata-rata galat kuadrat',num(mse,1)],['Korelasi sisa dengan X',num(k[0])],['Korelasi sisa dengan X²',num(k[1])]),['Tebakan ini mengabaikan lama belajar. Korelasinya masih besar, jadi tebakannya masih bisa diperbaiki.','Garis lurus menghapus korelasi sisa dengan X. Korelasi dengan X² masih ada, jadi masih ada fungsi X yang bisa memperbaiki tebakannya.','Di setiap lama belajar, rata-rata sisanya 0. Jadi sisanya tidak berkorelasi dengan fungsi X apa pun.'][t]]
+  return [svg(W,174,s,`Rata-rata galat kuadrat ${num(mse,1)}. Korelasi sisa dengan X ${num(k[0])}, dengan X kuadrat ${num(k[1])}`)+hint('Lama belajar (jam) ke kanan, nilai ke atas. Garis gelap adalah tebakan.')+metrics(['Rata-rata galat kuadrat',num(mse,1)],['Korelasi sisa dengan X',num(k[0])],['Korelasi sisa dengan X²',num(k[1])]),['Tebakan ini mengabaikan lama belajar. Korelasinya masih besar, jadi tebakannya masih bisa diperbaiki.','Garis lurus menghapus korelasi sisa dengan X. Korelasi dengan X² masih ada, jadi masih ada fungsi X yang bisa memperbaiki tebakannya.','Di setiap lama belajar, rata-rata sisanya 0. Jadi kovarians sisa dengan fungsi X apa pun juga 0.'][t]]
 }])
 
 define('kemiringan','9.3',9,'Kemiringan garis','Apa yang menentukan kemiringannya?','Lama belajar rata-rata 5 jam dan nilai rata-rata 65. Geser kovarians dan varians lama belajar. Garisnya selalu melewati titik rata-rata itu.',[
@@ -308,9 +308,9 @@ define('kemiringan','9.3',9,'Kemiringan garis','Apa yang menentukan kemiringanny
 
 // ---------------------------------------------------------------- 9.4
 define('tebakhujan','9.4',0,'Satu tebakan','Angka mana yang galat kuadratnya paling kecil?','Di dua hari hujan ada 20 dan 40 pembeli. Geser satu tebakan untuk keduanya. Kurva menunjukkan rata-rata galat kuadrat untuk setiap tebakan.',[
-  [{t:25},'Tebakan 25','Galatnya 5 dan 15. Kuadratnya 25 dan 225, jadi rata-ratanya 125.','Ubah tebakannya jadi 30'],
-  [{t:30},'Tebakan 30','Galatnya sama-sama 10. Rata-rata galat kuadratnya 100, yang paling kecil.','Coba tebakan 44'],
-  [{t:44},'Tebakan 44','Galat untuk hari dengan 20 pembeli menjadi 24. Kuadratnya besar sekali, jadi rata-ratanya naik menjadi 296.']
+  [{t:25},'Tebakan 25','Besar kesalahannya 5 dan 15. Kuadratnya 25 dan 225, jadi rata-ratanya 125.','Ubah tebakannya jadi 30'],
+  [{t:30},'Tebakan 30','Besar kesalahannya sama-sama 10. Rata-rata galat kuadratnya 100, yang paling kecil.','Coba tebakan 44'],
+  [{t:44},'Tebakan 44','Besar kesalahannya 24 untuk hari dengan 20 pembeli dan 4 untuk hari dengan 40 pembeli. Kuadratnya 576 dan 16, jadi rata-ratanya naik menjadi 296.']
 ],()=>[range('t','Tebakan',10,50,25,' pembeli'),({t})=>{
   const X=skalaX(10,50,24,16),f=v=>(v-30)**2+100,m=f(t),Y=skalaY(520,164,58)
   let s=teks(14,14,'Selisih dari tebakan','var(--deep)','start',TEBAL)+ruas(X(20),27,X(t),27,JINGGA,'style="stroke-width:5"')+ruas(X(40),41,X(t),41,JINGGA,'style="stroke-width:5"')+titik(X(20),27,5.5,'var(--green)')+titik(X(40),41,5.5,'var(--green)')+ruas(X(t),20,X(t),164,'var(--rust)',PUTUS)
@@ -318,10 +318,10 @@ define('tebakhujan','9.4',0,'Satu tebakan','Angka mana yang galat kuadratnya pal
   return [svg(W,188,s,`Tebakan ${t}, rata-rata galat kuadrat ${num(m)}`)+hint('Titik hijau adalah hari dengan 20 dan 40 pembeli. Kurva hijau adalah rata-rata galat kuadrat.')+metrics(['Galat kuadrat hari pertama',num((t-20)**2)],['Galat kuadrat hari kedua',num((t-40)**2)],['Rata-ratanya',num(m)]),t===30?'Tebakan 30 adalah rata-rata dari 20 dan 40. Tidak ada tebakan lain dengan galat kuadrat yang lebih kecil.':`Tebakan ini berjarak ${Math.abs(t-30)} dari 30. Rata-rata galat kuadratnya 100 + ${Math.abs(t-30)}² = ${num(m)}.`]
 }])
 
-define('bidang','9.4',2,'Bidang cuaca','Di mana titik terdekatnya?','Bidang hijau berisi semua tebakan yang hanya melihat cuaca. Titik gelap adalah Y = (20, 40, 60). Geser kedua tebakan, lalu lihat jarak titik jingga ke Y. Garis di dalam bidang berisi tebakan yang sama untuk hujan dan cerah.',[
-  [{a:40,c:40},'Tebakan 40 untuk semua hari','Ini titik di garis konstanta yang paling dekat dengan Y. Tapi bidangnya masih punya titik yang lebih dekat.','Pakai 30 saat hujan dan 60 saat cerah'],
-  [{a:30,c:60},'Tebakan 30 dan 60','Sekarang titik jingga tepat di bawah Y, dan garisnya tegak lurus dengan bidang. Inilah proyeksi Y.','Coba 45 dan 70'],
-  [{a:45,c:70},'Tebakan 45 dan 70','Jaraknya lebih panjang. Tambahan galatnya sama dengan jarak kuadrat dari proyeksi.']
+define('bidang','9.4',2,'Bidang cuaca','Di mana titik terdekatnya?','Titik gelap adalah jumlah pembeli yang sebenarnya, Y = (20, 40, 60). Titik jingga adalah tebakanmu, dan selalu ada di bidang hijau karena hanya memakai cuaca. Garis di dalam bidang berisi tebakan yang sama untuk hujan dan cerah. Geser kedua tebakan sampai jarak dari titik jingga ke Y paling pendek.',[
+  [{a:40,c:40},'Tebakan 40 untuk semua hari','Tebakannya sama untuk hujan dan cerah, jadi titiknya ada di garis. Di antara semua titik di garis itu, titik ini paling dekat dengan Y. Tapi bidangnya masih punya titik yang lebih dekat.','Pakai 30 saat hujan dan 60 saat cerah'],
+  [{a:30,c:60},'Tebakan 30 dan 60','Titik jingga sekarang berimpit dengan titik hijau, titik di bidang yang paling dekat dengan Y. Garis dari Y ke titik ini tegak lurus dengan bidang. Titik ini disebut proyeksi Y.','Coba 45 dan 70'],
+  [{a:45,c:70},'Tebakan 45 dan 70','Jarak ke Y lebih panjang, dan rata-rata galat kuadratnya naik dari 66,7 menjadi 250. Tambahannya, 183,3, sama dengan kuadrat jarak tebakanmu dari proyeksi.']
 ],()=>[range('a','Tebakan saat hujan',15,45,40,'',5)+range('c','Tebakan saat cerah',40,80,40,'',5),({a,c})=>{
   // Coordinates inside the plane, measured from the projection (30, 30, 60). The third one is the height of Y above the plane.
   const kx=4.4,T=(s,t,h)=>[150+s*kx+t*1.9,142-t*2.1-h*6.2],q=(a-30)*Math.SQRT2,r=c-60,h=10*Math.SQRT2
@@ -330,13 +330,13 @@ define('bidang','9.4',2,'Bidang cuaca','Di mana titik terdekatnya?','Bidang hija
   let s=isi('M'+sudut.map(p=>p.map(P).join(' ')).join('L')+'Z','#e1f1ea','stroke="#9cc4b2"')+ruas(...k1,...k2,'#6f9f8c','style="stroke-width:2.4"')+titik(xe,ye,3.5,'#4d7a69')
   s+=ruas(x0,y0,xy,yy,'var(--green)',PUTUS)+jalur(`M${P(x0+9)} ${P(y0)}v-9h-9`,'fill="none" stroke="var(--green)" stroke-width="1.6"')+titik(x0,y0,4,'var(--green)')+(pas?'':ruas(x0,y0,xt,yt,'#8fb5a6',PUTUS))+ruas(xy,yy,xt,yt,'var(--rust)','style="stroke-width:2.6"')+titik(xt,yt,6,'var(--rust)','stroke="#fff" stroke-width="1.5"')+titik(xy,yy,6,'var(--deep)','stroke="#fff" stroke-width="1.5"')
   s+=teks(xy-11,yy+5,'Y','var(--deep)','end',TEBAL)
-  return [svg(W,200,s,`Tebakan ${a} saat hujan dan ${c} saat cerah. Rata-rata galat kuadrat ${num(mse,1)}`)+hint('Titik hijau adalah proyeksi Y. Garis jingga adalah jarak dari Y ke tebakanmu.')+metrics(['Rata-rata galat kuadrat',num(mse,1)],['Dari proyeksi','66,7'],['Tambahan karena meleset dari proyeksi',num(mse-200/3,1)]),pas?'Tebakanmu sama dengan proyeksi, yaitu rata-rata untuk setiap cuaca. Tambahannya 0.':`Tambahannya (2 × (${a} − 30)² + (${c} − 60)²) ÷ 3 = ${num(mse-200/3,1)}. Angka ini tidak pernah negatif.${a===c?' Tebakan ini ada di garis konstanta, karena kedua angkanya sama.':''}`]
+  return [svg(W,200,s,`Tebakan ${a} saat hujan dan ${c} saat cerah. Rata-rata galat kuadrat ${num(mse,1)}`)+hint('Titik hijau adalah proyeksi Y. Garis jingga adalah jarak dari Y ke tebakanmu.')+metrics(['Rata-rata galat kuadrat',num(mse,1)],['Paling kecil, di proyeksi','66,7'],['Tambahan karena meleset dari proyeksi',num(mse-200/3,1)]),pas?'Tebakanmu sama dengan proyeksi, yaitu rata-rata untuk setiap cuaca. Tambahannya 0.':`Tambahannya (2 × (${a} − 30)² + (${c} − 60)²) ÷ 3 = ${num(mse-200/3,1)}. Angka ini tidak pernah negatif.${a===c?' Tebakan ini ada di garis konstanta, karena kedua angkanya sama.':''}`]
 }])
 
 define('segitigavar','9.4',4,'Segitiga varians','Berapa varians yang dijelaskan oleh cuaca?','Geser pembeli di hari cerah dan selisih antara kedua hari hujan. Rata-rata hari hujan tetap 30. Panjang sisi segitiga adalah simpangan baku, jadi kuadratnya adalah varians.',[
-  [{w:60,d:20},'Cerah 60, hujan 20 dan 40','Sisi datar adalah bagian yang dijelaskan cuaca, dengan varians 200. Sisi tegak adalah sisanya, 66,7. Jumlahnya 266,7.','Samakan hari cerah dengan rata-rata hujan'],
-  [{w:30,d:20},'Cerah 30','Rata-rata hujan dan cerah sama. Cuaca tidak menjelaskan apa pun, jadi sisi datarnya hilang.','Samakan kedua hari hujan, cerah 60'],
-  [{w:60,d:0},'Kedua hari hujan sama','Sekarang cuaca menentukan banyak pembeli dengan tepat. Sisi tegaknya hilang.']
+  [{w:60,d:20},'Cerah 60, hujan 20 dan 40','Kuadrat sisi datar 200, yaitu bagian varians yang dijelaskan cuaca. Kuadrat sisi tegak 66,7, yaitu perbedaan di antara kedua hari hujan. Jumlahnya 266,7, varians Y.','Samakan hari cerah dengan rata-rata hujan'],
+  [{w:30,d:20},'Cerah 30','Jumlah pembeli di hari cerah sama dengan rata-rata di hari hujan, yaitu 30. Tahu cuacanya tidak mengubah tebakan, jadi sisi datarnya hilang.','Samakan kedua hari hujan, cerah 60'],
+  [{w:60,d:0},'Kedua hari hujan sama','Saat hujan selalu ada 30 pembeli, dan saat cerah 60. Kalau cuacanya diketahui, tebakannya selalu tepat, jadi sisi tegaknya hilang.']
 ],()=>[range('w','Pembeli di hari cerah',30,80,60,'',5)+range('d','Selisih kedua hari hujan',0,40,20,'',4),({w,d})=>{
   const antar=2/9*(w-30)**2,dalam=d*d/6,tot=antar+dalam,u=8.2,p=Math.sqrt(antar)*u,l=Math.sqrt(dalam)*u,x0=40,y0=158
   let s=isi(`M${x0} ${y0}h${P(p)}v${P(-l)}Z`,'#e1f1ea')
@@ -348,7 +348,7 @@ define('segitigavar','9.4',4,'Segitiga varians','Berapa varians yang dijelaskan 
 // ---------------------------------------------------------------- 9.5
 define('duakurir','9.5',0,'Dua kurir','Dari mana asal ketidakpastiannya?','Rata-rata waktu kurir A 10 menit. Geser selisih rata-rata kedua kurir dan simpangan baku setiap kurir. Kedua kurir sama mungkin mengantar pesananmu.',[
   [{d:20,s:0},'Waktu setiap kurir selalu sama','Kurir A selalu 10 menit dan kurir B selalu 30 menit. Semua varians berasal dari perbedaan kedua kurir, yaitu 100.','Hapus selisihnya, tapi waktunya berubah-ubah'],
-  [{d:0,s:4},'Rata-rata kedua kurir sama','Sekarang tahu siapa kurirnya tidak membantu. Semua varians ada di dalam setiap kurir, yaitu 16.','Gabungkan keduanya'],
+  [{d:0,s:4},'Rata-rata kedua kurir sama','Sekarang tahu siapa kurirnya tidak mengubah tebakanmu. Semua varians ada di dalam setiap kurir, yaitu 16.','Gabungkan keduanya'],
   [{d:20,s:4},'Dua sumber sekaligus','Variansnya 16 + 100 = 116. Merata-ratakan varians setiap kurir hanya memberi 16.']
 ],()=>[range('d','Kurir B lebih lama',0,30,20,' menit',2)+range('s','Simpangan baku setiap kurir',0,4,0,' menit'),({d,s:sb})=>{
   const a=10,b=10+d,m=(a+b)/2,dalam=sb*sb,antar=d*d/4,X=skalaX(0,50,14,14),f=c=>x=>phi((x-c)/sb)/sb/2,Y=sb?skalaY(Math.max(.115,d?0:f(a)(a)*2*1.1,f(a)(a)*1.1*(d<2*sb?1.9:1)),128,24):0
@@ -360,15 +360,15 @@ define('duakurir','9.5',0,'Dua kurir','Dari mana asal ketidakpastiannya?','Rata-
 }])
 
 const PASANGAN=(()=>{const r=acakan(954),z=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());return seq(260,()=>[z(),z()])})()
-define('tinggianak','9.5',3,'Ayah dan anak','Seberapa tinggi anak dari ayah yang sangat tinggi?','Satu titik adalah satu pasang ayah dan anak buatan. Semua angka dihitung dalam simpangan baku dari rata-rata. Geser korelasi dan tinggi ayah. Garis tegak jingga menunjukkan rentang satu simpangan baku untuk tinggi anak.',[
-  [{r:.5,z:2},'Ayah 2 simpangan baku di atas rata-rata','Dengan korelasi 0,5, anak dari ayah seperti ini rata-rata 1 simpangan baku di atas rata-rata. Titiknya ada di bawah garis putus-putus, yaitu garis kalau tinggi keduanya sama.','Naikkan korelasi jadi 0,9'],
+define('tinggianak','9.5',3,'Ayah dan anak','Seberapa tinggi anak dari ayah yang sangat tinggi?','Satu titik adalah satu pasang ayah dan anak di simulasi. Semua angka dihitung dalam simpangan baku dari rata-rata masing-masing. Geser korelasi dan tinggi ayah. Garis tegak jingga menunjukkan rentang satu simpangan baku untuk tinggi anak.',[
+  [{r:.5,z:2},'Ayah 2 simpangan baku di atas rata-rata','Dengan korelasi 0,5, anak dari ayah seperti ini rata-rata 1 simpangan baku di atas rata-rata. Titiknya ada di bawah garis putus-putus, yaitu garis kalau ayah dan anak sama jauhnya dari rata-rata masing-masing.','Naikkan korelasi jadi 0,9'],
   [{r:.9,z:2},'Korelasi 0,9','Tebakannya naik ke 1,8 dan rentangnya jauh lebih sempit. Tinggi ayah sekarang memberi petunjuk yang kuat.','Ubah korelasi jadi 0'],
   [{r:0,z:2},'Korelasi 0','Tinggi ayah tidak memberi petunjuk. Tebakannya 0, sama seperti sebelum tinggi ayah diketahui.']
 ],()=>[range('r','Korelasi',-.9,.9,.5,'',.1)+range('z','Tinggi ayah (simpangan baku)',-2.5,2.5,2,'',.5),({r,z})=>{
   const k=Math.sqrt(1-r*r),X=skalaX(-3.3,3.3,34,34),Y=v=>108-v*29,d=batas
   let s=ruas(X(-3),Y(-3),X(3),Y(3),'#9fb0ab',PUTUS)+PASANGAN.map(([a,b])=>[a,r*a+k*b]).filter(([a,b])=>Math.abs(a)<3.2&&Math.abs(b)<3.2).map(([a,b])=>titik(X(a),Y(b),2,'#7fb8a4','opacity=".75"')).join('')
   s+=ruas(X(-3.2),Y(-3.2*r),X(3.2),Y(3.2*r),'var(--green)','style="stroke-width:2.6"')+ruas(X(z),Y(d(r*z-k,-3.4,3.4)),X(z),Y(d(r*z+k,-3.4,3.4)),'var(--rust)','style="stroke-width:4"')+titik(X(z),Y(r*z),6,'var(--rust)','stroke="#fff" stroke-width="1.5"')+sumbu(X,210,[-3,-2,-1,0,1,2,3])+[-2,0,2].map(v=>teks(26,Y(v)+4.5,num(v),'var(--quiet)','end')).join('')
-  return [svg(W,234,s,`Korelasi ${num(r,1)}, tinggi ayah ${num(z,1)}. Rata-rata tinggi anak ${num(r*z)}`)+hint('Tinggi ayah ke kanan, tinggi anak ke atas. Garis hijau adalah rata-rata tinggi anak.')+metrics(['Rata-rata tinggi anak',num(r*z)],['Simpangan baku tinggi anak',num(k,3)]),`${num(r,1)} × ${z<0?`(${num(z,1)})`:num(z,1)} = ${num(r*z)}. ${Math.abs(r)<1e-9?'Kabar tentang ayah tidak mengubah tebakan, dan simpangan bakunya tetap 1.':`Simpangan bakunya turun dari 1 menjadi ${num(k,3)}. Nilai ini sama untuk semua tinggi ayah.`}`]
+  return [svg(W,234,s,`Korelasi ${num(r,1)}, tinggi ayah ${num(z,1)}. Rata-rata tinggi anak ${num(r*z)}`)+hint('Tinggi ayah ke kanan, tinggi anak ke atas. Garis hijau adalah rata-rata tinggi anak.')+metrics(['Rata-rata tinggi anak',num(r*z)],['Simpangan baku tinggi anak',num(k,3)]),`${num(r,1)} × ${z<0?`(${num(z,1)})`:num(z,1)} = ${num(r*z)}. ${Math.abs(r)<1e-9?'Tahu tinggi ayah tidak mengubah tebakan, dan simpangan bakunya tetap 1.':`Simpangan bakunya turun dari 1 menjadi ${num(k,3)}. Nilai ini sama untuk semua tinggi ayah.`}`]
 }])
 
 // Twelve fixed deviations with mean 0 and variance 1.
@@ -387,28 +387,28 @@ define('tigaumur','9.5',4,'Tiga kelompok umur','Berapa banyak yang dijelaskan ol
 }])
 
 // ---------------------------------------------------------------- 9.6
-define('omzet','9.6',0,'Omzet harian','Mana yang membuat omzet lebih berubah?','Rata-rata ada 50 pembeli, dan setiap orang rata-rata belanja 40 ribu. Geser kedua simpangan baku. Grafiknya berisi 2.000 hari buatan. Banyak pembeli dan total belanjanya diundi dengan pendekatan Normal, lalu banyak pembeli dibulatkan dan nilai negatif diganti 0. Kode di §9.8 memakai distribusi lain, jadi bentuk grafiknya bisa berbeda. Batang di bawah membagi varians omzet.',[
-  [{n:10,x:20},'Pembeli dan belanja sama-sama berubah','Simpangan bakunya sekitar 424 ribu. Bagian dari banyak pembeli jauh lebih besar.','Banyak pembeli selalu 50'],
-  [{n:0,x:20},'Selalu ada 50 pembeli','Yang tersisa hanya perbedaan belanja. Karena dijumlahkan untuk 50 orang, simpangan bakunya hanya sekitar 141 ribu.','Pembeli berubah lagi, belanja selalu 40 ribu'],
-  [{n:10,x:0},'Setiap orang belanja tepat 40 ribu','Banyak pembelinya kembali berubah dengan simpangan baku 10 orang. Simpangan baku omzetnya 400 ribu, dan semuanya berasal dari banyak pembeli.']
+define('omzet','9.6',0,'Omzet harian','Mana yang lebih berpengaruh pada sebaran omzet?','Rata-rata ada 50 pembeli sehari, dan setiap orang rata-rata belanja 40 ribu. Geser kedua simpangan baku, lalu lihat seberapa lebar grafiknya. Batang di bawah grafik membagi varians omzet menurut asalnya. Grafiknya berisi 2.000 hari simulasi. Jumlah pembeli dan total belanjanya diambil dari distribusi Normal sebagai pendekatan, lalu jumlah pembeli dibulatkan dan nilai negatif diganti 0. Kode di §9.8 memakai distribusi lain, jadi bentuk grafiknya bisa berbeda.',[
+  [{n:10,x:20},'Pembeli dan belanja sama-sama berubah','Simpangan baku omzetnya sekitar 424 ribu. Sekitar 89% variansnya datang dari jumlah pembeli yang berbeda setiap hari.','Jumlah pembeli selalu 50'],
+  [{n:0,x:20},'Selalu ada 50 pembeli','Jumlah pembelinya selalu sama, jadi omzet cuma berbeda karena belanja setiap orang berbeda. Variansnya 50 × 20² = 20.000, dan simpangan bakunya sekitar 141 ribu.','Jumlah pembeli berbeda lagi, belanja selalu 40 ribu'],
+  [{n:10,x:0},'Setiap orang belanja tepat 40 ribu','Jumlah pembelinya kembali berbeda setiap hari, dengan simpangan baku 10 orang. Setiap orang belanja tepat 40 ribu, jadi simpangan baku omzetnya 10 × 40 = 400 ribu.']
 ],()=>{
   const z=r=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r()),ambil=r=>seq(2000,()=>[z(r),z(r)])
   let data=ambil(acakan(961))
-  return [range('n','Simpangan baku banyak pembeli',0,14,10,' orang',2)+range('x','Simpangan baku belanja',0,40,20,' ribu',5)+button('ulang','Buat 2.000 hari lain'),({n,x},aksi)=>{
+  return [range('n','Simpangan baku jumlah pembeli',0,14,10,' orang',2)+range('x','Simpangan baku belanja per orang',0,40,20,' ribu',5)+button('ulang','Buat 2.000 hari lain'),({n,x},aksi)=>{
     if(aksi==='ulang')data=ambil(sembarang())
     const A=x*x*50,B=1600*n*n,sd=Math.sqrt(A+B),o=data.map(([a,b])=>{const k=Math.max(0,Math.round(50+n*a));return Math.max(0,40*k+x*Math.sqrt(k)*b)}),X=skalaX(0,4,16,16),h=seq(40,i=>o.filter(v=>Math.min(39,Math.floor(v/100))===i).length/2000),Y=skalaY(Math.max(.1,...h)*1.08,112,12)
     let s=h.map((p,i)=>kotak(X(i/10)+.6,Y(p),X(.1)-X(0)-1.2,112-Y(p),HIJAU)).join('')+sumbu(X,112,[0,1,2,3,4])
     const w=A+B?284*A/(A+B):0
     s+=kotak(16,144,284,14,ABU)+(A+B?kotak(16,144,w,14,'#7fb8a4')+kotak(16+w,144,284-w,14,JINGGA):'')
-    return [svg(W,164,s,`Simpangan baku omzet ${num(sd)} ribu`)+hint('Omzet harian (juta rupiah). Omzet mulai dari 3,9 juta digabung di batang terakhir. Di batang bawah, hijau dari perbedaan belanja dan jingga dari banyak pembeli.')+metrics(['Rata-rata omzet','2 juta','menurut hitungan'],['Simpangan baku omzet',num(sd)+' ribu','menurut hitungan'],['Simpangan baku di 2.000 hari',num(Math.sqrt(rerata(o.map(v=>(v-rerata(o))**2))))+' ribu']),A+B?`Belanja yang berbeda menyumbang ${pct(A/(A+B),0)} varians, dan banyak pembeli menyumbang ${pct(B/(A+B),0)}.`:'Banyak pembeli dan belanjanya selalu sama. Omzetnya selalu tepat 2 juta.']
+    return [svg(W,164,s,`Simpangan baku omzet ${num(sd)} ribu`)+hint('Omzet harian (juta rupiah). Omzet mulai dari 3,9 juta digabung di batang terakhir. Di batang bawah, hijau dari perbedaan belanja per orang dan jingga dari perbedaan jumlah pembeli.')+metrics(['Rata-rata omzet','2 juta','menurut hitungan'],['Simpangan baku omzet',num(sd)+' ribu','menurut hitungan'],['Simpangan baku di 2.000 hari',num(Math.sqrt(rerata(o.map(v=>(v-rerata(o))**2))))+' ribu']),A+B?`Perbedaan belanja per orang menyumbang ${pct(A/(A+B),0)} varians, dan perbedaan jumlah pembeli menyumbang ${pct(B/(A+B),0)}.`:'Jumlah pembeli dan belanja per orang selalu sama, jadi omzetnya selalu tepat 2 juta.']
   }]
 })
 
-define('kotaacak','9.6',2,'Kota acak','Apa akibatnya kalau kotanya juga dipilih acak?','Pilih apakah kotanya dipilih acak atau semua kota punya bagian sakit 50%. Geser banyak orang yang diperiksa. Rata-rata kedua pilihan sama, tapi sebarannya berbeda.',[
+define('kotaacak','9.6',2,'Kota acak','Apa akibatnya kalau kotanya juga dipilih acak?','Pilih apakah kotanya dipilih acak atau di semua kota 50% penduduknya sakit. Geser banyak orang yang diperiksa. Rata-rata kedua pilihan sama, tapi sebarannya berbeda.',[
   [{m:0,n:10},'Semua kota 50%','Banyak orang sakit biasanya di sekitar 5. Variansnya hanya 2,5.','Pilih kota secara acak'],
   [{m:1,n:10},'Kota dipilih acak','Sekarang semua hasil dari 0 sampai 10 sama mungkin. Rata-ratanya tetap 5, tapi variansnya 10.','Periksa 20 orang'],
-  [{m:1,n:20},'Periksa 20 orang','Bagian varians karena kotanya acak tumbuh dengan n². Memeriksa lebih banyak orang di satu kota tidak menghapus ketidakpastian tentang kotanya.']
-],()=>[pick('m','Bagian penduduk yang sakit',['50% di semua kota','Berbeda, kota dipilih acak'])+range('n','Orang yang diperiksa',5,20,10,' orang',5),({m,n})=>{
+  [{m:1,n:20},'Periksa 20 orang','Sebagian besar varians, 33,33 dari 36,67, datang dari pemilihan kota. Menambah orang dari satu kota membuat proporsi di kota itu diperkirakan lebih teliti, tapi tidak memberi petunjuk tentang kota lain.']
+],()=>[pick('m','Penduduk yang sakit',['50% di semua kota','Berbeda, kota dipilih acak'])+range('n','Orang yang diperiksa',5,20,10,' orang',5),({m,n})=>{
   const a=seq(n+1,k=>m?1/(n+1):bin(n,.5,k)),dalam=m?n/6:n/4,antar=m?n*n/12:0,l=288/(n+1),Y=skalaY(.34,122,12)
   let s=a.map((p,k)=>batang(14+l*(k+.5),122,Y(p),l*.72,m?JINGGA:HIJAU,'rx="2"')+(k%(n>10?5:n>5?2:1)?'':teks(14+l*(k+.5),141,k))).join('')+ruas(14,122,302,122,'#879b98')+segitiga(14+l*(n/2+.5),144)
   return [svg(W,154,s,`Banyak orang sakit dari ${n} orang. Varians ${num(dalam+antar,1)}`)+hint('Banyak orang sakit di dalam sampel. Segitiga menunjukkan rata-ratanya.')+metrics(['Dari orang yang terpilih',num(dalam)],['Dari kota yang terpilih',num(antar)],['Varians total',num(dalam+antar)]),m?`Setiap hasil dari 0 sampai ${n} punya peluang 1/${n+1}. Rata-ratanya ${num(n/2,1)}.`:`Hanya orangnya yang dipilih acak, jadi banyak orang sakit mengikuti Bin(${n}, 0,5). Rata-ratanya ${num(n/2,1)}.`]
@@ -427,7 +427,7 @@ define('buspasti','9.6',3,'Laju yang belum pasti','Apa bedanya menduga laju dan 
 }])
 
 // ---------------------------------------------------------------- 9.7
-define('cuaca','9.7',0,'Kabar cuaca','Bagaimana kabar cuaca mengubah perkiraan?','Geser peluang hujan, lalu pilih apa yang sudah kamu ketahui. Saat hujan, rata-ratanya 20 pembeli dengan simpangan baku 4. Saat cerah, rata-ratanya 45 dengan simpangan baku 6. Bentuk kurvanya hanya ilustrasi, karena rata-rata dan varians saja tidak menentukan bentuk distribusinya.',[
+define('cuaca','9.7',0,'Cuaca besok','Bagaimana cuaca yang sudah diketahui mengubah perkiraan?','Geser peluang hujan, lalu pilih apa yang sudah kamu ketahui. Saat hujan, rata-ratanya 20 pembeli dengan simpangan baku 4. Saat cerah, rata-ratanya 45 dengan simpangan baku 6. Bentuk kurvanya hanya ilustrasi, karena rata-rata dan varians saja tidak menentukan bentuk distribusinya.',[
   [{k:0,p:40},'Cuaca belum diketahui','Perkiraannya 35 pembeli, dengan varians 178. Ada dua bukit, karena besok bisa hujan atau cerah.','Ternyata hujan'],
   [{k:1,p:40},'Besok pasti hujan','Hanya bukit kiri yang tersisa. Perkiraannya 20 pembeli, dan variansnya tinggal 16.','Cuaca belum diketahui, peluang hujan 80%'],
   [{k:0,p:80},'Peluang hujan 80%','Bukit kiri lebih tinggi, dan rata-ratanya turun menjadi 25. Rata-rata saat hujan tetap 20. Yang berubah hanya bobotnya.']
@@ -448,7 +448,7 @@ const KAITAN=[
 ]
 define('petaistilah','9.7',4,'Peta istilah','Bagaimana semua istilah ini tersambung?','Pilih satu hubungan. Garis jingga menunjukkan langkahnya. Kotak bergaris putus-putus berisi variabel acak, dan kotak bergaris penuh berisi angka atau syarat.',[
   [{h:1},'Dari angka ke variabel acak','Rumusnya sama, tapi X belum diketahui. Karena itu hasilnya masih acak.','Lihat hukum Adam'],
-  [{h:2},'Hukum Adam','Merata-ratakan E(Y | X) menghapus ketidakpastian tentang X. Yang tersisa adalah satu angka, E(Y).','Lihat bagian antarkelompok'],
+  [{h:2},'Hukum Adam','E(Y | X) masih bergantung pada X. Setelah dirata-ratakan untuk semua nilai X, hasilnya satu angka, E(Y).','Lihat bagian antarkelompok'],
   [{h:5},'Variasi antarkelompok','Varians dari E(Y | X) hanya satu bagian. Tambahkan variasi di dalam kelompok untuk mendapat Var(Y).']
 ],()=>[pick('h','Hubungan',KAITAN.map(r=>r[2]),1),({h})=>{
   const [a,b,nama,jenis,isiTeks]=KAITAN[h]
@@ -458,10 +458,10 @@ define('petaistilah','9.7',4,'Peta istilah','Bagaimana semua istilah ini tersamb
 }])
 
 // ---------------------------------------------------------------- 9.8
-define('ulangtawar','9.8',0,'10.000 tawaran','Apakah pembaginya tawaran yang diterima atau semua tawaran?','Setiap putaran memakai nilai barang yang baru. Geser harganya, lalu bandingkan kedua rata-rata. Bagian hijau adalah barang yang tawarannya diterima.',[
-  [{b:600},'Tawar 600 ribu','Sekitar 9.000 tawaran diterima. Rata-rata ruginya sekitar 150 ribu per tawaran yang diterima, dan sekitar 135 ribu kalau semua tawaran dihitung.','Turunkan jadi 200 ribu'],
+define('ulangtawar','9.8',0,'10.000 tawaran','Apakah pembaginya tawaran yang diterima atau semua tawaran?','Simulasi di halaman ini memakai 10.000 tawaran, sedangkan kode R dan Python memakai 100.000. Setiap tawaran memakai nilai barang yang baru. Geser harganya, lalu bandingkan kedua rata-rata. Bagian hijau adalah barang yang tawarannya diterima.',[
+  [{b:600},'Tawar 600 ribu','Sekitar 9.000 dari 10.000 tawaran diterima. Rata-rata ruginya sekitar 150 ribu per tawaran yang diterima, dan sekitar 135 ribu kalau semua tawaran dihitung.','Turunkan jadi 200 ribu'],
   [{b:200},'Tawar 200 ribu','Hanya sekitar 3.000 tawaran diterima. Kedua rata-ratanya sekarang jauh berbeda, karena pembaginya jauh berbeda.','Coba tawar 0'],
-  [{b:0},'Tawar 0','Tidak ada tawaran yang diterima, jadi rata-rata pertama tidak bisa dihitung. Rata-rata untuk semua tawaran 0.']
+  [{b:0},'Tawar 0','Tidak ada tawaran yang diterima, jadi rata-rata pertama tidak bisa dihitung. Rata-rata untuk semua tawaran tetap bisa dihitung, dan hasilnya 0.']
 ],()=>{
   const ambil=r=>seq(10000,()=>r())
   let data=ambil(acakan(981))
@@ -469,13 +469,13 @@ define('ulangtawar','9.8',0,'10.000 tawaran','Apakah pembaginya tawaran yang dit
     if(aksi==='ulang')data=ambil(sembarang())
     const b=h/1000,ya=data.filter(v=>b>=v*2/3),n=ya.length,u=sum(ya.map(v=>v-b)),X=skalaX(0,1,16,16),Y=skalaY(620,122,14),semua=seq(20,i=>data.filter(v=>Math.min(19,Math.floor(v*20))===i).length),lolos=seq(20,i=>ya.filter(v=>Math.min(19,Math.floor(v*20))===i).length)
     let s=semua.map((m,i)=>kotak(X(i/20)+.7,Y(m),X(.05)-X(0)-1.4,122-Y(m),ABU)+kotak(X(i/20)+.7,Y(lolos[i]),X(.05)-X(0)-1.4,122-Y(lolos[i]),HIJAU)).join('')+sumbu(X,122,[0,.25,.5,.75,1],v=>num(1000*v))+segitiga(X(b),144,'var(--rust)')
-    return [svg(W,154,s,`${num(n)} dari 10.000 tawaran diterima`)+hint('Nilai barang (ribu rupiah). Segitiga jingga adalah harga yang ditawarkan.')+metrics(['Tawaran diterima',num(n),'dari 10.000'],['Rata-rata untung yang diterima',n?ribu(u/n):'Tidak ada',b?`hitungan ${ribu(Math.min(1,1.5*b)/2-b)}`:''],['Rata-rata untung semua tawaran',ribu(u/10000),`hitungan ${ribu(untungSemua(b))}`]),n?`Total untungnya sama di kedua rata-rata. Yang pertama dibagi ${num(n)}, dan yang kedua dibagi 10.000.`:'Kalau tidak ada yang diterima, pembagi untuk rata-rata pertama adalah 0.']
+    return [svg(W,154,s,`${num(n)} dari 10.000 tawaran diterima`)+hint('Nilai barang (ribu rupiah). Segitiga jingga adalah harga yang ditawarkan.')+metrics(['Tawaran diterima',num(n),'dari 10.000'],['Rata-rata untung yang diterima',n?ribu(u/n):'Tidak ada',b?`hitungan ${ribu(Math.min(1,1.5*b)/2-b)}`:''],['Rata-rata untung semua tawaran',ribu(u/10000),`hitungan ${ribu(untungSemua(b))}`]),n?`Total untungnya sama di kedua rata-rata. Yang pertama dibagi ${num(n)}, dan yang kedua dibagi 10.000.`:'Kalau tidak ada yang diterima, pembagi untuk rata-rata pertama adalah 0 dan rata-ratanya tidak terdefinisi. Kalau semua tawaran dihitung, rata-ratanya 0.']
   }]
 })
 
 define('ulangpola','9.8',2,'10.000 deretan','Seberapa lama pola yang ditunggu muncul?','Setiap putaran melempar koin sampai polanya lengkap. Tidak ada putaran yang dibuang. Batang menunjukkan di lemparan ke berapa pola itu lengkap.',[
   [{p:0},'Menunggu GG','Paling sering selesai di lemparan ke-2. Tapi ada juga yang lama sekali, jadi rata-ratanya sekitar 6.','Menunggu GA'],
-  [{p:1},'Menunggu GA','Rata-ratanya sekitar 4. Peluang selesai tepat di lemparan ke-2 sama dengan GG, tapi GA jarang ditunggu sangat lama.']
+  [{p:1},'Menunggu GA','Rata-ratanya sekitar 4. Peluang selesai tepat di lemparan ke-2 sama dengan GG, tapi putaran yang sangat lama lebih jarang terjadi.']
 ],()=>{
   const ambil=r=>POLA.map((_,p)=>seq(10000,()=>{let q=0,w=0;while(q<2){const g=r()<.5;q=q===0?+g:g===(p===0)?2:p?1:0;w++}return w}))
   let data=ambil(acakan(982))
@@ -498,7 +498,7 @@ define('titikgaris','9.8',3,'Garis dari data','Seberapa dekat garisnya dengan ni
     if(aksi==='ulang')data=ambil(sembarang())
     const d=data.map(([x,e])=>[x,3+5*x+g*e]),mx=rerata(d.map(q=>q[0])),my=rerata(d.map(q=>q[1])),b=sum(d.map(([x,y])=>(x-mx)*(y-my)))/sum(d.map(([x])=>(x-mx)**2)),a=my-b*mx,X=skalaX(-3.4,3.4,34,12),Y=v=>90-(v-3)*3.05,pas=v=>batas(v,-24,30)
     let s=[-20,0,20].map(v=>ruas(34,Y(v),W-12,Y(v),'#e3eae7')+teks(30,Y(v)+4.5,num(v),'var(--quiet)','end')).join('')+d.map(([x,y])=>titik(X(batas(x,-3.4,3.4)),Y(pas(y)),2.8,'#7fb8a4')).join('')+ruas(X(-3.2),Y(3-16),X(3.2),Y(3+16),'#6d7f7b',PUTUS)+ruas(X(-3.2),Y(a-3.2*b),X(3.2),Y(a+3.2*b),'var(--green)','style="stroke-width:2.6"')+sumbu(X,176,[-3,-2,-1,0,1,2,3])
-    return [svg(W,200,s,`Garis dari data, titik potong ${num(a)} dan kemiringan ${num(b)}`)+hint('x ke kanan, y ke atas.')+metrics(['Kemiringan dari data',num(b),'nilai asli 5'],['Titik potong dari data',num(a),'nilai asli 3']),g?`Kemiringannya meleset ${num(Math.abs(b-5))} dari 5. Dengan 100 titik lain, hasilnya akan sedikit berbeda.`:'Tanpa galat, 100 titik ini tepat membentuk satu garis.']
+    return [svg(W,200,s,`Garis dari data, titik potong ${num(a)} dan kemiringan ${num(b)}`)+hint('x ke kanan, y ke atas.')+metrics(['Kemiringan dari data',num(b),'nilai asli 5'],['Titik potong dari data',num(a),'nilai asli 3']),g?`Kemiringannya meleset ${num(Math.abs(b-5))} dari 5. Dengan 100 titik lain, hasilnya bisa berbeda.`:'Tanpa galat, 100 titik ini tepat membentuk satu garis.']
   }]
 })
 }

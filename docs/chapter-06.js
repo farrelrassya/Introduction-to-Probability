@@ -96,8 +96,8 @@ labs.gaji6=root=>{
 
 // ---------------------------------------------------------------- 6.1
 const GAJI=[3,4,4,5,9]
-define('tebakan','6.1',0,'Tebak gaji','Seberapa jauh tebakanmu meleset?','Geser tebakan dan pilih cara menghitung melesetnya. Yang dihitung gaji kelima pegawai, termasuk manajer. Garis jingga adalah selisih setiap gaji dari tebakanmu. Kurva di bawah menunjukkan rata-ratanya untuk setiap tebakan.',[
-  [{c:4,u:0},'Mulai dari 4 juta','Tebakannya 4 juta. Kuadratkan selisih kelima gaji dari angka itu, lalu hitung rata-ratanya. Gaji manajer meleset 5 juta, jadi kuadratnya 25.','Geser ke 5 juta'],
+define('tebakan','6.1',0,'Tebak gaji','Seberapa jauh tebakanmu meleset?','Geser tebakanmu, lalu pilih cara menghitung selisihnya. Kelima gaji ikut dihitung, termasuk gaji manajer. Garis jingga menunjukkan selisih setiap gaji dari tebakanmu. Kurva di bawah menunjukkan rata-rata hasilnya untuk setiap tebakan.',[
+  [{c:4,u:0},'Mulai dari 4 juta','Tebakannya 4 juta. Kuadratkan selisih kelima gaji dari angka itu, lalu hitung rata-ratanya. Tebakan itu meleset 5 juta dari gaji manajer, jadi kuadratnya 25.','Geser ke 5 juta'],
   [{c:5,u:0},'Titik paling rendah','Di 5 juta, rata-rata kuadratnya turun dari 5,4 menjadi 4,4. Tidak ada tebakan lain yang memberi rata-rata kuadrat selisih lebih kecil.','Hitung jaraknya saja'],
   [{c:5,u:1},'Sekarang tanpa kuadrat','Jarak setiap gaji dari 5 juta adalah 2, 1, 1, 0, dan 4. Rata-ratanya 1,6 juta.','Kembali ke 4 juta'],
   [{c:4,u:1},'Median memberi jarak paling kecil','Dengan tebakan 4 juta, rata-rata jaraknya turun menjadi 1,4 juta. Tidak ada tebakan lain yang memberi rata-rata jarak lebih kecil.']
@@ -117,7 +117,7 @@ const TENGAH=[
   {nama:'Gaji kafe',nilai:[3,4,5,9],p:[1,2,1,1],n:5,satuan:' juta',apa:'pegawai',arti:'bergaji',ok:m=>m===4},
   {nama:'Satu dadu',nilai:[1,2,3,4,5,6],p:[1,1,1,1,1,1],n:6,satuan:'',apa:'sisi dadu',arti:'berangka',ok:m=>m>=3&&m<=4}
 ]
-define('tengah','6.1',2,'Uji median','Di mana saja mediannya?','Pilih data dan geser garisnya. Hijau menandai nilai di garis itu atau lebih kecil. Jingga menandai nilai di garis itu atau lebih besar. Kalau keduanya mencapai 50%, letak garis itu adalah median.',[
+define('tengah','6.1',2,'Uji median','Di mana saja mediannya?','Pilih data dan geser garisnya. Hijau menandai nilai di garis itu atau lebih kecil. Jingga menandai nilai di garis itu atau lebih besar. Nilai yang tepat di garis masuk ke kedua kelompok. Kalau kedua kelompok masing-masing minimal 50%, letak garis itu adalah median.',[
   [{d:0,m:4},'Empat juta lolos','Tiga pegawai bergaji 4 juta atau kurang. Empat pegawai bergaji 4 juta atau lebih. Keduanya lebih dari separuh.','Geser ke 5 juta'],
   [{d:0,m:5},'Lima juta gagal','Hanya dua dari lima pegawai yang bergaji 5 juta atau lebih. Jadi 5 juta bukan median.','Ganti ke dadu'],
   [{d:1,m:3.5},'Di antara 3 dan 4','Tiga sisi dadu berangka 3,5 atau kurang, yaitu 1, 2, dan 3. Tiga sisi lainnya berangka 3,5 atau lebih. Keduanya tepat separuh.','Geser ke 4'],
@@ -129,7 +129,7 @@ define('tengah','6.1',2,'Uji median','Di mana saja mediannya?','Pilih data dan g
   s+=sumbu(X,92,[0,2,4,6,8,10])+label(X(m),13,num(m)+t.satuan,'var(--deep)')
   s+=ruas(X(0),126,X(m),126,HIJAU,'style="stroke-width:5"')+ruas(X(m),134,X(10),134,JINGGA,'style="stroke-width:5"')
   const a=kiri>=t.n/2,b=kanan>=t.n/2,v=num(m)+t.satuan
-  return [svg(W,142,s,`${t.nama}. ${kiri} dari ${t.n} bernilai ${v} atau kurang. ${kanan} dari ${t.n} bernilai ${v} atau lebih`)+meter(`${v} atau kurang`,kiri/t.n)+meter(`${v} atau lebih`,kanan/t.n,true),`${kiri} dari ${t.n} ${t.apa} ${t.arti} ${v} atau kurang, dan ${kanan} dari ${t.n} ${t.arti} ${v} atau lebih. ${a&&b?`Keduanya mencapai separuh, jadi ${v} adalah median.`:`Bagian ${v} atau ${a?'lebih':'kurang'} belum mencapai separuh, jadi ${v} bukan median.`}`]
+  return [svg(W,142,s,`${t.nama}. ${kiri} dari ${t.n} bernilai ${v} atau kurang. ${kanan} dari ${t.n} bernilai ${v} atau lebih`)+meter(`${v} atau kurang`,kiri/t.n)+meter(`${v} atau lebih`,kanan/t.n,true),`${kiri} dari ${t.n} ${t.apa} ${t.arti} ${v} atau kurang, dan ${kanan} dari ${t.n} ${t.arti} ${v} atau lebih. ${a&&b?`Keduanya minimal separuh, jadi ${v} adalah median.`:`Bagian ${v} atau ${a?'lebih':'kurang'} belum mencapai separuh, jadi ${v} bukan median.`}`]
 }])
 
 const SD12=Math.sqrt(12),LN2=lognormal(0,Math.sqrt(2*Math.log(2)))
@@ -151,15 +151,15 @@ define('kembar','6.1',5,'Dua sebaran','Rata-rata dan variansnya sama','Pilih sat
   s+=lekuk((k===1?`M${P(X(d.lo))} ${P(Y(0))}L`+garis(d.g,0,d.hi,X,Y,520).slice(1):garis(d.g,d.lo,d.hi,X,Y,200)),'var(--rust)')+lekuk(garis(d.f,d.lo,d.hi,X,Y,160))
   s+=sumbu(X,146,d.ticks)+ruas(X(d.lo),146,X(d.hi),146,'#879b98')+segitiga(X(d.mu),148)
   s+=teks(W-16,24,d.nama,'var(--rust)','end',TEBAL)+teks(W-16,42,'Normal','var(--green)','end',TEBAL)
-  return [svg(W,170,s,`Kurva Normal dan ${d.nama} dengan rata-rata dan varians yang sama`)+hint('Peluang berjarak lebih dari tiga simpangan baku')+metrics(['Normal',pct(d.n)],[d.nama,pct(d.l)]),k===1?'Nilai sejauh ini sekitar enam kali lebih sering di kurva Log-Normal. Semuanya ada di sisi kanan, karena nilainya tidak pernah negatif.':'Nilai sejauh ini sekitar lima kali lebih sering di kurva t₃. Rata-rata dari pangkat empatnya tak berhingga.']
+  return [svg(W,170,s,`Kurva Normal dan ${d.nama} dengan rata-rata dan varians yang sama`)+hint('Peluang berjarak lebih dari tiga simpangan baku')+metrics(['Normal',pct(d.n)],[d.nama,pct(d.l)]),k===1?'Nilai yang jaraknya lebih dari tiga simpangan baku dari rata-rata muncul sekitar enam kali lebih sering di Log-Normal daripada di Normal. Semuanya ada di sisi kanan, karena nilai Log-Normal tidak pernah negatif.':'Nilai yang jaraknya lebih dari tiga simpangan baku dari rata-rata muncul sekitar lima kali lebih sering di t₃ daripada di Normal. Rata-rata dari pangkat empatnya tak berhingga.']
 }])
 
 // ---------------------------------------------------------------- 6.2
 const KURIR=[{nama:'Citra',x:[28,38],p:[.8,.2]},{nama:'Dodi',x:[32,22],p:[.8,.2]}]
-define('kurir','6.2',0,'Dua kurir','Apa yang terlihat setelah dipangkatkan?','Pilih kurir dan pangkatnya. Selisih setiap waktu dari 30 menit dibagi 4 menit, lalu dipangkatkan dan dikalikan peluangnya. Batang bawah menunjukkan hasilnya.',[
+define('kurir','6.2',0,'Dua kurir','Apa yang terlihat setelah dipangkatkan?','Pilih kurir dan pangkatnya. Selisih setiap waktu dari 30 menit dibagi simpangan bakunya, yaitu 4 menit. Hasilnya dipangkatkan, lalu dikalikan peluangnya. Batang bawah menunjukkan sumbangan setiap waktu, dan semuanya dijumlahkan.',[
   [{k:0,n:2},'Citra, pangkat dua','Selisih 28 dan 38 dari 30 adalah −2 dan +8 menit. Dibagi 4 menit, hasilnya −0,5 dan +2. Setelah dikuadratkan dan dikalikan peluangnya, tandanya hilang dan jumlahnya 1.','Pangkat tiga'],
   [{k:0,n:3},'Tandanya terlihat lagi','Hari yang lambat memberi +1,6 dan hari biasanya −0,1. Jumlahnya +1,5, karena selisih besar Citra terjadi saat dia 8 menit lebih lambat.','Ganti ke Dodi'],
-  [{k:1,n:3},'Dodi kebalikannya','Selisih besar Dodi terjadi saat dia 8 menit lebih cepat. Hari itu memberi −1,6, dan jumlahnya −1,5.','Pangkat empat'],
+  [{k:1,n:3},'Dodi kebalikan dari Citra','Selisih besar Dodi terjadi saat dia 8 menit lebih cepat. Hari itu memberi −1,6, dan jumlahnya −1,5.','Pangkat empat'],
   [{k:1,n:4},'Selisih besar makin berpengaruh','Hari Dodi tiba dalam 22 menit menyumbang 3,2 dari total 3,25. Hari biasanya hanya menyumbang 0,05, padahal jauh lebih sering.']
 ],()=>[pick('k','Kurir',['Citra','Dodi'])+choose('n','Pangkat',[[1,'1'],[2,'2'],[3,'3'],[4,'4']],2),({k,n})=>{
   const d=KURIR[k],z=d.x.map(x=>(x-30)/4),b=z.map((v,i)=>d.p[i]*v**n),total=sum(b),X=skalaX(20,40),Y0=150,S=13
@@ -223,7 +223,7 @@ const SD6=Math.sqrt(35/12)
 define('antre','6.3',0,'Catat antrean','Seberapa jauh rata-rata catatanmu bisa meleset?','Supaya taksirannya bisa diperiksa, kita pakai toko buatan. Di sana antrean 1, 2, 3, 4, 5, dan 6 menit sama mungkin, jadi rata-rata sebenarnya 3,5 menit. Atur banyaknya pelanggan, lalu catat ulang.',[
   [{n:4},'Mulai dari catatan contoh','Di toko sungguhan, rata-rata sebenarnya tidak kamu ketahui. Toko ini buatan, jadi kita tahu angkanya, yaitu 3,5 menit. Rata-rata catatan 3, 1, 1, dan 5 menit adalah 2,5, satu menit di bawahnya.','Catat 4 orang lain'],
   [{n:4,act:'catat'},'Sekarang catatan acak','Keempat waktu ini dipilih acak oleh komputer. Rata-ratanya bisa lebih dekat atau lebih jauh dari 3,5 menit, yaitu garis jingga.','Ulangi 200 kali'],
-  [{n:4,act:'ulang'},'Dua ratus catatan','Setiap catatan memuat 4 orang. Batang bawah menunjukkan 200 rata-rata yang didapat. Menurut rumus, simpangan bakunya sekitar 0,85 menit.','Catat 16 orang'],
+  [{n:4,act:'ulang'},'Dua ratus catatan','Setiap catatan memuat 4 orang. Batang bawah menunjukkan 200 rata-rata yang didapat. Menurut rumus, simpangan bakunya sekitar 0,85 menit. Angka itu menggambarkan seberapa jauh rata-rata catatan biasanya meleset dari 3,5.','Catat 16 orang'],
   [{n:16,act:'ulang'},'Sekarang 16 orang','Setiap catatan sekarang empat kali lebih banyak. Menurut rumus, simpangan baku rata-ratanya turun menjadi separuh, sekitar 0,43 menit.']
 ],()=>{
   let data=[3,1,1,5],rata=[],contoh=true
@@ -248,7 +248,7 @@ define('antre','6.3',0,'Catat antrean','Seberapa jauh rata-rata catatanmu bisa m
 })
 
 define('pembagi','6.3',3,'Kenapa n − 1','Dibagi empat atau dibagi tiga?','Data tetap 3, 1, 1, dan 5. Geser titik acuannya dan bandingkan kedua jumlah kuadrat. Setelah itu buat 1.000 catatan acak untuk membandingkan pembaginya.',[
-  [{c:3.5},'Ukur dari rata-rata sebenarnya','Garis hijau diukur dari 2,5, yaitu rata-rata datamu. Garis jingga diukur dari 3,5. Jumlah kuadrat hijau 11, dan yang jingga 15.','Geser ke 2,5'],
+  [{c:3.5},'Ukur dari rata-rata sebenarnya','Garis hijau diukur dari 2,5, yaitu rata-rata datamu. Garis jingga diukur dari 3,5, yaitu rata-rata sebenarnya di toko buatan. Jumlah kuadrat hijau 11, dan yang jingga 15.','Geser ke 2,5'],
   [{c:2.5},'Keduanya sama di sini','Kalau acuannya juga 2,5, kedua jumlah sama. Titik acuan lain memberi jumlah yang lebih besar untuk data ini.','Buat 1.000 catatan'],
   [{c:3.5,act:'ulang'},'Bandingkan pembaginya','Setiap catatan acak memuat 4 pelanggan. Varians sebenarnya sekitar 2,92 menit². Lihat pembagi mana yang rata-rata taksirannya lebih dekat ke angka itu.']
 ],()=>[range('c','Titik acuan',1,5,3.5,' menit',.5)+button('ulang','Buat 1.000 catatan'),({c},aksi)=>{
@@ -273,7 +273,7 @@ define('pembagi','6.3',3,'Kenapa n − 1','Dibagi empat atau dibagi tiga?','Data
 // ---------------------------------------------------------------- 6.4
 const M2=t=>.25+.5*Math.exp(t)+.25*Math.exp(2*t),M2a=t=>.5*Math.exp(t)+.5*Math.exp(2*t)
 define('kurva','6.4',0,'Kurva MGF','Dari tiga nilai menjadi satu kurva','Geser t. Setiap jumlah gambar x diubah menjadi e pangkat (tx), lalu dirata-rata menurut peluangnya. Garis singgung adalah garis lurus yang menyentuh kurva di satu titik dan searah dengannya.',[
-  [{t:0,g:0},'Mulai dari t = 0','Semua nilai berubah menjadi 1, karena pangkatnya nol. Rata-ratanya juga 1, jadi kurva melewati titik (0, 1).','Geser ke 0,1'],
+  [{t:0,g:0},'Mulai dari t = 0','Di t = 0, e pangkat (tx) bernilai 1 untuk 0, 1, maupun 2 gambar, karena pangkatnya nol. Rata-ratanya juga 1, jadi kurva melewati titik (0, 1).','Geser ke 0,1'],
   [{t:.1,g:0},'Geser sedikit ke kanan','Tinggi kurva naik dari 1 menjadi sekitar 1,108. Kenaikan 0,108 dibagi pergeseran 0,1 hasilnya sekitar 1,08.','Lihat garis singgung'],
   [{t:0,g:1},'Kemiringan di t = 0','Garis jingga menyentuh kurva di titik (0, 1). Kalau t bertambah 1, garis itu naik 1. Jadi kemiringannya 1, sama dengan rata-rata jumlah gambar.']
 ],()=>[range('t','Nilai t',-1,1,0,'',.1)+pick('g','Tampilkan',['Titik','Garis singgung']),({t,g})=>{
@@ -325,7 +325,7 @@ const DERET=[
   {nama:'Waktu tunggu',f:x=>Math.exp(-x),lo:0,hi:16,ticks:[0,4,8,12,16],c:[1,1,1,1,1,1,1],tulis:['1','t','t²','t³','t⁴','t⁵','t⁶'],k:['1','1','1','1','1','1','1'],rumus:'1/(1 − t)'},
   {nama:'Normal baku',f:phi,lo:-5,hi:5,ticks:[-4,-2,0,2,4],c:[1,0,1/2,0,1/8,0,1/48],tulis:['1','','t²/2','','t⁴/8','','t⁶/48'],k:['1','0','1/2','0','1/8','0','1/48'],rumus:'e pangkat t²/2'}
 ]
-define('deret','6.5',0,'Dari deret ke momen','Satu suku untuk setiap momen','Pilih distribusi dan pangkat n. Kalikan angka di depan tⁿ dengan n!, dan hasilnya momen ke-n. Luas di gambar menunjukkan integral yang tidak perlu dihitung.',[
+define('deret','6.5',0,'Dari deret ke momen','Satu suku untuk setiap momen','Pilih distribusi dan pangkat n. Kalikan angka di depan tⁿ dengan n!, dan hasilnya momen ke-n. Luas di gambar adalah integral yang nilainya sama. Dengan deret, integral itu tidak perlu dihitung.',[
   [{d:0,n:1},'Rata-rata waktu tunggu','Angka di depan t adalah 1. Kalikan dengan 1!, yaitu 1. Rata-rata menunggunya 1 jam.','Momen kedua'],
   [{d:0,n:2},'Momen kedua','Angka di depan t² juga 1. Kalikan dengan 2!, yaitu 2. Momen keduanya 2 jam², dan variansnya 2 − 1² = 1 jam².','Normal baku'],
   [{d:1,n:2},'Normal baku, pangkat dua','Angka di depan t² adalah ½. Dikali 2! hasilnya 1. Rata-ratanya nol, jadi variansnya juga 1.','Pangkat empat'],
@@ -356,7 +356,7 @@ define('lognormal','6.5',3,'Log-Normal','Rata-rata tertarik ke kanan','Y = e pan
 const WEI=[[1/3,'1/3'],[1,'1'],[2,'2']]
 define('weibull','6.5',4,'Umur barang','Makin tua, makin awet atau makin rapuh?','Barang sudah bertahan s tahun. Kurva menunjukkan peluangnya bertahan satu tahun lagi, dengan λ = 1. Garis putus-putus menunjukkan peluang barang baru.',[
   [{g:0,s:0},'Barang baru','Dengan γ = 1/3, barang baru bertahan lebih dari satu tahun dengan peluang 36,79%.','Majukan ke 8 tahun'],
-  [{g:0,s:8},'Sudah 8 tahun','Peluang bertahan satu tahun lagi naik menjadi sekitar 92%. Barang yang rapuh sudah banyak yang rusak lebih awal.','Ganti ke γ = 1'],
+  [{g:0,s:8},'Sudah 8 tahun','Peluang bertahan satu tahun lagi naik menjadi sekitar 92%. Di model ini, barang yang sudah lama bertahan lebih mungkin bertahan setahun lagi.','Ganti ke γ = 1'],
   [{g:1,s:8},'Umur tidak berpengaruh','Dengan γ = 1 kita kembali ke Eksponensial. Barang berumur 8 tahun punya peluang yang sama dengan barang baru, yaitu 36,79%.','Ganti ke γ = 2'],
   [{g:2,s:8},'Barang yang aus','Dengan γ = 2, barang berumur 8 tahun hampir pasti rusak dalam setahun. Peluang bertahannya kurang dari 0,01%.','Ubah ke 1 tahun'],
   [{g:2,s:1},'Umur satu tahun','Nilai γ tetap 2, hanya umurnya yang berubah. Peluang bertahan setahun lagi sekitar 5%, masih jauh di bawah barang baru.']
@@ -365,7 +365,7 @@ define('weibull','6.5',4,'Umur barang','Makin tua, makin awet atau makin rapuh?'
   let s=[.5,1].map(v=>ruas(X(0),Y(v),X(10),Y(v),ABU,PUTUS)+teks(38,Y(v)+4,v*100+'%','var(--quiet)','end')).join('')+teks(38,142,'0%','var(--quiet)','end')
   if(g!==1)s+=ruas(X(0),Y(Math.exp(-1)),X(10),Y(Math.exp(-1)),'var(--deep)',PUTUS)+teks(g===0&&u>=6?X(1):W-14,Y(Math.exp(-1))+(g===0?17:-6),'Barang baru','var(--deep)',g===0&&u>=6?'start':'end')
   s+=lekuk(garis(h,0,10,X,Y,200))+sumbu(X,138,[0,2,4,6,8,10])+ruas(X(u),Y(p),X(u),138,'var(--rust)',PUTUS)+titik(X(u),Y(p),5,'var(--rust)','stroke="#fff" stroke-width="1.5"')
-  return [svg(W,160,s,`Peluang bertahan satu tahun lagi pada umur ${num(u,1)} tahun adalah ${tulisP(p)}`)+hint('Umur barang dalam tahun')+metrics(['Bertahan setahun lagi',pct(p)],['Barang baru',pct(Math.exp(-1))]),g===0?u?'Peluangnya lebih besar daripada barang baru. Barang yang sudah bertahan lama cenderung lebih awet.':'Umurnya masih nol, jadi kedua peluangnya sama.':g===1?'Garisnya mendatar, jadi umur tidak mengubah peluangnya. Ini sifat tanpa ingatan dari §5.5.':u?'Peluangnya lebih kecil daripada barang baru. Makin tua barangnya, makin cepat rusak.':'Umurnya masih nol, jadi kedua peluangnya sama.']
+  return [svg(W,160,s,`Peluang bertahan satu tahun lagi pada umur ${num(u,1)} tahun adalah ${tulisP(p)}`)+hint('Umur barang dalam tahun')+metrics(['Bertahan setahun lagi',pct(p)],['Barang baru',pct(Math.exp(-1))]),g===0?u?'Peluangnya lebih besar daripada barang baru. Di model Weibull dengan γ di bawah 1, makin tua barangnya, makin besar peluangnya bertahan setahun lagi.':'Umurnya masih nol, jadi kedua peluangnya sama.':g===1?'Garisnya mendatar, jadi umur tidak mengubah peluangnya. Ini sifat tanpa ingatan dari §5.5.':u?'Peluangnya lebih kecil daripada barang baru. Di model ini, makin tua barangnya, makin besar peluangnya rusak dalam setahun ke depan.':'Umurnya masih nol, jadi kedua peluangnya sama.']
 }])
 
 // ---------------------------------------------------------------- 6.6
@@ -385,7 +385,7 @@ define('aplikasi','6.6',0,'Dua aplikasi','Satu total, banyak pasangan','Atur rat
   return [svg(W,198,s,`Poisson dengan rata-rata ${num(L,1)}. Peluang total ${k} adalah ${tulisP(pois(L,k))}`)+metrics([`Peluang total ${k}`,pct(pois(L,k))],['Rata-rata total',num(L,1)]),`Ada ${k+1} pasangan, yaitu ${contoh}. Kalau peluang semua pasangan dijumlahkan, hasilnya ${tulisP(sum(bagian))}. Rumus Poisson dengan rata-rata ${num(L,1)} memberi angka yang sama.`]
 }])
 
-define('salin','6.6',2,'B menyalin A','Apa yang terjadi kalau keduanya tidak saling bebas?','Kedua aplikasi punya rata-rata yang sama. Pilih apakah B bekerja sendiri atau hanya menyalin A.',[
+define('salin','6.6',2,'B menyalin A','Apa yang terjadi kalau keduanya tidak saling bebas?','Di contoh ini kedua aplikasi punya rata-rata yang sama, mulai dari 2 pesanan per jam. Pilih apakah B bekerja sendiri atau hanya menyalin A.',[
   [{m:0,l:2},'B bekerja sendiri','Kedua aplikasi rata-rata membawa 2 pesanan dan saling bebas. Totalnya Poisson, dengan rata-rata dan varians 4.','Biarkan B menyalin A'],
   [{m:1,l:2},'Semua angka ganjil hilang','Total sekarang selalu dua kali pesanan A. Rata-ratanya masih 4, tapi variansnya naik menjadi 8.','Rata-rata A jadi 4'],
   [{m:1,l:4},'Masih bukan Poisson','Rata-rata A naik dari 2 jadi 4 pesanan, dan B tetap menyalinnya. Rata-rata totalnya 8 dan variansnya 16. Untuk Poisson, kedua angka itu harus sama.']

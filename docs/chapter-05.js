@@ -100,7 +100,7 @@ define('panah','5.1',0,'Anak panah','Berapa bagian papan yang berwarna jingga?',
   }]
 })
 
-define('tanjakan','5.1',4,'PDF dan CDF','Satu nilai x, dua gambar','Pilih kurva dan geser x. Luas jingga di atas selalu sama dengan tinggi titik di bawah. Garis tebal di titik itu menunjukkan kemiringan CDF.',[
+define('tanjakan','5.1',4,'PDF dan CDF','Satu nilai x, dua gambar','Pilih kurva dan geser x. Luas jingga di gambar atas dan tinggi titik di gambar bawah selalu menunjukkan angka yang sama, yaitu peluang sampai x. Garis tebal di titik itu menunjukkan kemiringan CDF, dan angkanya sama dengan tinggi PDF di x.',[
   [{k:0,x:0},'Tepat di tengah','Kurva Logistic simetris. Separuh luasnya ada di kiri nol, jadi titik di CDF berada di ketinggian 0,5.','Geser ke 2'],
   [{k:0,x:2},'CDF mulai landai','Di x = 2 PDF sudah rendah. CDF masih naik, tetapi kenaikannya jauh lebih pelan.','Ganti ke Rayleigh'],
   [{k:1,x:2},'Rayleigh mulai dari nol','Nilai Rayleigh selalu positif. Bagian yang belum berwarna jingga adalah peluang nilainya lebih dari 2.']
@@ -187,8 +187,8 @@ define('pabrik','5.3',3,'Ubah angka acak','Uniform masuk, bentuk baru keluar','P
     s+=cx.map((c,i)=>kotak(X(lo+i*lebar)+1,B(c/n/lebar),X(lo+lebar)-X(lo)-2,184-B(c/n/lebar),JINGGA,'rx="1.5"')).join('')+lekuk(garis(d.f,lo,hi,X,B),'var(--deep)')
     s+=sumbu(X,184,k?[0,1,2,3,4]:[-6,-3,0,3,6])+teks(16,105,'Hasil F⁻¹(U)','var(--rust)','start')
     const med=k?d.Q(.5):0,a=u.filter(v=>v<.5).length,b=x.filter(v=>v<med).length
-    const contoh=k?`akar dari −2 log(1 − ${num(u[0],3)})`:`log(${num(u[0],3)} / ${num(1-u[0],3)})`
-    return [svg(W,206,s,`Histogram ${n} angka Uniform dan hasil ubahannya`)+hint('Angka acak baru dari browser'+(luar?` · ${luar} hasil di luar gambar`:''))+metrics(['U di bawah 0,5',pct(a/n,1)],[`Hasil di bawah ${num(med)}`,pct(b/n,1)]),`Angka pertama adalah U = ${num(u[0],3)}. Hasilnya ${contoh} = ${num(x[0],3)}. F⁻¹ selalu naik, jadi urutan angkanya tidak pernah tertukar. Karena itu kedua persentase di atas sama.`]
+    const contoh=k?'akar dari −2 log(1 − U)':'log(U / (1 − U))'
+    return [svg(W,206,s,`Histogram ${n} angka Uniform dan hasil ubahannya`)+hint('Angka acak baru dari browser'+(luar?` · ${luar} hasil di luar gambar`:''))+metrics(['U di bawah 0,5',pct(a/n,1)],[`Hasil di bawah ${num(med)}`,pct(b/n,1)]),`Angka pertama, U, sekitar ${num(u[0],3)}. Rumus ${contoh} memberi ${num(x[0],3)}. Komputer memakai U sebelum dibulatkan. Di kedua contoh ini F⁻¹ selalu naik, jadi urutan angkanya tidak pernah tertukar. Karena itu kedua persentase di atas sama.`]
   }]
 })
 
@@ -223,7 +223,7 @@ define('nilaibaku','5.4',0,'Nilai baku','Berapa persen siswa yang nilainya lebih
 
 define('pita','5.4',5,'Aturan 68–95–99,7','Berapa banyak yang ada di dekat rata-rata?','Geser jarak dari rata-rata dalam satuan simpangan baku. Undi 1.000 nilai untuk membandingkan peluang dengan hasil acak.',[
   [{k:1},'Satu simpangan baku','Ambil semua nilai yang jaraknya kurang dari satu simpangan baku. Daerahnya memuat sekitar 68% peluang.','Lebarkan jadi dua'],
-  [{k:2},'Dua simpangan baku','Lebar daerahnya menjadi dua kali, tetapi tambahannya hanya sekitar 27%. Kurvanya sudah lebih rendah di sini.','Lebarkan jadi tiga'],
+  [{k:2},'Dua simpangan baku','Lebar daerahnya menjadi dua kali, tapi peluangnya cuma naik sekitar 27 poin persentase, dari 68% ke 95%. Kurvanya sudah lebih rendah di bagian tambahan itu.','Lebarkan jadi tiga'],
   [{k:3},'Tiga simpangan baku','Hampir semua nilai sudah masuk. Di luar daerah ini tinggal sekitar 3 dari 1.000 nilai.','Undi 1.000 nilai'],
   [{k:2,act:'undi'},'Cocokkan dengan undian','Daerah jingganya kembali ke dua simpangan baku. Batang menunjukkan 1.000 nilai Normal acak. Bandingkan bagian yang masuk ke daerah jingga dengan 95%.']
 ],()=>{
@@ -244,7 +244,7 @@ define('pita','5.4',5,'Aturan 68–95–99,7','Berapa banyak yang ada di dekat r
 })
 
 // ---------------------------------------------------------------- 5.5
-define('ingat','5.5',0,'Sisa waktu tunggu','Potong waktu yang sudah lewat, lalu perbesar','Pilih jenis jadwal, lama menunggu, dan waktu tambahannya. Gambar bawah hanya memuat sisa waktu setelah kamu menunggu.',[
+define('ingat','5.5',0,'Sisa waktu tunggu','Potong waktu yang sudah lewat, lalu perbesar','Pilih jenis jadwal, sudah berapa lama kamu menunggu, dan berapa menit lagi yang ditanyakan. Gambar atas menghitung waktu sejak kamu tiba. Gambar bawah cuma memuat waktu setelah kamu menunggu.',[
   [{k:0,s:0,t:10},'Baru tiba di halte','Di sini 10 menit adalah rata-rata. Kamu bisa menunggu lebih lama, bahkan sampai setengah jam. Lihat dulu peluang harus menunggu lebih dari 10 menit.','Sudah menunggu 30 menit'],
   [{k:0,s:30,t:10},'Setengah jam sudah lewat','Peluang harus menunggu lebih dari 10 menit lagi tetap 36,79%. Jadi peluang bus tiba dalam 10 menit ke depan juga tetap, sekitar 63%. Lama menunggu tadi tidak membuat bus lebih mungkin segera datang.','Ganti ke jadwal tepat'],
   [{k:1,s:0,t:3},'Bus datang tepat setiap 10 menit','Di sini kamu tidak mungkin menunggu lebih dari 10 menit, jadi batasnya kita ganti jadi 3 menit. Kamu datang di waktu acak. Waktu tunggunya merata dari 0 sampai 10 menit, dan peluang lebih dari 3 menit adalah 70%.','Sudah menunggu 6 menit'],
@@ -279,7 +279,7 @@ const kunjungan=tepat=>{
   return {fred,bus,lalu:bus[i-1],nanti:bus[i]}
 }
 define('halte','5.5',6,'Fred di halte','Kenapa Fred sering terjebak di selang yang panjang?','Pilih kota lalu datangkan Fred ke halte. Setiap kedatangan memakai jadwal acak yang baru. Daerah jingga adalah selang yang Fred temui.',[
-  [{k:0,act:'contoh'},'Lihat satu jadwal contoh','Ada satu selang selama 50 menit dan enam selang yang lebih pendek. Selang panjang itu mengisi 50 dari 120 menit di gambar.','Datang di waktu acak'],
+  [{k:0,act:'contoh'},'Lihat satu jadwal contoh','Satu selang berarti waktu dari satu bus ke bus berikutnya. Jadwal ini contoh yang sengaja dipilih, jadi rata-rata selangnya tidak harus 10 menit. Ada satu selang selama 50 menit dan enam selang yang lebih pendek. Selang panjang itu mengisi 50 dari 120 menit di gambar.','Datang di waktu acak'],
   [{k:0,act:'datang'},'Satu kedatangan acak','Garis tegak menunjukkan saat Fred tiba. Dia menunggu sampai bus berikutnya di sebelah kanan.','Ulangi 1.000 kali'],
   [{k:0,act:'seribu'},'Rata-rata di Blotchville','Menurut model, Fred rata-rata menunggu 10 menit. Selang yang dia temui rata-rata 20 menit, padahal rata-rata semua selang hanya 10 menit. Bandingkan dengan hasil acak di layar.','Pindah ke Blissville'],
   [{k:1,act:'seribu'},'Rata-rata di Blissville','Semua selang di sini sama panjang. Tidak ada selang panjang yang bisa menjebak Fred, jadi rata-rata menunggunya sekitar 5 menit.']
@@ -364,7 +364,7 @@ define('giliran','5.6',5,'Tiga siswa','Yang pertama cepat, yang terakhir lama','
 const LOMPATCONTOH=[168,172,165,180,176,171,184,179]
 const tandaiRekor=h=>{let m=-Infinity;return h.map(x=>x>m?(m=x,true):false)}
 const lompat=n=>seq(n,()=>175+8*acakZ())
-define('rekor','5.7',0,'Rekor lompat','Makin lama, rekor makin jarang pecah','Atur banyak pelompat dan lompat lagi. Titik jingga memecahkan rekor. Garis putus-putus adalah rekor yang berlaku saat itu.',[
+define('rekor','5.7',0,'Rekor lompat','Makin lama, rekor makin jarang pecah','Atur banyak pelompat, lalu undi lompatannya lagi. Titik jingga adalah lompatan yang menjadi rekor. Lompatan pertama selalu jingga, karena belum ada pembanding. Garis putus-putus adalah rekor yang berlaku saat itu.',[
   [{n:5,act:'contoh'},'Lima pelompat','Pelompat keempat mencapai 180 cm. Pelompat kelima hanya mencapai 176 cm. Di contoh ini ia belum mengalahkan rekor sebelumnya.','Undi sepuluh lompatan'],
   [{n:10,act:'lompat'},'Sepuluh lompatan acak','Pelompatnya sekarang sepuluh. Pelompat terakhir punya peluang 1/10 untuk memecahkan rekor, karena dia harus mengalahkan sembilan orang.','Ulangi 1.000 kali'],
   [{n:10,act:'seribu'},'Rata-rata dari 1.000 lomba','Rata-rata hasil acak seharusnya dekat dengan 1 + 1/2 + 1/3 sampai 1/10, yaitu sekitar 2,93.']
@@ -414,9 +414,9 @@ define('tigakurva','5.8',0,'Tiga kurva','Rata-ratanya sama, peluangnya berbeda',
 }])
 
 // ---------------------------------------------------------------- 5.9
-define('simpangan','5.9',0,'Varians atau SD','Angka ketiga yang sering tertukar','Atur varians dan batasnya, lalu pilih angka yang kamu ketik ke R. Kurva hijau adalah yang kamu maksud. Kurva jingga adalah yang dihitung R.',[
+define('simpangan','5.9',0,'Varians atau SD','Angka ketiga yang sering tertukar','Perintah pnorm menerima tiga angka, yaitu batas x, rata-rata, lalu simpangan baku. Atur varians dan batasnya, lalu pilih apa yang kamu ketik sebagai angka ketiga. Kurva hijau adalah yang kamu maksud. Kurva jingga adalah yang dihitung R.',[
   [{k:0,v:3,x:12},'Masukkan akar dari 3','Kita ingin N(10, 3) dengan varians 3. R menerima simpangan baku, jadi angka ketiganya sqrt(3). Kedua kurvanya berimpit.','Ketik angka 3'],
-  [{k:1,v:3,x:12},'R tetap menjawab','Sekarang R membaca 3 sebagai simpangan baku. Kurvanya terlalu lebar dan jawabannya meleset, tanpa pesan salah.','Geser batas ke 10'],
+  [{k:1,v:3,x:12},'R tetap menjawab','Sekarang R membaca 3 sebagai simpangan baku. Kurvanya terlalu lebar dan jawabannya meleset, tanpa pesan kesalahan.','Geser batas ke 10'],
   [{k:1,v:3,x:10},'Kesalahan yang tersembunyi','Tepat di rata-rata, kedua jawaban sama-sama 0,5. Uji satu titik saja bisa membuat kesalahan ini tidak terlihat.']
 ],()=>[pick('k','Angka ketiga di R',['Simpangan baku','Varians'])+range('v','Varians',1,6,3)+range('x','Batas x',4,16,12,'',.5),({k,v,x})=>{
   const sd=Math.sqrt(v),pakai=k?v:sd,lo=-2,hi=22,X=skalaX(lo,hi),Y=skalaY(phi(0)/sd*1.12,140,24),f=t=>phi((t-10)/sd)/sd,g=t=>phi((t-10)/pakai)/pakai,benar=Phi((x-10)/sd),hasil=Phi((x-10)/pakai)

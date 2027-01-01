@@ -195,7 +195,7 @@ function die(n,second=false){
 }
 labs.roll=root=>{
   let n=0,hist=Array(11).fill(0)
-  root.innerHTML=`<div class="minihead"><b>Dua dadu seimbang</b><span id="total"></span></div><div class="pair"></div><div class="hist"></div><div class="legend"><span>Garis tipis = peluang eksak</span><span>Batang = frekuensi</span></div><div class="btns">${button('one','Lempar sekali')}${button('many','+100 kali','')}${button('clear','Ulang','')}</div><p class="noteRoll"></p>`
+  root.innerHTML=`<div class="minihead"><b>Dua dadu seimbang</b><span id="total"></span></div><div class="pair"></div><div class="hist"></div><div class="legend"><span>Garis tipis = peluang</span><span>Batang = hasil lemparanmu</span></div><div class="btns">${button('one','Lempar sekali')}${button('many','+100 kali','')}${button('clear','Ulang','')}</div><p class="noteRoll"></p>`
   function show(a,b){
     $('#total',root).textContent='Lemparan ke-'+number(n)
     $('.pair',root).innerHTML=`${die(a)}<span>+</span>${die(b,true)}<span>=</span><strong>${a+b}</strong>`
@@ -207,7 +207,7 @@ labs.roll=root=>{
     if(!n)$('#total',root).textContent='Contoh, belum dilempar'
     let info=$('.legend',root)
     info.setAttribute('role','status')
-    info.innerHTML=`<span style="flex:1 0 100%">Garis = peluang · Batang = semua lemparan</span><span style="flex:1 0 100%">${n?`7 muncul ${number(hist[5])}× (${pct(hist[5]/n,0)}) · 12 muncul ${number(hist[10])}× (${pct(hist[10]/n,0)})`:'Batang masih kosong'}</span>`
+    info.innerHTML=`<span style="flex:1 0 100%">Garis = peluang · Batang = persentase dari lemparanmu</span><span style="flex:1 0 100%">${n?`7 muncul ${number(hist[5])}× (${pct(hist[5]/n,0)}) · 12 muncul ${number(hist[10])}× (${pct(hist[10]/n,0)})`:'Batang masih kosong'}</span>`
     $('.noteRoll',root).textContent=!n?'3 + 4 = 7 hanya contoh cara menjumlahkan. Tekan “Lempar sekali” untuk melempar kedua dadu.':n===1?'Satu lemparan baru mengisi satu batang. Tambah 100 lemparan supaya totalnya 101, lalu bandingkan 7 dengan 12.':'Jumlah 12 hanya bisa dari 6 + 6. Jumlah 7 bisa dari 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, atau 6 + 1. Itu sebabnya 7 biasanya lebih sering muncul.'
   }
   root.onclick=e=>{
@@ -233,19 +233,19 @@ labs.weather=root=>{
       return `<span class="weatherDay ${yes?'wet':''}">${yes?'☂':'☀'}</span>`
     }).join('')
     return [metrics(['Peluang tiap hari',p+'%'],['Hujan sejauh ini',n?pct(rain/n,1):'—'])+`<div class="grid10 ${n?'':'pale'}" aria-hidden="true">${grid}</div><small>${n?'Gambar '+days+' hari terakhir · '+sum(results.slice(-days))+' hari hujan':'Ilustrasi rata-rata, dibulatkan ke hari terdekat'}</small>`,
-    n?`Hujan pada <b>${number(rain)} dari ${number(n)} hari</b>. Ulangi dengan prakiraan sama untuk menambah sampel. Satu hari saja belum menguji ketepatan prakiraan.`:`Rata-rata yang diharapkan adalah ${days} × ${p}% = <b>${number(days*p/100)} hari hujan</b> per ${days} hari. Ini perkiraan, cuacanya belum diundi.`]
+    n?`Hujan pada <b>${number(rain)} dari ${number(n)} hari</b>. Undi lagi dengan prakiraan yang sama supaya catatannya bertambah. Satu hari saja belum cukup untuk menilai prakiraan.`:`Rata-rata yang diharapkan adalah ${days} × ${p}% = <b>${number(days*p/100)} hari hujan</b> per ${days} hari. Ini perkiraan, cuacanya belum diundi.`]
   })
 }
 const inA=i=>i<=5
 const inB=i=>[5,6,8,9].includes(i)
 const sets=[
   ['A',a=>a,'Di dalam garis utuh.'],['B',(_,b)=>b,'Di dalam garis putus-putus.'],
-  ['A atau B (∪)',(a,b)=>a||b,'Union mengambil semua yang masuk minimal satu himpunan.'],
-  ['A dan B (∩)',(a,b)=>a&&b,'Intersection hanya mengambil yang masuk keduanya.'],
-  ['Di luar A (Aᶜ)',a=>!a,'Complement mengambil yang berada di luar A.'],
-  ['Di luar keduanya (A ∪ B)ᶜ',(a,b)=>!a&&!b,'Sama dengan Aᶜ ∩ Bᶜ. Kedua syarat harus gagal.'],
-  ['Di luar irisan (A ∩ B)ᶜ',(a,b)=>!a||!b,'Sama dengan Aᶜ ∪ Bᶜ. Cukup satu syarat gagal.'],
-  ['Tepat satu',(a,b)=>a!==b,'Ambil yang masuk A atau B, lalu buang irisan.']
+  ['A atau B (∪)',(a,b)=>a||b,'Gabungan (union) berisi semua kerikil yang masuk paling sedikit satu kelompok.'],
+  ['A dan B (∩)',(a,b)=>a&&b,'Irisan (intersection) hanya berisi kerikil yang masuk kedua kelompok.'],
+  ['Di luar A (Aᶜ)',a=>!a,'Komplemen (complement) berisi kerikil di luar A.'],
+  ['Di luar keduanya (A ∪ B)ᶜ',(a,b)=>!a&&!b,'Kerikil di sini tidak masuk A dan juga tidak masuk B. Bisa juga ditulis Aᶜ ∩ Bᶜ.'],
+  ['Di luar irisan (A ∩ B)ᶜ',(a,b)=>!a||!b,'Kerikil di sini tidak masuk A, tidak masuk B, atau tidak masuk keduanya. Bisa juga ditulis Aᶜ ∪ Bᶜ.'],
+  ['Tepat satu',(a,b)=>a!==b,'Ambil semua yang masuk A atau B, lalu keluarkan yang masuk keduanya.']
 ]
 function pebbleBoard(selected,weight,active){
   return `<div class="stones">
@@ -346,9 +346,9 @@ function countLab(root,all){
     let picks=keys.slice(page*12,page*12+12).map(x=>`<button data-act="pick${x}" aria-pressed="${x===picked}">${x}</button>`).join('')
     const rows=groups.get(picked)
     const paged=keys.length>12?`<div class="pages"><button aria-label="Sebelumnya" data-act="prev" ${page?'':'disabled'}>←</button>${page+1} / ${Math.ceil(keys.length/12)}<button aria-label="Berikutnya" data-act="next" ${(page+1)*12<keys.length?'':'disabled'}>→</button></div>`:''
-    const how=!total?'':order?repeat?'Setiap langkah punya '+n+' pilihan.':'Setiap kali kita memilih, pilihan yang tersisa berkurang satu.':repeat?'Untuk '+k+' benda dan '+n+' jenis, sisipkan '+(n-1)+' pemisah. Jadi ada '+k+' + '+(n-1)+' = '+(n+k-1)+' tempat. Pilih '+k+' untuk benda.':'C('+n+', '+k+') dibaca “pilih '+k+' dari '+n+' tanpa memperhatikan urutan”.'
+    const how=!total?'':order?repeat?'Setiap langkah punya '+n+' pilihan.':'Setiap kali kita memilih, pilihan yang tersisa berkurang satu.':repeat?'Bayangkan '+k+' benda berjajar. Untuk membaginya ke '+n+' jenis, sisipkan '+(n-1)+' pemisah. Jadi ada '+k+' + '+(n-1)+' = '+(n+k-1)+' tempat. Pilih '+k+' untuk benda.':'C('+n+', '+k+') dibaca “pilih '+k+' dari '+n+' tanpa memperhatikan urutan”.'
     return [metric('Banyak hasil berbeda',total?number(groups.size):'0 hasil (k &gt; n)',total?desc+' = '+number(groups.size):'')+`<div class="picks">${picks}</div>`+paged+(rows?`<div class="readout">Urutan untuk ${picked} · ${rows.join(' · ')}</div><small>${how}</small>`:''),
-      rows?`Jika setiap pilihan sama mungkin, <b>${picked}</b> muncul lewat ${rows.length} dari ${number(total)} urutan. ${!order&&repeat&&k>1&&n>1?'Coba bandingkan hasil yang hurufnya sama semua dengan yang hurufnya berbeda. Berapa urutan yang menghasilkan masing-masing pilihan?':'Semua hasil di daftar ini punya jumlah wakil yang sama.'}`:'Ada '+n+' label dan kamu perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
+      rows?`Dari ${number(total)} urutan pengambilan, ${rows.length} menghasilkan <b>${picked}</b>. Kalau tiap pengambilan acak dan merata, semua urutan itu sama mungkin. ${!order&&repeat&&k>1&&n>1?'Coba bandingkan hasil yang hurufnya sama semua dengan yang hurufnya berbeda. Berapa urutan yang menghasilkan masing-masing pilihan?':'Setiap hasil di daftar ini berasal dari urutan yang sama banyaknya.'}`:'Ada '+n+' label dan kamu perlu '+k+' pengambilan. Tanpa pengembalian, kantong sudah kosong setelah '+n+' kali. Kecilkan k atau aktifkan pengembalian.']
   })
 }
 labs.orders=root=>countLab(root,false)
@@ -404,10 +404,10 @@ labs.captain=root=>{
   })
 }
 labs.vander=root=>{
-  setup(root,range('m','Siswa kelas 11',1,7,4)+range('n','Siswa kelas 12',1,7,5)+range('k','Anggota komite',1,7,3),({m,n,k})=>{
+  setup(root,range('m','Siswa kelas 11',1,7,4)+range('n','Siswa kelas 12',1,7,5)+range('k','Anggota panitia',1,7,3),({m,n,k})=>{
     const total=C(m+n,k)
     const row=seq(k+1,j=>C(m,j)*C(n,k-j))
-    return ['<small>Kelas 11 + kelas 12 · pilihan · jumlah tim</small>'+row.map((v,j)=>`<div class="split"><span>${j} + ${k-j}</span><span>${C(m,j)} × ${C(n,k-j)}</span><b>${v}</b></div>`).join('')+metric('Komite',`${sum(row)} = C(${m+n}, ${k})`),
+    return ['<small>Kelas 11 + kelas 12 · pilihan · banyak panitia</small>'+row.map((v,j)=>`<div class="split"><span>${j} + ${k-j}</span><span>${C(m,j)} × ${C(n,k-j)}</span><b>${v}</b></div>`).join('')+metric('Banyak panitia',`${sum(row)} = C(${m+n}, ${k})`),
       total?'Kolom kiri menunjukkan jumlah siswa kelas 11 + kelas 12. Kalikan banyak pilihan di tiap baris, lalu jumlahkan hasil di kanan.':'Jumlah kursi melebihi jumlah siswa. Semua kasus bernilai nol.']
   })
 }
@@ -416,7 +416,7 @@ labs.overlap=root=>{
     const cells=seq(100,i=>i<60-both?'a':i<60?'ab':i<110-both?'b':'none')
     const grid=`<div class="grid10 areas" aria-hidden="true">${cells.map(x=>`<i class="${x}"></i>`).join('')}</div>`
     return [grid+`<div class="legend areas">${['Teh saja','Keduanya','Kopi saja','Di luar'].map((x,i)=>`<span><i class="${['a','ab','b','none'][i]}"></i>${x} ${[60-both,both,50-both,both-10][i]}%</span>`).join('')}</div>`,
-    `<b>P(A ∪ B) = 60% + 50% − ${both}% = ${110-both}%.</b> Irisan minimal 10% agar gabungan tidak melebihi 100%. Irisan maksimal sebesar kejadian terkecil.`]
+    `<b>P(A ∪ B) = 60% + 50% − ${both}% = ${110-both}%.</b> Yang suka keduanya minimal 10%, supaya gabungannya tidak lebih dari 100%. Maksimalnya 50%, yaitu saat semua penggemar kopi juga suka teh.`]
   })
 }
 function shuffle(n){
@@ -471,7 +471,7 @@ labs.decision=root=>{
     ['Memilih juara pertama dan kedua dari lima pelari tanpa hasil seri.',1,0,'5 × 4 = 20','Peringkatnya berbeda dan satu orang tidak bisa menang dua tempat.'],
     ['Membuat PIN dua digit dari 0 sampai 4, angka boleh sama. Nol boleh di depan.',1,1,'5² = 25','Setiap posisi menerima lima digit. PIN 04 berbeda dari 40.'],
     ['Memilih dua utusan dari lima siswa, tanpa jabatan khusus.',0,0,'C(5, 2) = 10','AB sama dengan BA. Dua utusan harus orang yang berbeda.'],
-    ['Memilih dua scoop dari lima rasa. Boleh rasa sama dan posisi di mangkuk diabaikan.',0,1,'C(6, 2) = 15','Gunakan stars and bars. Ada lima kotak rasa dan dua scoop identik.']
+    ['Memilih dua bola es krim dari lima rasa. Rasanya boleh sama, dan letaknya di mangkuk tidak penting.',0,1,'C(6, 2) = 15','Pakai bintang dan garis dari §1.4.2. Lima rasa jadi lima kotak, dan dua bola es krim jadi dua bintang.']
   ]
   setup(root,choose('case','Situasi',['Podium','PIN','Tim','Es krim'].map((x,i)=>[i,x]),0)+yesNo('order','Urutan penting?',0)+yesNo('repeat','Boleh mengulang?',0)+button('check','Cek pilihan'),(v,act)=>{
     const [q,order,repeat,answer,why]=cases[v.case]
@@ -538,7 +538,7 @@ function birthdaySample(k,target,n,heavy){
   return hits
 }
 labs.birthdays=root=>{
-  setup(root,choose('t','Kecocokan minimal',[[2,'Pair · 2'],[3,'Triple · 3']],2)+range('k','Orang per kelas',1,120,23)+`<div class="btns">${[23,87,88].map(x=>button('k'+x,x+'','')).join('')}</div>`+choose('heavy','Bobot tanggal',[[0,'Merata'],[1,'Bervariasi']],0)+trials()+button('run','Jalankan simulasi'),({t,k,heavy,n},act)=>{
+  setup(root,choose('t','Kecocokan minimal',[[2,'Dua orang'],[3,'Tiga orang']],2)+range('k','Orang per kelas',1,120,23)+`<div class="btns">${[23,87,88].map(x=>button('k'+x,x+'','')).join('')}</div>`+choose('heavy','Bobot tanggal',[[0,'Merata'],[1,'Bervariasi']],0)+trials()+button('run','Jalankan simulasi'),({t,k,heavy,n},act)=>{
     if(act.startsWith('k')){
       k=+act.slice(1);$('input[name=k]',root).value=k;$('output',root).textContent=k
     }
@@ -556,7 +556,7 @@ for _ in range(trials):
     hits += max(Counter(birthdays).values()) >= target
 print(f"{hits / trials:.2%}")`
     const message=heavy?'Pada contoh ini, 30 tanggal pertama punya peluang masing-masing 4/455. Untuk tiap tanggal lain, peluangnya 1/455.':`Peluangnya baru mencapai setidaknya 50% saat ada <b>${t===2?23:88} orang</b> di kelas. Setiap tanggal punya peluang 1/365.`
-    return [metrics(['Orang',k],['Target','≥ '+t+' sama'])+(heavy?'':meter('Peluang dari rumus',p))+(hits===null?'<p class="pending">Jalankan simulasi untuk melihat frekuensi.</p>':meter('Hasil simulasi',hits/n,true))+python(code),
+    return [metrics(['Orang',k],['Target','≥ '+t+' sama'])+(heavy?'':meter('Peluang dari rumus',p))+(hits===null?'<p class="pending">Jalankan simulasi untuk melihat berapa persen kelas yang memenuhi syarat.</p>':meter('Hasil simulasi',hits/n,true))+python(code),
       (hits===null?'':`<b>${number(hits)} dari ${number(n)} kelas</b> memenuhi syarat. `)+message]
   })
 }

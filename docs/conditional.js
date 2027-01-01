@@ -283,7 +283,7 @@ labs.mystery=root=>{
 labs.unique=root=>{
   setup(root,range('suspects','Jumlah tersangka',2,201,101)+range('inn','Kecocokan jika tak bersalah',1,40,1,'%')+range('guilty','Kecocokan jika pelaku',45,99,80,'%'),({suspects,inn,guilty})=>{
     const a=inn/guilty,b=(100-guilty)/(100-inn)
-    return [meter('Baru satu orang yang diperiksa',1/(1+(suspects-1)*a))+meter('Hanya orang itu yang cocok',1/(1+(suspects-1)*a*b),true),`Anggap hanya ada satu pelaku. Awalnya masing-masing dari ${suspects} orang punya peluang yang sama. Pada hitungan pertama, kita belum tahu apakah ${suspects-1} orang lain juga punya ciri itu. Pada hitungan kedua, kita sudah tahu bahwa tidak satu pun dari mereka memilikinya.`]
+    return [meter('Baru satu orang yang diperiksa',1/(1+(suspects-1)*a))+meter('Semua diperiksa, hanya dia yang cocok',1/(1+(suspects-1)*a*b),true),`Anggap hanya ada satu pelaku. Awalnya masing-masing dari ${suspects} orang punya peluang yang sama. Pada hitungan pertama, kita belum tahu apakah ${suspects-1} orang lain juga punya ciri itu. Pada hitungan kedua, kita sudah tahu bahwa tidak satu pun dari mereka memilikinya.`]
   })
 }
 labs.predict=root=>{
@@ -299,8 +299,8 @@ function panelChance(n,s){
 labs.panel=root=>{
   setup(root,range('judges','Jumlah penilai',1,50,3)+range('error','Peluang gangguan bersama',0,25,5,'%'),({judges,error})=>{
     const s=error/100,values=seq(51,i=>panelChance(i,s)),p=values[judges]
-    return [metric('Peluang bersalah jika suara bulat',p===1?'&gt;99,99%':pct(p))+landscape(values,'Peluang setelah keputusan bulat menurut banyak penilai',[[judges,p]])+'<small>Jumlah penilai · 0 menunjukkan prior</small>',
-      `Sebelum pemungutan suara, peluang bersalah kita anggap 50%. Tanpa gangguan, tiap penilai memutuskan sendiri. Peluang memilih “bersalah” sebesar 80% kalau terdakwa bersalah dan 20% kalau tidak. ${s?'Kalau terjadi gangguan, semua penilai memilih “bersalah”. Coba bandingkan 3 penilai dengan 20.':'Dengan meniadakan gangguan, setiap suara tambahan yang sependapat memperkuat dugaan bersalah.'}`]
+    return [metric('Peluang bersalah jika suara bulat',p===1?'&gt;99,99%':pct(p))+landscape(values,'Peluang setelah keputusan bulat menurut banyak penilai',[[judges,p]])+'<small>Mendatar = jumlah penilai · Titik 0 = peluang sebelum ada suara</small>',
+      `Sebelum pemungutan suara, peluang bersalah kita anggap 50%. Tanpa gangguan, tiap penilai memutuskan sendiri. Peluang memilih “bersalah” sebesar 80% kalau terdakwa bersalah dan 20% kalau tidak. ${s?'Kalau terjadi gangguan, semua penilai memilih “bersalah”. Coba bandingkan 3 penilai dengan 20.':'Tanpa gangguan, setiap tambahan suara “bersalah” menaikkan peluang terdakwa bersalah.'}`]
   })
 }
 labs.pairs=root=>{
@@ -322,7 +322,7 @@ labs.hidden=root=>{
 labs.cry=root=>{
   setup(root,range('h','Peluang lapar',5,95,50,'%',5)+range('t','Peluang lelah',5,95,50,'%',5),({h,t})=>{
     const c=1-(1-h/100)*(1-t/100),joint=h*t/10000/c
-    return [metric('Peluang menangis',pct(c))+meter('Lapar dan lelah di antara yang menangis',joint)+meter('Jika keduanya tetap bebas setelah disaring',joint/c,true),
+    return [metric('Peluang menangis',pct(c))+meter('Lapar dan lelah di antara yang menangis',joint)+meter('Nilainya seandainya lapar dan lelah tetap saling bebas di antara yang menangis',joint/c,true),
     `Sebelum kita mendengar tangisan, lapar dan lelah saling bebas. Di antara yang menangis, peluang lelah ${pct(t/100/c)}. Kalau diketahui juga lapar, peluang lelah kembali ke ${t}% karena lapar sendiri sudah menjelaskan tangisan.`]
   })
 }
@@ -342,7 +342,7 @@ labs.reports=root=>{
       <p><b>Sekaligus</b> · Dari awal, peluang dua laporan ini pada kelompok D adalah 95% × ${pct(a)}. Pada kelompok tanpa D, 5% × ${pct(b)}. Setelah memperhitungkan porsi awal 1% dan 99%, hasilnya ${stat(direct)}. Dua cara mengelompokkan hitungan yang sama memberi hasil sama.</p></details>`
     return [compare(['Setelah laporan 1',19/118],['Setelah laporan 2',step])+readout('Positif → '+(negative?'Negatif':'Positif'))+how,
       step===null?'Salinan hasil positif tidak mungkin negatif. Tidak ada kasus yang sesuai. Turunkan peluang disalin untuk melihat perhitungan.':
-      'Setelah positif pertama, peluang D sebesar 19/118 ≈ 16,10%. '+(negative?'Hasil negatif memastikan tes kedua baru. Pengali 1/19 membatalkan pengali 19 dari laporan pertama. Kita kembali ke 1%.':r===100?'Salinan pasti sama di kedua kelompok, jadi peluang tidak berubah.':`Pengali odds berikutnya adalah ${number(a)} / ${number(b)} ≈ ${number(a/b)}. Coba naikkan peluang disalin hingga 100%.${r===0?' Dua tes positif independen bersyarat memberi hasil 361/460.':''}`)]
+      'Setelah positif pertama, peluang D sebesar 19/118 ≈ 16,10%. '+(negative?'Hasil negatif memastikan tes kedua baru. Pengali 1/19 membatalkan pengali 19 dari laporan pertama. Kita kembali ke 1%.':r===100?'Salinan pasti sama di kedua kelompok, jadi peluang tidak berubah.':`Pengali odds berikutnya adalah ${number(a)} / ${number(b)} ≈ ${number(a/b)}. Coba naikkan peluang disalin hingga 100%.${r===0?' Kalau pasti tes baru, dua hasil positif memberi peluang 361/460.':''}`)]
   })
 }
 // Monty never opens the player's door or the car.
@@ -404,7 +404,7 @@ labs.host=root=>{
       const p=i===1?k:i===door?0:1
       return [i,pct(p),pct(p/3)]
     }))+compare(['Tetap di 1',stay],['Pindah ke '+(5-door),swap]),
-      `Perhatikan kolom terakhir. Mobil bisa ada di pintu 1 atau ${5-door}. Kalau kita pindah, kita menang hanya saat mobil di pintu ${5-door}. Bagi peluang baris itu dengan jumlah kedua baris. Hasilnya <b>${pct(swap)}</b> untuk putaran saat Monty membuka pintu ${door}.`]
+      `Perhatikan kolom terakhir. Mobil bisa ada di pintu 1 atau ${5-door}. Kalau kita pindah, kita menang hanya saat mobil di pintu ${5-door}. Bagi peluang baris itu dengan jumlah kedua baris. Hasilnya <b>${pct(swap)}</b>, dan angka ini hanya untuk putaran saat Monty membuka pintu ${door}.`]
   })
 }
 
@@ -462,7 +462,7 @@ labs.extinct=root=>{
       const v=familyPath(t),last=v[v.length-1],elapsed=v.length-1
       const label=last?'Menit '+elapsed+' · masih ada '+number(last)+' ameba':'Punah di menit '+elapsed+' dari '+t
       path=readout(label)+boboDots(last)+trail(v,Math.max(...v),'Banyak ameba sepanjang waktu. '+label)+'<small>Mendatar = menit · Tegak = jumlah ameba di satu percobaan</small>'
-      note=`${last?'Keluarga ini masih hidup di batas waktu.':'Begitu jumlah ameba nol, kolam tetap kosong.'} Ini satu hasil acak. Persentase teori menggabungkan semua kemungkinan, jadi angkanya tetap saat kamu mengundi lagi.`
+      note=`${last?'Keluarga ini masih hidup di batas waktu.':'Begitu jumlah ameba nol, keluarga ini punah dan tidak bisa kembali.'} Ini satu hasil acak. Persentase teori menggabungkan semua kemungkinan, jadi angkanya tetap saat kamu mengundi lagi.`
     }else{
       path=boboDots(1)+'<small>Awal · satu ameba</small>'+landscape(x,'Peluang sudah punah menurut waktu',[[t,x[t]]])+'<small>Mendatar = menit · Tegak = peluang sudah punah</small>'
     }
@@ -518,7 +518,7 @@ labs.omission=root=>{
   setup(root,pick('subset','Syarat yang dipakai',['Semua kasus pembunuhan (M)','Ada riwayat kekerasan (M dan A)','Tanpa riwayat kekerasan (M tanpa A)'],1),({subset})=>{
     const counts=[[20,80],[10,8],[10,72]], [a,b]=counts[subset]
     return [grid(['Kasus M','G','Bukan G','Total'],[['Semua',20,80,100],['Ada A',10,8,18],['Tanpa A',10,72,82]],subset)+metric('Suami pelakunya',pct(a/(a+b)),a+' dari '+(a+b)+' kasus · '+['P(G | M)','P(G | M,A)','P(G | M,Aᶜ)'][subset]),
-      `Dari ${a+b} kasus di baris ini, suami adalah pelakunya dalam ${a} kasus. Angka 1/10.000 berasal dari kelompok A yang juga mencakup orang di luar tabel.`]
+      `Dari ${a+b} kasus di baris ini, suami adalah pelakunya dalam ${a} kasus. Angka 1 dari 10.000 di teks dihitung dari semua pasangan dengan riwayat A, termasuk yang istrinya tidak dibunuh. Pasangan seperti itu tidak ada di tabel ini.`]
   })
 }
 function simpson(h,n){
@@ -585,7 +585,7 @@ pp = (kakak == 1) & (adik == 1)
 ada_p = (kakak == 1) | (adik == 1)
 for syarat in [kakak == 1, ada_p]:
     print(pp[syarat].mean() if syarat.any() else None)`),
-    `Dari ${number(n)} keluarga, ${number(pp)} punya dua anak perempuan. Kalau syaratnya cukup satu anak perempuan, kita ikut menghitung ${number(either-older)} keluarga dengan kakak laki-laki dan adik perempuan. ${n<10000?"Hasil sampel kecil bisa jauh dari teori. Coba ulangi dengan 10.000 keluarga.":"Coba ulangi untuk melihat seberapa banyak persentasenya berubah."}`]
+    `Dari ${number(n)} keluarga, ${number(pp)} punya dua anak perempuan. Kalau syaratnya minimal satu anak perempuan, kita ikut menghitung ${number(either-older)} keluarga dengan kakak laki-laki dan adik perempuan. ${n<10000?"Hasil sampel kecil bisa jauh dari teori. Coba ulangi dengan 10.000 keluarga.":"Coba ulangi untuk melihat seberapa banyak persentasenya berubah."}`]
   })
 }
 function stayWins(n){
@@ -604,7 +604,7 @@ bertahan = mobil == 1
 pindah = ~bertahan
 print(bertahan.mean(), pindah.mean())
 assert bertahan.sum() + pindah.sum() == n`),
-    `Percobaan baru bisa memberi hasil berbeda, terutama saat sampelnya kecil. Jumlah kemenangan selalu ${number(games)}. Target teori untuk bertahan 1/3 dan untuk pindah 2/3. Selisih absolut proporsi pindah dari 2/3 pada sampel ini sekitar ${(100*Math.abs((games-stay)/games-2/3)).toLocaleString('id-ID',{maximumFractionDigits:2})} poin persentase.`]
+    `Percobaan baru bisa memberi hasil berbeda, terutama saat sampelnya kecil. Jumlah kemenangan selalu ${number(games)}. Peluang menurut teori 1/3 untuk bertahan dan 2/3 untuk pindah. Selisih absolut proporsi pindah dari 2/3 pada sampel ini sekitar ${(100*Math.abs((games-stay)/games-2/3)).toLocaleString('id-ID',{maximumFractionDigits:2})} poin persentase.`]
   })
 }
 const keyPrefix='farrel.probability.c02.v1.'

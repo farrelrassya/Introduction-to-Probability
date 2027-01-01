@@ -9,7 +9,7 @@ function balance4(v,p){
   })
   return svg(306,154,body,'Titik seimbang di '+number(avg)) + hint('Segitiga jingga menandai rata-rata.')
 }
-define('timbang','4.1',0,'Titik seimbang','Di mana letak rata-ratanya?','Permainan ini hanya bisa memberi 0 atau 6 poin. Geser peluang mendapat 6, lalu lihat letak rata-ratanya. Penggeser ini tidak mengubah dadu di contoh pertama.',[
+define('timbang','4.1',0,'Titik seimbang','Di mana letak rata-ratanya?','Panduan dimulai dari dadu biasa, lalu pindah ke permainan lain yang hanya memberi 0 atau 6 poin. Penggeser mengatur peluang mendapat 6 di permainan kedua itu. Lihat ke mana segitiga rata-ratanya bergeser.',[
   [{p:50,act:'die',resetOnFree:true},'Enam sisi dadu','Keenam hasil sama mungkin. Perhatikan segitiga di tengah, tepat di antara 3 dan 4.','Coba dua hasil saja'],
   [{p:50},'Ganti permainan','Dadunya kita simpan dulu. Permainan ini hanya punya dua hasil, 0 dan 6 poin. Kalau keduanya sama mungkin, di mana titik tengahnya?','Lebih sering dapat 6'],
   [{p:75},'Titik seimbang bergeser','Peluang mendapat 6 sekarang 75%, tiga kali peluang mendapat 0. Amati segitiganya.','Pastikan dapat 6'],
@@ -23,7 +23,7 @@ define('sarapan','4.2',0,'Kopi dan roti','Apa yang berubah saat harga dipasangka
   const x=[10,10,15,15,20],y=seq(5,i=>[5,8,10,12,15][(i+s)%5]),z=x.map((v,i)=>v+y[i])
   return [grid(['Pagi','Kopi','Roti','Total'],[...x.map((v,i)=>[i+1,v,y[i],z[i]]),['Rata-rata',sum(x)/5,sum(y)/5,sum(z)/5]],5)+hint('Dalam ribuan rupiah'),`Pada pagi pertama, totalnya ${z[0]} ribu. Selama lima hari, kopi menghabiskan 70 ribu dan roti 50 ribu. Rata-rata per hari (70 + 50) / 5 = 24 ribu.`]
 }])
-define('tunggu','4.3',0,'Lempar bola','Yang kita hitung kegagalan atau semua lemparan?','Pilih berapa bola yang harus masuk dan peluang masuk tiap lemparan. Satu putaran selesai begitu jumlah bola itu tercapai. Setiap putaran baru diundi lagi.',[
+define('tunggu','4.3',0,'Lempar bola','Yang dihitung cuma yang meleset, atau semua lemparan?','Pilih berapa bola yang harus masuk dan peluang masuk tiap lemparan. Satu putaran selesai begitu jumlah bola itu tercapai. Setiap putaran baru diundi lagi.',[
   [{r:1,p:50,act:'example'},'Dua kali meleset, baru masuk','Ini contoh yang sudah dipilih, belum diundi. Tanda silang berarti meleset dan M berarti masuk. Ada tiga lemparan, dua di antaranya meleset.','Tunggu sampai tiga bola masuk'],
   [{r:3,p:50,act:'example'},'Berhenti setelah tiga bola masuk','Urutan contoh berhenti tepat saat bola ketiga masuk. Hitung berapa kali pemain meleset sebelumnya.','Coba acak'],
   [{r:3,p:50,act:'roll'},'Sekarang coba lemparan acak','Peluang masuk tetap 50%. Bandingkan hasil putaran ini dengan rata-rata menurut model.']
@@ -42,10 +42,10 @@ define('koleksi','4.3',4,'Koleksi','Mengapa mainan terakhir terasa lama sekali?'
   const a=seq(n,i=>n/(n-i))
   return [hist(a,{precision:2,active:n-1,labels:seq(n,i=>i+1),title:'Rata-rata kotak untuk jenis baru ke-…'})+metrics(['Jenis terakhir',n+' kotak'],['Seluruh koleksi',number(sum(a),2)+' kotak']),`Saat tinggal satu jenis, peluangnya 1/${n}. Untuk mendapatkannya rata-rata kita perlu ${n} kotak lagi, termasuk kotak yang berisi jenis itu.`]
 }])
-define('hadiah','4.3',5,'Hadiah','Apa yang disumbangkan oleh hasil yang sangat jarang?','Geser banyak suku yang dijumlahkan. Setiap suku menunjukkan satu kemungkinan waktu munculnya gambar pertama.',[
+define('hadiah','4.3',5,'Hadiah','Berapa sumbangan hadiah yang sangat jarang?','Satu suku adalah hadiah dikali peluangnya, untuk satu kemungkinan letak gambar pertama. Suku 1 untuk gambar di lemparan pertama, suku 2 untuk lemparan kedua, dan seterusnya. Geser berapa suku yang dijumlahkan.',[
   [{n:1},'Gambar di lemparan pertama','Koin dilempar sampai gambar pertama muncul. Kalau muncul di lemparan pertama, hadiahnya 2. Peluangnya ½, jadi sumbangannya ke rata-rata ½ × 2 = 1.','Sertakan lemparan kedua'],
   [{n:2},'Hadiah dua kali lipat','Peluang pertama kali melihat gambar di lemparan kedua hanya ¼. Hadiahnya 4.','Jumlahkan sepuluh suku'],
-  [{n:10},'Setiap suku menambah satu','Peluangnya terus mengecil, tetapi hadiah meningkat dengan faktor yang tepat untuk mengimbanginya.']
+  [{n:10},'Setiap suku menambah satu','Peluangnya dibagi dua setiap kali, tapi hadiahnya dikali dua. Karena itu hasil kalinya selalu 1.']
 ],()=>[range('n','Jumlah suku',1,16,1),({n})=>[grid(['Suku','Hadiah','Peluang','Hasil kali'],seq(Math.min(3,n),i=>{let k=n-Math.min(n,3)+1+i;return [k,number(2**k),'1/'+number(2**k),1]}))+hint('Menampilkan hingga tiga suku terakhir.')+metric('Jumlah sementara',n),`Baru ${n} suku yang dihitung. Setiap suku berikutnya menambah satu lagi. Kalau kita terus menambahkan suku, jumlahnya membesar tanpa batas.`]])
 function shuffled4(n){
   const a=seq(n,i=>i+1)
@@ -71,7 +71,7 @@ function dates4(n){return -365*Math.expm1(n*Math.log1p(-1/365))}
 define('kalender','4.4',3,'Kalender','Tanggal berbeda dan pasangan yang cocok','Geser ukuran kelas. Kedua angka di layar adalah rata-rata. Peluang ada minimal satu pasangan dihitung di §4.7. Kita anggap setiap tanggal sama mungkin dan ulang tahun setiap orang saling bebas.',[
   [{n:2},'Mulai dengan dua orang','Kita menghitung dua hal, yaitu banyaknya tanggal yang terisi dan banyaknya pasangan yang cocok. Kalau ulang tahunnya sama, ada satu tanggal dan satu pasangan. Kalau tidak, ada dua tanggal dan nol pasangan.','Isi kelas 20 orang'],
   [{n:20},'Berapa tanggal ditandai?','Untuk tiap tanggal, kita hanya menandai apakah ada yang lahir hari itu. Kita juga bisa menghitung pasangan orang.','Tambah jadi 50'],
-  [{n:50},'Jika tiga orang lahir bersamaan','Mereka memakai satu tempat di kalender, tapi membentuk tiga pasangan. Karena itu dua angka di sini tidak harus berjumlah 50.']
+  [{n:50},'Jika tiga orang lahir bersamaan','Misalkan Ana, Budi, dan Citra lahir di tanggal yang sama. Mereka mengisi satu tanggal saja, tapi membentuk tiga pasangan, yaitu Ana dan Budi, Ana dan Citra, serta Budi dan Citra. Jadi banyak tanggal ditambah banyak pasangan tidak harus sama dengan banyak orang.']
 ],()=>[range('n','Jumlah orang',2,100,2),({n})=>[hint('Rata-rata menurut model 365 hari')+metrics(['Tanggal berbeda',number(dates4(n),3)],['Pasangan cocok',number(C(n,2)/365,3)]),`Ada ${number(C(n,2))} pasangan. Setiap pasangan cocok dengan peluang 1/365. Untuk satu tanggal, peluang tidak terpakai adalah (364/365)<sup>${n}</sup>.`]])
 define('parkir','4.5',0,'Tarif parkir','Kalikan ongkos dengan frekuensinya','Ubah tarif tiga jam dalam ribuan rupiah. Peluang tiap lama parkir tetap.',[
   [{fee:25},'Mulai dari seratus hari','Bayangkan 50 hari parkir satu jam, 30 hari dua jam, dan 20 hari tiga jam. Angka uang di tabel dalam ribuan rupiah.','Turunkan tarif'],
@@ -95,7 +95,7 @@ define('email','4.7',0,'Jumlah email','Rata-rata per jam dan peluang tepat tiga'
   [{l:5,k:0},'Bagaimana kalau kotak masuk sepi?','Dalam model Poisson, nol email masih mungkin walau rata-ratanya lima per jam.']
 ],()=>[range('l','Rata-rata per jam',.5,6,2,'',.5)+range('k','Email yang dicari',0,12,3),({l,k})=>{
   const v=seq(13,i=>pois(l,i))
-  return [hist(v,{active:k,title:'Jumlah email dalam satu jam'})+metrics(['Tepat '+k,pct(v[k],3)],['Sampai '+k,pct(sum(v.slice(0,k+1)),3)]),`Dengan rata-rata ${number(l)} email per jam, peluang menerima tepat ${k} email adalah ${pct(v[k],3)}. ${k?'Untuk menghitung peluang paling banyak '+k+' email, jumlahkan semua batang dari 0 sampai '+k+'.':'Tepat nol dan paling banyak nol artinya sama. Kotak masuk tetap kosong.'}${k===12?' Masih ada peluang menerima lebih dari 12 email, sebesar '+pct(1-sum(v),4).replace('&lt;','kurang dari ')+'.':''}`]
+  return [hist(v,{active:k,title:'Jumlah email dalam satu jam'})+metrics(['Tepat '+k,pct(v[k],3)],['Sampai '+k,pct(sum(v.slice(0,k+1)),3)]),`Dengan rata-rata ${number(l)} email per jam, peluang menerima tepat ${k} email adalah ${pct(v[k],3)}. ${k?'Untuk menghitung peluang paling banyak '+k+' email, jumlahkan semua batang dari 0 sampai '+k+'.':'Tepat nol dan paling banyak nol artinya sama. Tidak ada email baru di jam itu.'}${k===12?' Masih ada peluang menerima lebih dari 12 email, sebesar '+pct(1-sum(v),4).replace('&lt;','kurang dari ')+'.':''}`]
 }])
 define('ultah','4.7',5,'Pasangan','Dua cara menghitung peluang ulang tahun yang sama','Bandingkan peluang setidaknya satu pasangan dengan tanggal lahir sama. Model memakai 365 tanggal seragam dan saling bebas.',[
   [{m:10},'Sepuluh orang','Setiap pasangan punya peluang cocok 1/365. Bandingkan hitungan persis dengan pendekatan Poisson.','Coba 23 orang'],
@@ -122,7 +122,7 @@ define('situs','4.8',3,'Pengunjung','Berapa peluang mendapat tiga pengunjung ata
   return [meter('Binomial',a)+meter('Poisson',b,true)+metric('Selisih',Math.abs(a-b)*100<1e-8?'Kurang dari 0,00000001':number(Math.abs(a-b)*100,Math.abs(a-b)*100<.001?8:3),'poin persentase'),`Peluang per orang = 2 / ${number(n)} = ${pct(p,5)}. Untuk peluang minimal tiga pengunjung, kurangi peluang 0, 1, dan 2 pengunjung dari satu.`]
 }])
 define('komite','4.9',0,'Komite','Rata-rata berapa anggota yang sama di sepasang komite?','Ada 100 orang dan 15 komite, jadi ada 105 pasangan komite. Ubah jumlah komite yang diikuti tiap orang. Rata-ratanya dihitung dari banyak anggota yang sama di semua pasangan komite.',[
-  [{r:3},'Satu orang, tiga pasangan','Misalkan Ana ikut komite A, B, dan C. Namanya masuk tiga daftar anggota bersama, yaitu AB, AC, dan BC. Dari 100 orang ada 300 catatan, lalu dibagi ke 105 pasangan komite.','Kalau hanya ikut dua?'],
+  [{r:3},'Satu orang, tiga pasangan','Misalkan Ana ikut komite A, B, dan C. Ana adalah anggota yang sama untuk pasangan A dan B, A dan C, serta B dan C. Jadi namanya tercatat di tiga pasangan. Dari 100 orang ada 300 catatan, lalu dibagi 105 pasangan komite. Rata-ratanya sekitar 2,86 orang per pasangan.','Kalau hanya ikut dua?'],
   [{r:2},'Setiap orang ikut dua komite','Sekarang Ana hanya ikut A dan B. Namanya hanya tercatat sekali, di daftar AB. Kalau semua orang seperti Ana, kita punya 100 catatan.','Ikut empat komite'],
   [{r:4},'Setiap orang ikut empat komite','Nama setiap orang sekarang masuk enam daftar. Kalau rata-ratanya lebih dari lima, pasti ada pasangan komite yang berbagi paling sedikit enam anggota.']
 ],()=>[range('r','Komite per anggota',2,6,2),({r})=>{

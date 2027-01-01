@@ -71,7 +71,7 @@ const hari=(b,y0,redup=-1)=>{
 // The conclusion for every slider value. All nine reserve space, so nothing below them moves.
 const simpul=b=>{
   const h=pct(b/25),t=pct((8-b)/75)
-  return b===2?'Sama seringnya. Kalau dihitung per 25 hari, kamu rata-rata terlambat 2 kali di kedua kelompok.':b===5?'Kamu lebih sering terlambat saat hujan. Persentasenya 5 kali lipat, 20% dibanding 4%.':`Kamu lebih sering terlambat saat ${b>2?`hujan, ${h} dibanding ${t}`:`tidak hujan, ${t} dibanding ${h}`}.`
+  return b===2?'Sama seringnya. Kalau dihitung per 25 hari, kamu rata-rata terlambat 2 kali di kedua kelompok.':b===5?'Kamu lebih sering terlambat saat hujan, 20% dari hari hujan dibanding 4% dari hari tanpa hujan.':`Kamu lebih sering terlambat saat ${b>2?`hujan, ${h} dari hari hujan dibanding ${t} dari hari tanpa hujan`:`tidak hujan, ${t} dari hari tanpa hujan dibanding ${h} dari hari hujan`}.`
 }
 // Both records stay visible, so the reader can always compare them.
 const CATATAN=[[5,'Catatan awal'],[2,'Catatan lain']]
@@ -97,7 +97,7 @@ define('tabel','7.1',0,'100 hari','Dibagi 100 hari, 25 hari, atau 75 hari?','Pil
   [{v:0,b:5},'Dari semua 100 hari','Ada 5 titik jingga di kelompok hujan. Jadi 5 dari 100 hari adalah hari hujan saat kamu terlambat. Angka 5% ini belum menjawab seberapa sering kamu terlambat saat hujan.','Lihat hari hujan saja'],
   [{v:1,b:5},'Dari 25 hari hujan saja','Pertanyaannya tentang hari hujan, jadi pembaginya 25. Kamu terlambat di 5 dari 25 hari itu, yaitu 20%.','Lihat hari tanpa hujan'],
   [{v:2,b:5},'Dari 75 hari tanpa hujan saja','Tiga keterlambatan lainnya ada di sini. Kamu terlambat di 3 dari 75 hari, yaitu 4%. Bandingkan dengan 20% tadi.','Ubah 5 kali jadi 2'],
-  [{v:0,b:2},'Kedua batangnya sama panjang','Totalnya tetap 8 kali terlambat, tapi sekarang hanya 2 yang terjadi saat hujan. Saat hujan 2 ÷ 25 = 8%, dan saat tidak hujan 6 ÷ 75 = 8%. Angka 2% di atas batang memakai semua 100 hari.']
+  [{v:0,b:2},'Kedua batangnya sama panjang','Totalnya tetap 8 kali terlambat, tapi sekarang hanya 2 yang terjadi saat hujan. Dari 25 hari hujan, 2 ÷ 25 = 8%. Dari 75 hari tanpa hujan, 6 ÷ 75 = 8%. Angka 2% di atas batang memakai semua 100 hari.']
 ],()=>[pick('v','Hari yang dilihat',['Semua','Hujan','Tidak hujan'])+range('b','Terlambat saat hujan',0,8,5,' kali'),({v,b})=>{
   const s=teks(12,12,'25 hari hujan','var(--deep)','start',TEBAL)+teks(W-11,12,'75 hari tidak hujan','var(--deep)','end',TEBAL)+hari(b,29,v===1?1:v===2?0:-1)
   const n=v===1?25:75,k=v===1?b:8-b,kapan=v===1?'hujan':'tidak hujan'
@@ -153,7 +153,7 @@ define('irisan','7.1',11,'Persegi dan lingkaran','Apakah nilai X membatasi nilai
   }]
 })
 
-define('kulkas','7.1',12,'Rusak duluan','Mana yang rusak lebih dulu?','Atur umur rata-rata kedua barang. Satu titik adalah satu rumah buatan dengan satu kulkas dan satu kompor. Titik hijau berarti kulkasnya rusak duluan. Umur di 200 rumah ini diundi, jadi persentasenya bisa sedikit berbeda dari hitungan.',[
+define('kulkas','7.1',12,'Rusak duluan','Mana yang rusak lebih dulu?','Atur umur rata-rata kedua barang. Satu titik adalah satu rumah di simulasi, dengan satu kulkas dan satu kompor. Titik hijau berarti kulkasnya rusak duluan. Umur di 200 rumah ini diundi, jadi persentasenya bisa sedikit berbeda dari hitungan.',[
   [{a:5,b:10},'Kulkas 5 tahun, kompor 10 tahun','Laju kulkas 0,2 per tahun dan laju kompor 0,1 per tahun. Peluang kulkas rusak duluan 0,2 ÷ 0,3, sekitar 66,7%.','Umur kulkas jadi 10 tahun'],
   [{a:10,b:10},'Umur rata-ratanya sama','Kedua lajunya sama, jadi menurut hitungan peluangnya 50%. Di 200 rumah yang diundi, hasilnya tidak harus tepat 100 rumah.','Umur kompor jadi 5 tahun'],
   [{a:10,b:5},'Sekarang kompor lebih cepat rusak','Laju kompor dua kali laju kulkas. Peluang kulkas rusak duluan tinggal sepertiga.']
@@ -162,24 +162,24 @@ define('kulkas','7.1',12,'Rusak duluan','Mana yang rusak lebih dulu?','Atur umur
   let s=isi(`M${X(0)} ${Y(0)}L${X(30)} ${Y(30)}H${X(0)}Z`,MUDA)+isi(`M${X(0)} ${Y(0)}L${X(30)} ${Y(30)}V${Y(0)}Z`,'#fbeadd')
   s+=t.map(([x,y])=>titik(X(Math.min(30,x)),Y(Math.min(30,y)),2.3,x<y?'var(--green)':'var(--rust)','opacity=".8"')).join('')+ruas(X(0),Y(0),X(30),Y(30),'var(--deep)',PUTUS)
   s+=sumbu(X,160,[0,10,20,30])+[10,20,30].map(v=>teks(30,Y(v)+4.5,v,'var(--quiet)','end')).join('')+teks(10,12,'Umur kompor (tahun)','var(--quiet)','start')
-  return [svg(W,184,s,`Dari 200 rumah buatan, kulkas rusak duluan di ${dulu} rumah. Menurut hitungan peluangnya ${tulisP(p)}`)+hint('Umur kulkas (tahun)')+metrics(['Menurut hitungan',pct(p)],['Di 200 rumah ini',pct(dulu/200),dulu+' rumah']),`Laju kulkas 1/${a} dan laju kompor 1/${b} per tahun. Peluang kulkas rusak duluan ${b} ÷ (${a} + ${b}) = ${pct(p)}.${luar?` Ada ${luar} rumah di luar gambar, ditaruh di tepi.`:''}`]
+  return [svg(W,184,s,`Dari 200 rumah di simulasi, kulkas rusak duluan di ${dulu} rumah. Menurut hitungan peluangnya ${tulisP(p)}`)+hint('Umur kulkas (tahun)')+metrics(['Menurut hitungan',pct(p)],['Di 200 rumah ini',pct(dulu/200),dulu+' rumah']),`Laju kulkas 1/${a} dan laju kompor 1/${b} per tahun. Peluang kulkas rusak duluan ${b} ÷ (${a} + ${b}) = ${pct(p)}.${luar?` Ada ${luar} rumah di luar gambar, ditaruh di tepi.`:''}`]
 }])
 
 const cauchyEkor=c=>1-2/Math.PI*Math.atan(c)
-define('cauchy','7.1',13,'Ekor Cauchy','Seberapa sering hasilnya jauh dari nol?','Jingga adalah kurva Cauchy, yaitu distribusi X dibagi Y. Hijau adalah Normal baku. Geser jaraknya untuk menghitung peluang hasil lebih jauh dari nol, di kedua sisi. Gambar berhenti di −12 dan 12, tapi persentasenya ikut menghitung ekor di luar gambar.',[
-  [{c:1},'Lebih jauh dari 1','Untuk Cauchy peluangnya tepat 50%. Untuk Normal baku sekitar 31,7%.','Geser ke 3'],
-  [{c:3},'Lebih jauh dari 3','Cauchy masih memberi sekitar 20,5%. Normal tinggal 0,27%.','Geser ke 10'],
-  [{c:10},'Lebih jauh dari 10','Sekitar 1 dari 16 angka Cauchy masih sejauh ini. Untuk Normal baku, hampir tidak pernah terjadi.']
+define('cauchy','7.1',13,'Ekor Cauchy','Seberapa sering hasilnya jauh dari nol?','Jingga adalah kurva Cauchy, yaitu distribusi X dibagi Y. Hijau adalah Normal baku. Geser jaraknya untuk menghitung peluang hasilnya lebih jauh dari nol daripada jarak itu, ke kiri maupun ke kanan. Gambar berhenti di −12 dan 12, tapi persentasenya ikut menghitung ekor di luar gambar.',[
+  [{c:1},'Jaraknya dari nol lebih dari 1','Untuk Cauchy peluangnya tepat 50%. Untuk Normal baku sekitar 31,7%.','Geser ke 3'],
+  [{c:3},'Jaraknya dari nol lebih dari 3','Cauchy masih memberi sekitar 20,5%. Normal tinggal 0,27%.','Geser ke 10'],
+  [{c:10},'Jaraknya dari nol lebih dari 10','Sekitar 1 dari 16 angka Cauchy masih sejauh ini. Untuk Normal baku, hampir tidak pernah terjadi.']
 ],()=>[range('c','Jarak dari nol',.5,10,1,'',.5),({c})=>{
   const X=skalaX(-12,12,12,12),Y=skalaY(.43,140,24),f=t=>1/(Math.PI*(1+t*t)),a=cauchyEkor(c),b=2*ekor(c)
   let s=isi(daerah(f,-12,-c,X,Y,160)+daerah(f,c,12,X,Y,160),'#f3b78d')+isi(daerah(phi,-12,-c,X,Y,160)+daerah(phi,c,12,X,Y,160),HIJAU)
   s+=lekuk(garis(f,-12,12,X,Y,240),'var(--rust)')+lekuk(garis(phi,-12,12,X,Y,240))+sumbu(X,140,[-10,-5,0,5,10])+ruas(X(-12),140,X(12),140,'#879b98')
   s+=ruas(X(-c),24,X(-c),140,'var(--deep)',PUTUS)+ruas(X(c),24,X(c),140,'var(--deep)',PUTUS)+teks(12,14,'Cauchy','var(--rust)','start',TEBAL)+teks(W-12,14,'Normal baku','var(--green)','end',TEBAL)
-  return [svg(W,164,s,`Peluang lebih jauh dari ${num(c)}. Cauchy ${tulisP(a)}, Normal baku ${tulisP(b)}`)+metrics(['Cauchy',pct(a)],['Normal baku',pct(b)]),`Dari 1.000 angka Cauchy, rata-rata ada ${number(Math.round(1000*a))} yang lebih jauh dari ${num(c)}. Untuk Normal baku, ${1000*b<.5?'rata-ratanya kurang dari satu':'rata-rata ada '+number(Math.round(1000*b))}.`]
+  return [svg(W,164,s,`Peluang jaraknya dari nol lebih dari ${num(c)}. Cauchy ${tulisP(a)}, Normal baku ${tulisP(b)}`)+metrics(['Cauchy',pct(a)],['Normal baku',pct(b)]),`Dari 1.000 angka Cauchy, rata-rata ada ${number(Math.round(1000*a))} yang jaraknya dari nol lebih dari ${num(c)}. Untuk Normal baku, ${1000*b<.5?'rata-ratanya kurang dari satu':'rata-rata ada '+number(Math.round(1000*b))}.`]
 }])
 
-define('lampu','7.1',14,'Asal lampu','Lampumu buatan pabrik mana?','Umur rata-rata lampu pabrik A 4 tahun dan pabrik B 1 tahun. Pilih informasi yang kamu punya. Kurva menunjukkan peluang lampu itu buatan pabrik B.',[
-  [{k:0,t:0,p:50},'Mati hampir saat dinyalakan','Lampu dari B mati empat kali lebih cepat, jadi peluangnya 80% buatan B.','Mati di umur 2 tahun'],
+define('lampu','7.1',14,'Asal lampu','Lampumu buatan pabrik mana?','Umur rata-rata lampu pabrik A 4 tahun dan pabrik B 1 tahun. Pilih yang kamu tahu, lampunya mati di sekitar umur t atau masih menyala setelah t tahun. Kurva menunjukkan peluang lampu itu buatan pabrik B.',[
+  [{k:0,t:0,p:50},'Mati hampir saat dinyalakan','Di awal, kerapatan lampu B empat kali kerapatan lampu A. Jadi peluangnya 80% buatan B.','Mati di umur 2 tahun'],
   [{k:0,t:2,p:50},'Mati di umur 2 tahun','Umur yang lebih panjang lebih cocok dengan pabrik A. Peluang B turun menjadi sekitar 47%.','Mati di umur 8 tahun'],
   [{k:0,t:8,p:50},'Mati di umur 8 tahun','Kita tahu lampunya mati di umur 8 tahun. Peluang buatan B sekitar 0,98%.','Ganti jadi masih menyala'],
   [{k:1,t:8,p:50},'Masih menyala setelah 8 tahun','Ini informasi yang berbeda, karena kita belum tahu kapan lampunya mati. Peluang buatan B sekitar 0,25%.']
@@ -192,9 +192,9 @@ define('lampu','7.1',14,'Asal lampu','Lampumu buatan pabrik mana?','Umur rata-ra
 }])
 
 // ---------------------------------------------------------------- 7.2
-define('pasangan','7.2',0,'Semua pasangan','Berapa rata-rata lama menunggu?','Pilih jarak antara waktu datang yang mungkin, dari pukul 12.00 sampai 13.00. Keduanya ikut dihitung, jadi tiap 10 menit ada 7 waktu. Satu kotak adalah satu pasangan waktu, dan semuanya sama mungkin. Makin jingga, makin lama menunggu.',[
+define('pasangan','7.2',0,'Semua pasangan','Berapa rata-rata lama menunggu?','Pilih waktu datang yang boleh, misalnya tiap 10 menit. Artinya mereka bisa datang pukul 12.00, 12.10, 12.20, dan seterusnya sampai 13.00, jadi ada 7 waktu. Satu kotak adalah satu pasangan waktu, dan semuanya sama mungkin. Makin jingga, makin lama menunggu.',[
   [{n:3},'Tiga waktu datang','Angka di kotak adalah lama menunggu dalam menit. Jumlah kesembilan angkanya 240, lalu dibagi 9.','Setiap 10 menit'],
-  [{n:7},'Tujuh waktu datang','Dari 12.00 sampai 13.00 tiap 10 menit ada 7 waktu, termasuk keduanya. Jadi ada 7 × 7 = 49 pasangan. Rata-ratanya turun menjadi sekitar 22,9 menit.','Setiap menit'],
+  [{n:7},'Tujuh waktu datang','Waktunya 12.00, 12.10, dan seterusnya sampai 13.00. Ada 7 waktu untuk setiap teman, jadi ada 7 × 7 = 49 pasangan. Rata-ratanya turun menjadi sekitar 22,9 menit.','Setiap menit'],
   [{n:61},'Setiap menit','Dari 12.00 sampai 13.00 ada 61 pilihan waktu, karena pukul 12.00 dan 13.00 ikut dihitung. Jadi ada 61 × 61 = 3.721 pasangan. Rata-ratanya sekitar 20,3 menit. Kalau semua waktu di antaranya juga boleh, hasilnya tepat 20 menit.']
 ],()=>[choose('n','Waktu datang yang mungkin',[[3,'Tiap 30 menit'],[7,'Tiap 10 menit'],[13,'Tiap 5 menit'],[61,'Tiap menit']],3),({n})=>{
   const sisi=196,u=sisi/n,x0=66,y0=22,langkah=60/(n-1)
@@ -220,7 +220,7 @@ define('janjian','7.2',2,'Coba janjian','Seberapa dekat simulasi dengan 20 menit
     const X=skalaX(0,60,28,28),w=Math.abs(a-b)
     let s=ruas(X(a),66,X(b),66,JINGGA,'style="stroke-width:9"')+sumbu(X,92,[0,15,30,45,60],jam)+ruas(X(a),66,X(a),92,'#879b98',PUTUS)+ruas(X(b),66,X(b),92,'#879b98',PUTUS)+titik(X(a),66,7,BIRU,'stroke="#fff" stroke-width="1.5"')+titik(X(b),66,7,'var(--green)','stroke="#fff" stroke-width="1.5"')
     s+=label(X(a),30,'Teman pertama',BIRU)+label(X(b),50,'Teman kedua','var(--green)')
-    return [svg(W,116,s,`Teman pertama datang ${jam(a)}, teman kedua ${jam(b)}. Menunggu ${w} menit`)+metrics(['Menunggu',w+' menit'],['Datang duluan',w?jam(Math.min(a,b)):'Bersamaan']),w?`${jam(Math.max(a,b))} dikurangi ${jam(Math.min(a,b))} sama dengan ${w} menit. Urutan datangnya tidak mengubah lama menunggu.`:'Keduanya datang bersamaan, jadi tidak ada yang menunggu.']
+    return [svg(W,116,s,`Teman pertama datang ${jam(a)}, teman kedua ${jam(b)}. Menunggu ${w} menit`)+metrics(['Menunggu',w+' menit'],['Datang duluan',w?jam(Math.min(a,b)):'Bersamaan']),w?`${jam(Math.max(a,b))} dikurangi ${jam(Math.min(a,b))} sama dengan ${w} menit. Lama menunggunya sama, siapa pun yang datang duluan.`:'Keduanya datang bersamaan, jadi tidak ada yang menunggu.']
   }
   const t=seq(m,()=>60*Math.abs(Math.random()-Math.random())),h=Array(12).fill(0)
   t.forEach(x=>h[Math.min(11,Math.floor(x/5))]++)
@@ -243,7 +243,7 @@ define('timbangan','7.2',3,'Dua timbangan','Rata-rata berapa beda hasilnya?','At
 // ---------------------------------------------------------------- 7.3
 const SUHU=[28,30,32,34]
 const kov=(a,b)=>rerata(a.map((x,i)=>x*b[i]))-rerata(a)*rerata(b)
-define('esteh','7.3',0,'Empat hari','Hari mana yang membuat kovariansnya positif?','Setiap titik adalah satu hari. Luas kotaknya sama dengan hasil kali kedua selisih dari rata-rata. Kotak hijau bernilai positif dan kotak jingga negatif. Kovariansnya adalah rata-rata keempat hasil kali itu.',[
+define('esteh','7.3',0,'Empat hari','Hari mana yang membuat kovariansnya positif?','Setiap titik adalah satu hari. Kotaknya dibentuk oleh selisih suhu dan selisih penjualan dari rata-ratanya. Luas kotak adalah besar hasil kalinya. Warna hijau berarti hasil kalinya positif, dan jingga berarti negatif. Kovariansnya adalah rata-rata keempat hasil kali itu.',[
   [{h:1,g:60},'Hari pertama','Suhunya 3 °C di bawah rata-rata dan penjualannya 20 gelas di bawah rata-rata. Hasil kalinya +60.','Lihat keempat hari'],
   [{h:0,g:60},'Keempat hari','Semua kotaknya hijau. Jumlah hasil kalinya 140. Kita mencari rata-rata dari empat hari ini saja, jadi dibagi 4 dan hasilnya 35.','Hari keempat jadi 0 gelas'],
   [{h:0,g:0},'Hari terpanas tidak laku','Misalnya warung tutup di hari keempat. Rata-rata penjualannya ikut turun, dan kovariansnya menjadi negatif.']
@@ -275,7 +275,7 @@ define('nol','7.3',2,'Kovarians nol','Apakah nol berarti tidak ada hubungan?','X
 }])
 
 define('satuan','7.3',4,'Ganti satuan','Apa yang berubah kalau satuannya diganti?','Empat hari dan semua titiknya tetap sama. Ganti satuan suhu atau satuan penjualan, lalu lihat kovarians dan korelasinya.',[
-  [{s:0,g:0},'Celsius dan gelas','Kovariansnya 35. Dibagi hasil kali kedua simpangan baku, korelasinya sekitar 0,99.','Ganti ke Fahrenheit'],
+  [{s:0,g:0},'Celsius dan gelas','Kovariansnya 35. Kalau dibagi dengan hasil kali kedua simpangan baku, hasilnya sekitar 0,99. Itu korelasinya.','Ganti ke Fahrenheit'],
   [{s:1,g:0},'Fahrenheit dan gelas','Setiap selisih suhu menjadi 1,8 kali lebih besar. Kovariansnya naik menjadi 63, tapi korelasinya tetap.','Ganti gelas ke lusin'],
   [{s:1,g:1},'Fahrenheit dan lusin','Satu lusin adalah 12 gelas, jadi kovariansnya dibagi 12. Korelasinya masih sekitar 0,99.']
 ],()=>[pick('s','Satuan suhu',['Celsius','Fahrenheit'])+pick('g','Satuan penjualan',['Gelas','Lusin']),({s:f,g:l})=>{
@@ -330,7 +330,7 @@ define('pesanan','7.4',0,'Isi pesanan','Berapa peluang isi pesanan ini?','Atur b
 }])
 
 const KAT=[['Kopi',.5],['Teh',.3],['Jus',.2],['Teh atau jus',.5]]
-define('gabung','7.4',3,'Gabungkan','Bagaimana kalau dua minuman dihitung bersama?','Pilih minuman yang dihitung. Pesanan lain dianggap bukan minuman itu, jadi hanya ada dua kemungkinan untuk setiap orang.',[
+define('gabung','7.4',3,'Gabungkan','Bagaimana kalau dua minuman dihitung bersama?','Pilih minuman yang dihitung. Untuk setiap orang hanya ada dua kemungkinan, memesan minuman itu atau tidak.',[
   [{g:1},'Hitung teh saja','Setiap orang memesan teh dengan peluang 0,3. Banyak tehnya mengikuti Bin(10, 0,3).','Hitung jus saja'],
   [{g:2},'Hitung jus saja','Peluangnya 0,2, jadi batangnya bergeser ke kiri.','Gabungkan teh dan jus'],
   [{g:3},'Teh atau jus','Peluang satu orang memilih salah satunya 0,3 + 0,2 = 0,5. Banyaknya mengikuti Bin(10, 0,5).']
@@ -375,7 +375,7 @@ define('total','7.4',7,'Total tetap atau acak','Apakah banyak kopi memberi petun
 }])
 
 // ---------------------------------------------------------------- 7.5
-define('sensor','7.5',0,'Dua sensor','Apa yang terjadi kalau kedua angkanya dijumlahkan?','Ada 400 pengukuran buatan. Pilih angka yang digambar. Di histogram, titik hitam menunjukkan perkiraan tinggi batang dari peluang teoretisnya. Batang paling ujung juga memuat angka yang lebih jauh.',[
+define('sensor','7.5',0,'Dua sensor','Apa yang terjadi kalau kedua angkanya dijumlahkan?','Ada 400 pengukuran hasil simulasi. Pilih angka yang digambar. Di histogram, titik hitam menunjukkan perkiraan tinggi batang dari peluang teoretisnya. Batang paling ujung juga memuat angka yang lebih jauh.',[
   [{k:0},'Angka dari sensor B','Dilihat sendiri, angka dari B mengikuti N(0, 1), sama seperti angka dari A.','Lihat pasangannya'],
   [{k:1},'Pasangan A dan B','B selalu sama dengan A atau lawan tandanya. Semua titik jatuh di dua garis, dan tidak ada yang di luar garis itu.','Jumlahkan keduanya'],
   [{k:2},'Jumlahnya','Saat tandanya dibalik, jumlahnya tepat 0. Peluangnya 50%, jadi muncul satu batang yang sangat tinggi.']
@@ -394,7 +394,7 @@ define('sensor','7.5',0,'Dua sensor','Apa yang terjadi kalau kedua angkanya diju
     const teori=seq(n,i=>{const c=(i-2*R)*.5;return 400*((i===n-1?1:G(c+.25))-(i?G(c-.25):0))}),X=skalaX(-R-.3,R+.3,14,14),Y=skalaY(Math.max(...h,...teori)*1.06,140,26),w=X(.5)-X(0)-1.5
     const nol=v.filter(x=>x===0).length
     const s=h.map((m,i)=>batang(X((i-2*R)*.5),140,Y(m),w,k&&i===2*R?'var(--rust)':HIJAU,'')).join('')+teori.map((m,i)=>titik(X((i-2*R)*.5),Y(m),2.5,'var(--deep)','stroke="#fff" stroke-width=".8"')).join('')+ruas(X(-R),140,X(R),140,'#879b98')+(k?[-6,-4,-2,0,2,4,6]:[-4,-2,0,2,4]).map(a=>teks(X(a),158,num(a))).join('')+teks(10,14,'● perkiraan teoretis','var(--deep)','start')
-    return [svg(W,164,s,k?`Jumlah A dan B tepat 0 pada ${nol} dari 400 pengukuran`:'Sebaran angka dari sensor B mengikuti Normal baku')+hint(k?'A + B':'Angka dari sensor B')+(k?metrics(['Jumlahnya tepat 0',nol+' kali','dari 400'],['Menurut hitungan','50%']):metrics(['Rata-rata 400 angka',num(rerata(v))],['Menurut hitungan','0'])),k?`Batang jingga memuat ${nol} jumlah yang tepat 0 dan beberapa jumlah lain yang dekat dengan 0. Normal tidak pernah memberi peluang 50% untuk satu angka, kecuali kalau hasilnya selalu sama.`:'Membalik tanda dengan koin tidak mengubah sebaran ini, karena Normal baku simetris.']
+    return [svg(W,164,s,k?`Jumlah A dan B tepat 0 pada ${nol} dari 400 pengukuran`:'Sebaran angka dari sensor B mengikuti Normal baku')+hint(k?'A + B':'Angka dari sensor B')+(k?metrics(['Jumlahnya tepat 0',nol+' kali','dari 400'],['Menurut hitungan','50%']):metrics(['Rata-rata 400 angka',num(rerata(v))],['Menurut hitungan','0'])),k?`Batang jingga memuat ${nol} jumlah yang tepat 0 dan beberapa jumlah lain yang dekat dengan 0. Distribusi Normal tidak pernah memberi peluang 50% pada satu angka. Kalau variansnya lebih dari nol, peluang setiap angka 0%. Kalau hasilnya selalu sama, peluangnya 100%.`:'Membalik tanda dengan koin tidak mengubah sebaran ini, karena Normal baku simetris.']
   }]
 })
 
@@ -411,14 +411,14 @@ define('elips','7.5',3,'Atur korelasi','Bagaimana korelasi mengubah bentuknya?',
   s+=satu?ruas(X(-2.9),Y(-r*2.9),X(2.9),Y(r*2.9),'var(--rust)','style="stroke-width:4"'):isi(el(R9),MUDA,'stroke="#48aa90" stroke-width="2"')+isi(el(R5),HIJAU,'fill-opacity=".55" stroke="#2f8f77" stroke-width="2"')
   s+=[-4,-2,0,2,4].map(v=>teks(X(v),182,num(v))).join('')+[-2,2].map(v=>teks(28,Y(v)+4.5,num(v),'var(--quiet)','end')).join('')+teks(10,14,'Y','var(--quiet)','start')
   const f=1/(2*Math.PI*tau)
-  return [svg(W,188,s,`Korelasi ${num(r)}. ${satu?'Semua titik di satu garis':'Kerapatan di tengah '+num(f,3)}`)+hint('X')+metrics(['√(1 − ρ²)',kira(tau)],['Kerapatan di (0, 0)',satu?'Tidak ada':num(f,3)]),satu?`Y selalu sama dengan ${r>0?'':'−'}X, dan garisnya berlanjut di luar gambar. Di sini tidak ada daerah 50% dan 90%. Rumus PDF-nya membagi dengan √(1 − ρ²) = 0, jadi tidak bisa dipakai.`:`Kerapatan di tengah 1 ÷ (2π√(1 − ρ²)) ≈ ${num(f,3)}, dihitung sebelum akarnya dibulatkan. ${r?'Makin dekat korelasinya ke −1 atau 1, makin sempit elipsnya dan makin tinggi kerapatan di tengahnya.':'Di Normal bivariat, korelasi nol berarti X dan Y saling bebas.'}`]
+  return [svg(W,188,s,`Korelasi ${num(r)}. ${satu?'Semua titik di satu garis':'Kerapatan di tengah '+num(f,3)}`)+hint('X')+metrics(['√(1 − ρ²)',kira(tau)],['Kerapatan di (0, 0)',satu?'Tidak ada':num(f,3)]),satu?`Y selalu sama dengan ${r>0?'':'−'}X, dan garisnya berlanjut di luar gambar. Karena itu elips 50% dan 90% tidak bisa digambar. Rumus PDF-nya membagi dengan √(1 − ρ²) = 0, jadi tidak bisa dipakai.`:`Kerapatan di tengah 1 ÷ (2π√(1 − ρ²)) ≈ ${num(f,3)}, dihitung sebelum akarnya dibulatkan. ${r?'Makin dekat korelasinya ke −1 atau 1, makin sempit elipsnya dan makin tinggi kerapatan di tengahnya.':'Di Normal bivariat, korelasi nol berarti X dan Y saling bebas.'}`]
 }])
 
 define('selisih','7.5',5,'Jumlah dan selisih','Apakah jumlahnya memberi petunjuk tentang selisihnya?','X dan Y diambil secara terpisah dari distribusi yang sama, jadi keduanya saling bebas. Pilih N(0, 1), atau seragam dari −1 sampai 1. Letak mendatar setiap titik adalah X + Y, dan letak tegaknya X − Y. Garis jingga menunjukkan jumlah yang sudah diketahui.',[
   [{k:0,s:0},'Dua angka Normal','X dan Y masing-masing dari N(0, 1). Titiknya menyebar sama ke semua arah. Kalau jumlahnya 0, simpangan baku selisihnya sekitar 1,41.','Ubah jumlah jadi 1,5'],
   [{k:0,s:1.5},'Simpangan bakunya tetap','Jumlahnya sekarang 1,5, tapi sebaran selisihnya tidak berubah. Jumlah dan selisihnya saling bebas.','Ganti ke seragam'],
   [{k:1,s:1.5},'Dua angka seragam','X dan Y sekarang masing-masing seragam dari −1 sampai 1, dan tetap saling bebas. Kalau jumlahnya 1,5, selisihnya hanya bisa dari −0,5 sampai 0,5.','Ubah jumlah jadi 0'],
-  [{k:1,s:0},'Rentangnya melebar','Kalau jumlahnya 0, selisihnya bisa dari −2 sampai 2. Jadi jumlahnya memberi petunjuk, walaupun kovariansnya tetap nol.']
+  [{k:1,s:0},'Rentangnya melebar','Kalau jumlahnya 0, selisihnya bisa dari −2 sampai 2. Jadi jumlahnya memberi petunjuk tentang selisihnya, walaupun kovarians jumlah dan selisih tetap nol.']
 ],()=>{
   const awan=[seq(500,()=>[acakZ(),acakZ()]),seq(500,()=>[2*Math.random()-1,2*Math.random()-1])].map(a=>a.map(([x,y])=>[x+y,x-y]))
   return [pick('k','Asal X dan Y',['N(0, 1)','Seragam −1 sampai 1'])+range('s','Jumlah yang diketahui',-1.5,1.5,0,'',.5),({k,s:j})=>{
@@ -430,7 +430,7 @@ define('selisih','7.5',5,'Jumlah dan selisih','Apakah jumlahnya memberi petunjuk
   }]
 })
 
-define('sampel','7.5',6,'Rata-rata dan varians','Apakah rata-rata sampel memberi petunjuk tentang variansnya?','Setiap titik adalah satu sampel berisi 5 angka. Kedua pilihan data punya rata-rata 1 dan varians 1. Bandingkan pola titiknya.',[
+define('sampel','7.5',6,'Rata-rata dan varians','Apakah rata-rata sampel memberi petunjuk tentang variansnya?','Setiap titik adalah satu sampel berisi 5 angka. Letak mendatarnya rata-rata sampel, dan letak tegaknya varians sampel. Kelima angka itu diambil dari distribusi dengan rata-rata 1 dan varians 1. Ganti distribusinya, lalu bandingkan pola titiknya.',[
   [{k:0},'Data Normal','Menurut hitungan, korelasinya nol. Untuk data Normal, rata-rata dan varians sampelnya bahkan saling bebas.','Ganti ke Eksponensial'],
   [{k:1},'Data Eksponensial','Titiknya cenderung naik ke kanan. Sampel dengan angka yang sangat besar punya rata-rata dan varians yang besar.','Ambil sampel baru'],
   [{k:1,act:'ulang'},'Sampel baru','Korelasi dari 300 titik ini berubah sedikit. Menurut hitungan, nilainya sekitar 0,69.']
@@ -465,7 +465,7 @@ define('campur','7.5',7,'Campur dua angka','Bagaimana membuat pasangan yang berk
 // ---------------------------------------------------------------- 7.6
 define('anabeni','7.6',0,'Ana dan Beni','Dibagi 100 hari atau 25 hari hujan?','Pilih orang dan pertanyaannya. Sel jingga adalah hari yang dihitung. Sel hijau adalah semua hari yang menjadi pembaginya.',[
   [{o:0,q:0},'Hujan dan terlambat','Ana terlambat di 5 hari hujan. Pembaginya semua 100 hari. Ini peluang dari distribusi bersama.','Tanya terlambat saja'],
-  [{o:0,q:1},'Terlambat, tanpa melihat cuaca','Jumlahkan hari hujan dan tidak hujan, 5 + 3 = 8. Pembaginya masih 100. Ini peluang marginal.','Tanya kalau hujan'],
+  [{o:0,q:1},'Terlambat, tanpa melihat cuaca','Jumlahkan keterlambatan di hari hujan dan di hari tanpa hujan, 5 + 3 = 8 kali. Pembaginya masih 100. Ini peluang marginal.','Tanya kalau hujan'],
   [{o:0,q:2},'Terlambat kalau hujan','Sekarang pembaginya hanya 25 hari hujan. Ini peluang bersyarat, dan hasilnya 20%.','Ganti ke Beni'],
   [{o:1,q:2},'Beni saat hujan','Jumlah hari hujan dan jumlah terlambatnya sama dengan Ana. Tapi Beni hanya terlambat di 2 hari hujan, yaitu 8%.']
 ],()=>[pick('o','Orang',['Ana','Beni'])+pick('q','Peluang yang dicari',['Hujan dan terlambat','Terlambat','Terlambat kalau hujan']),({o,q})=>{
