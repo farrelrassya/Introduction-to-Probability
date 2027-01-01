@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§13.5 · R dan Python · Introduction to Probability</title>
+<meta name="description" content="Angka 50 adalah 10 kendaraan per menit dikali 5 menit. Itu rata-rata dari banyak catatan, bukan jumlah yang pasti di satu catatan.">
+<link rel="icon" href="die.svg" type="image/svg+xml">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="conditional.css?v=2.1">
+<link rel="stylesheet" href="flow.css?v=4.0">
+<link rel="stylesheet" href="volume.css?v=1.3">
+<link rel="stylesheet" href="chapters.css?v=1.2">
+<link rel="stylesheet" href="chapter-13.css?v=1.0">
+<script defer src="learn.js?v=1.4"></script>
+<script defer src="chapter-13.js?v=1.0"></script>
+<link rel="stylesheet" href="proof.css?v=1.1">
+<script defer src="proof.js?v=1.1"></script>
+</head>
+<body data-chapter="13" data-section="13.5">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+<nav aria-label="Sumber belajar"><a href="https://github.com/farrelrassya/Introduction-to-Probability" class="gh">GitHub ↗</a><a class="outline" href="chapter-13.html#daftar">Daftar isi</a></nav></div></header>
+<noscript>Aktifkan JavaScript untuk mencoba simulasi dan kuis. Penjelasan dan rumus tetap bisa dibaca.</noscript>
+<div class="wrap layout"><aside><details open id="chapters"><summary>Chapter 13 <small>Daftar isi</small></summary>
+<div class="links"><a href="poisson-one-dimension.html" data-progress="13.1"><span>13.1</span> Menghitung dan menunggu kendaraan<i></i></a><a href="conditioning-superposition-thinning.html" data-progress="13.2"><span>13.2</span> Memakai informasi jumlah, menggabungkan, dan memilah<i></i></a><a href="poisson-multiple-dimensions.html" data-progress="13.3"><span>13.3</span> Titik di bidang dan di ruang<i></i></a><a href="recap-13.html" data-progress="13.4"><span>13.4</span> Rangkuman proses Poisson<i></i></a><a href="lab-13.html" aria-current="page" data-progress="13.5"><span>13.5</span> Praktik R dan Python<i></i></a></div></details><div class="track"><progress max="5" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
+<main id="main"><div class="intro"><p class="eyebrow">§13.5 &nbsp; / &nbsp; Praktik R dan Python</p><h1>Rata-rata lewat 10 kendaraan per menit. Kenapa grafik setelah 5 menit tidak selalu berakhir di 50?</h1><p>Angka 50 adalah 10 kendaraan per menit dikali 5 menit. Itu rata-rata dari banyak catatan, bukan jumlah yang pasti di satu catatan.</p><p class="firstIdea">Kode di halaman ini lebih dulu mengundi jumlah kendaraannya dari Pois(50). Sesudah itu waktu lewatnya diundi merata di 5 menit itu dan diurutkan. Grafik tangga naik satu di setiap waktu lewat, jadi ujungnya tepat di jumlah yang terundi.</p></div>
+<nav class="shortcut" aria-label="Langsung ke eksperimen"><a href="#tangga">Tangga hitungan ↓</a><a href="#pisahkode">Dua tangga dari satu catatan ↓</a><a href="#persegi">Titik di persegi ↓</a><a href="#kode">Kode ↓</a><a href="#quiz">Kuis ↓</a></nav><details class="formulaNav" id="rumus"><summary>Rumus dan penurunan <span>3</span></summary><div><a href="#rumus-1">Tinggi tangga di waktu t ↓</a><a href="#rumus-2">Jumlah kejadian setiap tipe ↓</a><a href="#rumus-3">Jumlah titik di persegi ↓</a></div></details>
+<section class="lab" id="tangga" aria-labelledby="tangga-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="tangga-title">Berapa tinggi tangganya di menit ke-t?</h2></div><p class="instruction">Tangga naik satu setiap ada kendaraan yang lewat. Garis putus adalah rata-ratanya, yaitu laju dikali waktu. Geser t dan baca tingginya.</p><div class="workspace" data-lab="tangga"></div></section>
+<section class="prose"><h2>Membuat kejadian di (0, L]</h2><p>Kode pertama membuat waktu lewat kendaraan selama 5 menit dengan laju 10 per menit. Selangnya ditulis (0, 5], jadi menit ke-0 tidak ikut dan menit ke-5 ikut. Di <a href="conditioning-superposition-thinning.html#rumus-5">Jumlah dulu, lalu letaknya</a> di §13.2 kita sudah melihat kenapa dua langkah ini cukup.</p><ul><li><code>L</code> adalah panjang selangnya dan <code>lambda</code> lajunya. Di Python namanya <code>lam</code>, karena <code>lambda</code> punya arti khusus.</li><li><code>rpois(1, lambda * L)</code> mengundi satu jumlah kendaraan dari Pois(50). Di NumPy perintahnya <code>rng.poisson(lam * L)</code>.</li><li><code>runif(n, 0, L)</code> mengundi n letak yang merata, lalu <code>sort</code> mengurutkannya dari yang paling awal.</li></ul><p>Di <a href="lab-05.html">§5.9</a> kita membuat kejadian dengan menjumlahkan jeda. Cara itu menetapkan jumlah kejadiannya, sedangkan kode ini menetapkan panjang selangnya. Kode kedua memakai cara jeda supaya keduanya bisa dibandingkan.</p><div class="equation" id="rumus-1" tabindex="-1"><h3>Tinggi tangga di waktu t</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mtext>banyak&#x000A0;</mtext><msub><mi>T</mi><mi>j</mi></msub><mtext>&#x000A0;yang&#x000A0;</mtext><mo>&#x02264;</mo><mi>t</mi></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-1-story"><h4>Story Proof</h4><p>Mulai dari tinggi 0 di waktu 0. Setiap kali ada kejadian, naik satu anak tangga. Kalau kejadiannya di waktu 0,4, 0,7, dan 1,2, tingginya 1 mulai dari 0,4, lalu 2 mulai dari 0,7, lalu 3 mulai dari 1,2.</p><p>Di waktu 1,0 tingginya 2, karena ada dua kejadian sampai saat itu. Tepat di waktu 1,2 tingginya sudah 3. Sesudah kejadian terakhir, garisnya mendatar sampai waktu L.</p></section><section class="proof" data-proof="rigorous" id="rumus-1-rigorous"><h4>Rigorous Proof</h4><ol><li>Urutkan waktu kejadiannya. N(t) menghitung kejadian di (0, t], jadi kejadian yang tepat di waktu t ikut dihitung.</li><li>Di antara dua kejadian yang berurutan, hitungannya tidak berubah. Jadi garisnya mendatar di sana.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>j</mi><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>T</mi><mi>j</mi></msub><mo>&#x02264;</mo><mi>t</mi><mo>&#x0003C;</mo><msub><mi>T</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></math></div></li><li>Di waktu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>j</mi></msub></mrow></math> nilainya sudah j, dan sedikit sebelumnya masih j − 1. Fungsi seperti ini disebut kontinu dari kanan, sama seperti <a href="cdf.html#rumus-1">Dari batang ke tangga</a> di §3.6.</li><li>Rata-rata tingginya naik lurus, karena N(t) ∼ Pois(λt).<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>t</mi><mo>&#x0002C;</mo><mspace width="1em" /><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mspace width="1em" /><mo>&#x0003D;</mo><mn>10</mn><mo>&#x000B7;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>50</mn></mrow></math></div></li></ol></section></div></div></div></details></div></section>
+<section class="prose"><h2>Membaca grafik tangga</h2><p>Baca grafiknya dari kiri ke kanan. Sumbu datar adalah waktu dalam menit, dari 0 sampai 5. Sumbu tegak adalah jumlah kendaraan sejak menit ke-0. Garis putus di gambar adalah rata-rata 10t. Tangganya biasanya bergerak di sekitar garis itu, tapi bisa beberapa kejadian di atas atau di bawahnya.</p><p>Simpangan baku jumlah di akhir adalah akar dari 50, sekitar 7,1. Jadi tangga yang berhenti di 43 atau 57 belum menandakan kesalahan di kode.</p><p>Perintah <code>plot(t, 1:n, type = "s")</code> hanya menggambar dari kejadian pertama sampai kejadian terakhir. Kode di sini menambahkan titik (0, 0) di awal dan (L, n) di ujung. Dengan begitu tangganya mulai dari nol dan garis terakhirnya sampai ke batas selang.</p><p>Ada satu jebakan di R. Kalau n = 0, perintah <code>1:n</code> menjadi <code>1:0</code>, dan isinya dua angka, yaitu 1 dan 0. Padahal tidak ada kejadian sama sekali. Perintah <code>seq_len(n)</code> memberi daftar kosong, jadi kodenya tetap benar. Di Python, <code>np.arange(1, n + 1)</code> juga kosong untuk n = 0.</p></section>
+<section class="prose"><h2>Memilah kejadian dengan koin</h2><p>Sesudah waktunya ada, kode mengundi satu tanda untuk setiap kejadian. Tanda 1 muncul dengan peluang p = 0,3 dan berarti tipe 1. Tanda 0 berarti tipe 2. Di R, <code>t[y == 1]</code> mengambil waktu semua kejadian bertanda 1.</p><div class="equation" id="rumus-2" tabindex="-1"><h3>Jumlah kejadian setiap tipe</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>y</mi><mi>j</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>n</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>n</mi><mo>&#x02212;</mo><msub><mi>n</mi><mn>1</mn></msub></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>p</mi><mi>L</mi><mo>&#x0002C;</mo><mspace width="1em" /><mi>E</mi><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mi>L</mi></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-2-story"><h4>Story Proof</h4><p>Dari rata-rata 50 kejadian, 30% mendapat tanda 1. Jadi rata-rata ada 15 kejadian tipe 1 dan 35 kejadian tipe 2. Angka di satu kali jalan tidak selalu sama dengan itu.</p><p>Jangan bingung dengan dua pernyataan ini. Kalau n sudah terundi, misalnya 52, dan tipe 1 ada 17, tipe 2 pasti 35. Tapi kalau programnya dijalankan ribuan kali dengan n yang selalu diundi ulang, jumlah tipe 1 dan tipe 2 tidak saling berhubungan.</p></section><section class="proof" data-proof="rigorous" id="rumus-2-rigorous"><h4>Rigorous Proof</h4><ol><li>y₁ sampai yₙ saling bebas, bernilai 1 dengan peluang p, dan tidak bergantung pada waktu. Kalau semua tanda dijumlahkan, hasilnya jumlah tipe 1. Sisanya tipe 2.</li><li>Kalau n diketahui, rata-rata jumlah tipe 1 adalah np. Rata-ratakan lagi terhadap n ∼ Pois(λL), dengan <a href="adams-law.html#rumus-6">Hukum Adam</a> di §9.3.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>L</mi><mi>p</mi></mrow></math></div></li><li>Menurut <a href="conditioning-superposition-thinning.html#rumus-18">Memilah satu proses</a> di §13.2, waktu tipe 1 dan tipe 2 membentuk dua proses Poisson yang saling bebas. Lajunya λp = 3 dan λ(1 − p) = 7.</li></ol></section></div></div></div></details></div></section>
+<section class="lab" id="pisahkode" aria-labelledby="pisahkode-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="pisahkode-title">Bagaimana kejadiannya terbagi kalau p = 0,3?</h2></div><p class="instruction">Mulai dari kejadian dengan laju 10 per menit selama 5 menit. Setiap kejadian mendapat tanda 1 dengan peluang p. Lalu setiap tipe digambar sebagai tangganya sendiri.</p><div class="workspace" data-lab="pisahkode"></div></section><section class="prose"><h2>Titik di persegi</h2><p>Kode dua dimensi hampir sama. Jumlah titiknya diundi dari Poisson dengan rata-rata λL². Koordinat x dan y setiap titik diundi terpisah dari Unif(0, L), seperti di <a href="poisson-multiple-dimensions.html#rumus-4">Titik merata di persegi</a> di §13.3.</p><div class="equation" id="rumus-3" tabindex="-1"><h3>Jumlah titik di persegi</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mi>&#x0007E;</mi><mtext>Pois</mtext><mo stretchy="false">&#x00028;</mo><mi>&#x003BB;</mi><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mn>5</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mn>10</mn><mspace width="1em" /><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>250</mn></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-3-story"><h4>Story Proof</h4><p>Persegi 5 × 5 luasnya 25. Dengan 10 titik per satuan luas, rata-ratanya 250 titik. Simpangan bakunya sekitar 15,8, jadi gambar dengan 235 atau 265 titik masih biasa.</p><p>Setiap titik butuh dua angka, yaitu x dan y. Untuk n titik, kodenya mengundi 2n angka Uniform. Rata-ratanya 500 angka. Kalau kamu hanya mengundi x, titik-titiknya ada di garis, bukan di persegi.</p></section><section class="proof" data-proof="rigorous" id="rumus-3-rigorous"><h4>Rigorous Proof</h4><ol><li>Luas persegi dengan sisi L adalah L². Menurut <a href="poisson-multiple-dimensions.html#rumus-1">Jumlah titik di sebuah daerah</a> di §13.3, jumlah titiknya Pois(λL²).</li><li>Masukkan λ = 10 dan L = 5.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BB;</mi><msup><mi>L</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>10</mn><mo>&#x000B7;</mo><mn>25</mn><mo>&#x0003D;</mo><mn>250</mn></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msqrt><mrow><mn>250</mn></mrow></msqrt><mo>&#x02248;</mo><mn>15,8</mn></mrow></math></div></li><li>Perhatikan bahwa rata-ratanya λL² di bidang, dan λL di garis. Kalau kodenya memakai <code>lambda * L</code>, titiknya hanya sekitar 50, dan intensitasnya menjadi 2, bukan 10.</li></ol></section></div></div></div></details></div></section>
+<section class="lab" id="persegi" aria-labelledby="persegi-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="persegi-title">Apa yang terjadi kalau sisi perseginya dua kali lebih panjang?</h2></div><p class="instruction">Pilih panjang sisi L dan intensitas λ. Kode mengundi jumlah titik dari Poisson dengan rata-rata λL², lalu menyebarnya merata.</p><div class="workspace" data-lab="persegi"></div></section><section class="prose"><h2>Memeriksa hasil kode dengan hitungan</h2><p>Kode yang jalan belum tentu benar. Karena itu hampir semua kode mencetak hasil simulasi di sebelah hasil rumus. Kalau sebaris memuat dua angka, yang kiri dari simulasi dan yang kanan dari rumus.</p><ul><li><strong>Grafik tangga.</strong> Yang tercetak jumlah kendaraan, lalu tinggi tangga di menit ke-0, ke-2,5, dan ke-5. Angka terakhir harus sama dengan jumlahnya.</li><li><strong>Kejadian dari jeda.</strong> Waktu kejadian ke-50 acak, tapi rata-ratanya dari 10.000 kali ulangan dekat dengan 5.</li><li><strong>Memilah.</strong> Tiga angka pertama adalah semua, tipe 1, dan tipe 2. Dua yang terakhir selalu berjumlah sama dengan yang pertama. Korelasinya dekat dengan 0, lalu menjadi −1 kalau totalnya harus 50.</li><li><strong>Titik di persegi.</strong> Yang tercetak jumlah semua titik, lalu jumlah titik di petak 2 × 2. Rata-ratanya 250 dan 40.</li><li><strong>Menggabungkan dan memakai jumlah.</strong> Tiga baris pertama memeriksa peluang truk lewat lebih dulu dan rata-rata tunggunya. Tabelnya memakai percobaan dengan tepat 12 kejadian saja, lalu membandingkannya dengan Binomial.</li><li><strong>Situs web dan jalan tol.</strong> Rata-rata dan varians pengunjung di menit ke-10 dekat dengan 18,36. Di baris jalan tol, angka ketiga memakai 1/E(V) dan terlalu kecil.</li><li><strong>Jumlah acak dan bintang terdekat.</strong> Dua baris pertama untuk jumlah acak. Dua baris berikutnya untuk peluang jarak sampai 3 tahun cahaya dan nilai tengah jaraknya.</li></ul><p>Simulasi dan rumus tidak selalu tepat sama. Kalau jumlah percobaannya dibuat 100 kali lipat, selisih yang biasa terjadi mengecil menjadi sekitar sepersepuluhnya.</p><p>Kode bintang hanya mengundi bintang di dalam kubus bersisi 24 tahun cahaya. Bola sampai jarak 12 dari tengah masih utuh di dalam kubus, jadi hasilnya benar untuk jarak sampai 12. Untuk jarak yang lebih jauh, bintang di luar kubus tidak terlihat. Kalau kubusnya kosong, jaraknya ditulis tak hingga, yaitu <code>Inf</code> di R dan <code>inf</code> di Python.</p></section>
+<section class="prose" id="kode"><h2>Coba kodenya</h2><p>Setiap contoh bisa dijalankan sendiri. Buka versi R atau Python. Contoh yang memakai angka acak sudah diberi seed, jadi hasilnya sama kalau dijalankan ulang dari baris pertama dengan versi program yang sama. Untuk mencoba sampel lain, ganti angka seed-nya.</p><details class="source"><summary>R · Proses Poisson di (0, 5] dan grafik tangga</summary><pre tabindex="0"><code>set.seed(13)
+L &lt;- 5
+lambda &lt;- 10
+n &lt;- rpois(1, lambda * L)          # jumlah kejadian, rata-ratanya 50
+t &lt;- sort(runif(n, 0, L))          # letak merata, lalu diurutkan
+n
+
+# seq_len(n) kosong kalau n = 0, sedangkan 1:0 berisi 1 dan 0
+waktu &lt;- c(0, t, L)                # mulai dari waktu 0 sampai batas L
+banyak &lt;- c(0, seq_len(n), n)      # naik satu di setiap kejadian
+plot(waktu, banyak, type = &quot;s&quot;, xlim = c(0, L), ylim = c(0, max(1, n, lambda * L)),
+     xlab = &quot;Waktu (menit)&quot;, ylab = &quot;Jumlah kendaraan N(t)&quot;)
+abline(0, lambda, lty = 2)         # rata-rata 10t
+
+N &lt;- function(s) sum(t &lt;= s)       # tinggi tangga di waktu s
+c(N(0), N(2.5), N(L))</code></pre></details><details class="source"><summary>Python · Proses Poisson di (0, 5] dan grafik tangga</summary><pre tabindex="0"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(13)
+L, lam = 5, 10
+n = rng.poisson(lam * L)               # jumlah kejadian, rata-ratanya 50
+t = np.sort(rng.uniform(0, L, n))      # letak merata, lalu diurutkan
+print(&quot;jumlah kejadian&quot;, n)
+
+waktu = np.concatenate([[0], t, [L]])              # mulai dari 0 sampai batas L
+banyak = np.concatenate([[0], np.arange(1, n + 1), [n]])
+plt.step(waktu, banyak, where=&quot;post&quot;)              # naik tepat di waktu kejadian
+plt.plot([0, L], [0, lam * L], &quot;--&quot;)               # rata-rata 10t
+plt.xlabel(&quot;Waktu (menit)&quot;)
+plt.ylabel(&quot;Jumlah kendaraan N(t)&quot;)
+plt.show()
+
+def N(s):                              # tinggi tangga di waktu s
+    return int(np.sum(t &lt;= s))
+
+print(N(0), N(2.5), N(L))</code></pre></details><details class="source"><summary>R · Kejadian dari jeda</summary><pre tabindex="0"><code>set.seed(14)
+lambda &lt;- 10
+n &lt;- 50                            # di cara ini jumlahnya ditetapkan
+x &lt;- rexp(n, lambda)               # jeda, rata-ratanya 1/10
+t &lt;- cumsum(x)                     # waktu kejadian
+t[n]                               # waktu kejadian ke-50, acak
+mean(x)                            # dekat dengan 0,1
+
+# Ulangi 10.000 kali. Waktu kejadian ke-50 rata-rata 50/10 = 5
+akhir &lt;- replicate(10000, sum(rexp(n, lambda)))
+c(mean(akhir), n / lambda)
+c(var(akhir), n / lambda^2)        # varians Gamma(50, 10)</code></pre></details><details class="source"><summary>Python · Kejadian dari jeda</summary><pre tabindex="0"><code>import numpy as np
+
+rng = np.random.default_rng(14)
+lam, n = 10, 50                        # di cara ini jumlahnya ditetapkan
+x = rng.exponential(1 / lam, n)        # NumPy meminta rata-rata, bukan laju
+t = np.cumsum(x)                       # waktu kejadian
+print(t[-1], x.mean())                 # waktu ke-50 dan rata-rata jeda
+
+# Ulangi 10.000 kali. Waktu kejadian ke-50 rata-rata 50/10 = 5
+akhir = rng.exponential(1 / lam, (10_000, n)).sum(axis=1)
+print(akhir.mean(), n / lam)
+print(akhir.var(ddof=1), n / lam**2)   # varians Gamma(50, 10)</code></pre></details><details class="source"><summary>R · Memilah dengan p = 0,3</summary><pre tabindex="0"><code>set.seed(15)
+L &lt;- 5
+lambda &lt;- 10
+p &lt;- 0.3
+n &lt;- rpois(1, lambda * L)
+t &lt;- sort(runif(n, 0, L))
+y &lt;- rbinom(n, 1, p)               # satu tanda untuk setiap kejadian
+t1 &lt;- t[y == 1]                    # waktu kejadian tipe 1
+t2 &lt;- t[y == 0]                    # waktu kejadian tipe 2
+c(semua = n, tipe1 = length(t1), tipe2 = length(t2))
+
+# Tangga setiap tipe. Kodenya tetap jalan kalau salah satunya kosong.
+tangga &lt;- function(w, ...) lines(c(0, w, L), c(0, seq_along(w), length(w)), type = &quot;s&quot;, ...)
+plot(NULL, xlim = c(0, L), ylim = c(0, max(1, n)), xlab = &quot;Waktu (menit)&quot;, ylab = &quot;Jumlah kendaraan&quot;)
+tangga(t1, lwd = 2)
+tangga(t2, lty = 2, lwd = 2)
+legend(&quot;topleft&quot;, c(&quot;tipe 1&quot;, &quot;tipe 2&quot;), lty = 1:2, lwd = 2)
+
+# Ulangi 20.000 kali untuk memeriksa hubungan kedua jumlah
+n_semua &lt;- rpois(20000, lambda * L)
+n1 &lt;- rbinom(20000, n_semua, p)
+n2 &lt;- n_semua - n1
+c(mean(n1), lambda * p * L)        # dekat dengan 15
+c(mean(n2), lambda * (1 - p) * L)  # dekat dengan 35
+cor(n1, n2)                        # dekat dengan 0, karena totalnya acak
+cocok &lt;- n_semua == 50             # sekarang hanya yang totalnya 50
+# Korelasi butuh beberapa nilai yang berbeda. Untuk p = 0 atau 1 tidak ada.
+if (sum(cocok) &gt; 1 &amp;&amp; sd(n1[cocok]) &gt; 0) cor(n1[cocok], n2[cocok])   # -1</code></pre></details><details class="source"><summary>Python · Memilah dengan p = 0,3</summary><pre tabindex="0"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(15)
+L, lam, p = 5, 10, 0.3
+n = rng.poisson(lam * L)
+t = np.sort(rng.uniform(0, L, n))
+y = rng.binomial(1, p, n)              # satu tanda untuk setiap kejadian
+t1, t2 = t[y == 1], t[y == 0]          # waktu tipe 1 dan tipe 2
+print(n, len(t1), len(t2))
+
+def tangga(w, **gaya):                 # tetap jalan kalau w kosong
+    plt.step(np.r_[0, w, L], np.r_[0, np.arange(1, len(w) + 1), len(w)],
+             where=&quot;post&quot;, **gaya)
+
+tangga(t1, label=&quot;tipe 1&quot;)
+tangga(t2, label=&quot;tipe 2&quot;, linestyle=&quot;--&quot;)
+plt.xlabel(&quot;Waktu (menit)&quot;)
+plt.ylabel(&quot;Jumlah kendaraan&quot;)
+plt.legend()
+plt.show()
+
+# Ulangi 20.000 kali untuk memeriksa hubungan kedua jumlah
+n_semua = rng.poisson(lam * L, 20_000)
+n1 = rng.binomial(n_semua, p)
+n2 = n_semua - n1
+print(n1.mean(), lam * p * L)          # dekat dengan 15
+print(n2.mean(), lam * (1 - p) * L)    # dekat dengan 35
+print(np.corrcoef(n1, n2)[0, 1])       # dekat dengan 0, karena totalnya acak
+cocok = n_semua == 50                  # sekarang hanya yang totalnya 50
+# Korelasi butuh beberapa nilai yang berbeda. Untuk p = 0 atau 1 tidak ada.
+if cocok.sum() &gt; 1 and n1[cocok].std() &gt; 0:
+    print(np.corrcoef(n1[cocok], n2[cocok])[0, 1])     # -1</code></pre></details><details class="source"><summary>R · Titik di persegi 5 × 5</summary><pre tabindex="0"><code>set.seed(16)
+L &lt;- 5
+lambda &lt;- 10                       # titik per satuan luas
+n &lt;- rpois(1, lambda * L^2)        # rata-ratanya 250, bukan 50
+x &lt;- runif(n, 0, L)
+y &lt;- runif(n, 0, L)                # koordinat kedua diundi terpisah
+n
+plot(x, y, pch = 4, asp = 1, xlim = c(0, L), ylim = c(0, L),
+     xlab = &quot;x&quot;, ylab = &quot;y&quot;)
+rect(0, 0, L, L)
+
+# Jumlah titik di petak 2 x 2 di sudut kiri bawah, rata-ratanya 40
+sum(x &lt;= 2 &amp; y &lt;= 2)</code></pre></details><details class="source"><summary>Python · Titik di persegi 5 × 5</summary><pre tabindex="0"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(16)
+L, lam = 5, 10                         # lam adalah titik per satuan luas
+n = rng.poisson(lam * L**2)            # rata-ratanya 250, bukan 50
+x = rng.uniform(0, L, n)
+y = rng.uniform(0, L, n)               # koordinat kedua diundi terpisah
+print(&quot;jumlah titik&quot;, n)
+
+plt.figure(figsize=(5, 5))
+plt.scatter(x, y, marker=&quot;x&quot;, s=14)
+plt.gca().set_aspect(&quot;equal&quot;)          # satu satuan x sama panjang dengan satu satuan y
+plt.xlim(0, L)
+plt.ylim(0, L)
+plt.xlabel(&quot;x&quot;)
+plt.ylabel(&quot;y&quot;)
+plt.show()
+
+# Jumlah titik di petak 2 x 2 di sudut kiri bawah, rata-ratanya 40
+print(np.sum((x &lt;= 2) &amp; (y &lt;= 2)))</code></pre></details><details class="source"><summary>R · Menggabungkan dan memakai jumlah</summary><pre tabindex="0"><code>set.seed(17)
+# Truk 1 per menit, mobil 3 per menit. Siapa yang lewat lebih dulu?
+m &lt;- 100000
+truk &lt;- rexp(m, 1)
+mobil &lt;- rexp(m, 3)
+c(mean(truk &lt; mobil), 1 / 4)
+pertama &lt;- pmin(truk, mobil)
+c(mean(pertama), 1 / 4)            # Expo(4)
+lama &lt;- pertama &gt; 0.5              # menunggu lama tidak mengubah peluangnya
+c(mean(truk[lama] &lt; mobil[lama]), 1 / 4)
+
+# Simpan hanya percobaan dengan 12 kejadian dalam 10 menit
+kiri &lt;- rpois(m, 3)                # 3 menit pertama, laju 1 per menit
+kanan &lt;- rpois(m, 7)               # 7 menit berikutnya
+k &lt;- kiri[kiri + kanan == 12]
+length(k)
+c(mean(k), 12 * 3 / 10)
+round(rbind(simulasi = tabulate(k + 1, 13) / length(k),
+            binomial = dbinom(0:12, 12, 3 / 10)), 3)</code></pre></details><details class="source"><summary>Python · Menggabungkan dan memakai jumlah</summary><pre tabindex="0"><code>import math
+import numpy as np
+
+rng = np.random.default_rng(17)
+# Truk 1 per menit, mobil 3 per menit. Siapa yang lewat lebih dulu?
+m = 100_000
+truk = rng.exponential(1, m)           # NumPy meminta rata-rata
+mobil = rng.exponential(1 / 3, m)
+print(np.mean(truk &lt; mobil), 1 / 4)
+pertama = np.minimum(truk, mobil)
+print(pertama.mean(), 1 / 4)           # Expo(4)
+lama = pertama &gt; 0.5                   # menunggu lama tidak mengubah peluangnya
+print(np.mean(truk[lama] &lt; mobil[lama]), 1 / 4)
+
+# Simpan hanya percobaan dengan 12 kejadian dalam 10 menit
+kiri = rng.poisson(3, m)               # 3 menit pertama, laju 1 per menit
+kanan = rng.poisson(7, m)              # 7 menit berikutnya
+k = kiri[kiri + kanan == 12]
+print(len(k), k.mean(), 12 * 3 / 10)
+simulasi = np.bincount(k, minlength=13) / len(k)
+binomial = [math.comb(12, i) * 0.3**i * 0.7**(12 - i) for i in range(13)]
+for i in range(13):
+    print(i, round(simulasi[i], 3), round(binomial[i], 3))</code></pre></details><details class="source"><summary>R · Situs web dan jalan tol</summary><pre tabindex="0"><code>set.seed(18)
+# Situs web. 5 pengunjung per menit, rata-rata kunjungan 4 menit, t = 10
+satu_situs &lt;- function(l1 = 5, l2 = 1 / 4, t = 10) {
+  n &lt;- rpois(1, l1 * t)
+  datang &lt;- runif(n, 0, t)
+  pergi &lt;- datang + rexp(n, l2)
+  sum(pergi &gt; t)                   # tetap 0 kalau n = 0
+}
+C &lt;- replicate(20000, satu_situs())
+c(mean(C), 5 * 4 * (1 - exp(-10 / 4)))
+c(var(C), 5 * 4 * (1 - exp(-10 / 4)))   # Poisson, jadi sama dengan rata-ratanya
+
+# Jalan tol. Kilometer 20 sampai 40, kecepatan 1 atau 2 km per menit
+satu_tol &lt;- function(lambda = 1, a = 20, b = 40, t = 50) {
+  n &lt;- rpois(1, lambda * t)
+  masuk &lt;- runif(n, 0, t)
+  v &lt;- c(1, 2)[1 + rbinom(n, 1, 1 / 2)]
+  letak &lt;- (t - masuk) * v
+  sum(letak &gt;= a &amp; letak &lt;= b)
+}
+Z &lt;- replicate(20000, satu_tol())
+c(mean(Z), 20 * mean(1 / c(1, 2)), 20 / mean(c(1, 2)))   # simulasi, benar, keliru</code></pre></details><details class="source"><summary>Python · Situs web dan jalan tol</summary><pre tabindex="0"><code>import numpy as np
+
+rng = np.random.default_rng(18)
+
+# Situs web. 5 pengunjung per menit, rata-rata kunjungan 4 menit, t = 10
+def satu_situs(l1=5, l2=1 / 4, t=10):
+    n = rng.poisson(l1 * t)
+    datang = rng.uniform(0, t, n)
+    pergi = datang + rng.exponential(1 / l2, n)
+    return np.sum(pergi &gt; t)           # tetap 0 kalau n = 0
+
+C = np.array([satu_situs() for _ in range(20_000)])
+rumus = 5 * 4 * (1 - np.exp(-10 / 4))
+print(C.mean(), rumus)
+print(C.var(ddof=1), rumus)            # Poisson, jadi sama dengan rata-ratanya
+
+# Jalan tol. Kilometer 20 sampai 40, kecepatan 1 atau 2 km per menit
+def satu_tol(lam=1, a=20, b=40, t=50):
+    n = rng.poisson(lam * t)
+    masuk = rng.uniform(0, t, n)
+    v = rng.choice([1, 2], n)
+    letak = (t - masuk) * v
+    return np.sum((letak &gt;= a) &amp; (letak &lt;= b))
+
+Z = np.array([satu_tol() for _ in range(20_000)])
+v = np.array([1, 2])
+print(Z.mean(), 20 * np.mean(1 / v), 20 / np.mean(v))    # simulasi, benar, keliru</code></pre></details><details class="source"><summary>R · Jumlah acak dan bintang terdekat</summary><pre tabindex="0"><code>set.seed(19)
+# Y adalah jumlah N jeda Expo(2), dengan N dari FS(1/4) yang mulai dari 1
+m &lt;- 50000
+N &lt;- rgeom(m, 1 / 4) + 1           # rgeom mulai dari 0, jadi ditambah 1
+Y &lt;- rgamma(m, shape = N, rate = 2)   # jumlah N jeda Expo(2)
+c(mean(Y), 1 / (2 * 1 / 4))        # Expo(0,5) punya rata-rata 2
+c(mean(Y &gt; 3), exp(-0.5 * 3))
+
+# Jarak ke bintang terdekat. Kubus bersisi 24, kamu di tengahnya
+# Hasilnya benar untuk jarak sampai 12, selama bolanya utuh di dalam kubus
+lambda &lt;- 0.004
+sisi &lt;- 24
+terdekat &lt;- function() {
+  n &lt;- rpois(1, lambda * sisi^3)
+  if (n == 0) return(Inf)          # tidak ada bintang di kubus ini
+  titik &lt;- matrix(runif(3 * n, -sisi / 2, sisi / 2), ncol = 3)
+  sqrt(min(rowSums(titik^2)))
+}
+R &lt;- replicate(10000, terdekat())
+c(mean(R &lt;= 3), 1 - exp(-4 / 3 * pi * lambda * 3^3))
+c(median(R), (3 * log(2) / (4 * pi * lambda))^(1 / 3))</code></pre></details><details class="source"><summary>Python · Jumlah acak dan bintang terdekat</summary><pre tabindex="0"><code>import numpy as np
+
+rng = np.random.default_rng(19)
+# Y adalah jumlah N jeda Expo(2), dengan N dari FS(1/4) yang mulai dari 1
+m = 50_000
+N = rng.geometric(1 / 4, m)            # NumPy sudah mulai dari 1
+Y = rng.gamma(shape=N, scale=1 / 2)    # jumlah N jeda Expo(2)
+print(Y.mean(), 1 / (2 * 1 / 4))       # Expo(0,5) punya rata-rata 2
+print(np.mean(Y &gt; 3), np.exp(-0.5 * 3))
+
+# Jarak ke bintang terdekat. Kubus bersisi 24, kamu di tengahnya
+# Hasilnya benar untuk jarak sampai 12, selama bolanya utuh di dalam kubus
+lam, sisi = 0.004, 24
+
+def terdekat():
+    n = rng.poisson(lam * sisi**3)
+    if n == 0:
+        return np.inf                  # tidak ada bintang di kubus ini
+    titik = rng.uniform(-sisi / 2, sisi / 2, (n, 3))
+    return np.sqrt((titik**2).sum(axis=1).min())
+
+R = np.array([terdekat() for _ in range(10_000)])
+print(np.mean(R &lt;= 3), 1 - np.exp(-4 / 3 * np.pi * lam * 3**3))
+print(np.median(R), (3 * np.log(2) / (4 * np.pi * lam))**(1 / 3))</code></pre></details></section><p class="takehome"><b>Intinya</b> · Undi dulu jumlah kejadiannya dari Poisson, lalu undi letaknya secara merata. Urutkan waktunya sebelum menggambar tangga. Untuk memilah, undi satu tanda untuk setiap kejadian. Pastikan kodenya tetap jalan saat tidak ada satu pun kejadian.</p><p class="origTopic">§13.5 · R dan Python</p>
+<section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
+<section class="question" data-hint="Cari perintah yang memberi daftar kosong kalau n = 0." data-answer="1"><h3>1. Kode dijalankan dengan laju 0,1 dan L = 5. Kadang <code>rpois</code> memberi n = 0. Perintah mana yang tetap benar untuk nomor kejadiannya di R?</h3><div class="options"><button aria-pressed="false"><b>A</b><span><code>1:n</code></span></button><button aria-pressed="false"><b>B</b><span><code>seq_len(n)</code></span></button><button aria-pressed="false"><b>C</b><span><code>c(0, n)</code></span></button></div><p role="status" hidden><b></b> <code>seq_len(0)</code> tidak berisi angka apa pun, sesuai dengan tidak adanya kejadian. Perintah <code>1:0</code> berisi 1 dan 0, jadi seolah-olah ada dua kejadian.</p></section>
+<section class="question" data-hint="Yang menentukan rata-rata adalah luas perseginya." data-answer="2"><h3>2. Kamu ingin membuat titik di persegi 3 × 3 dengan intensitas 4 titik per satuan luas. Rata-rata apa yang dimasukkan ke perintah Poisson?</h3><div class="options"><button aria-pressed="false"><b>A</b><span>12</span></button><button aria-pressed="false"><b>B</b><span>4</span></button><button aria-pressed="false"><b>C</b><span>36</span></button></div><p role="status" hidden><b></b> Luasnya 3 × 3 = 9, jadi rata-ratanya 4 × 9 = 36 titik. Angka 12 didapat kalau yang dipakai panjang sisinya, bukan luasnya.</p></section>
+</section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="chapter-13.html#daftar">Semua topik</a></div>
+<nav aria-label="Pindah halaman" class="next"><a href="recap-13.html">← §13.4</a><a class="primary" href="chapter-13.html">Daftar isi <span>→</span></a></nav></main></div><footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability">GitHub ↗</a></footer>
+</body></html>
