@@ -206,7 +206,8 @@ function setup(root,controls,draw) {
 // Small shared patterns for two-way tables, probability ratios and visual comparisons.
 const pick=(key,label,names,idx=0)=>choose(key,label,names.map((text,i)=>[i,text]),idx)
 const grid=(headers,rows,active=-1)=>`<div class="tab"><table><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===active?'marked':''}"><th scope="row">${r[0]}</th>${r.slice(1).map(c=>'<td>'+c+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`
-const keyPrefix='farrel.probability.c0'+(typeof document==='undefined'?0:document.body.dataset.chapter)+'.v1.'
+const chapterNo=String(typeof document==='undefined'?0:document.body.dataset.chapter).padStart(2,'0')
+const keyPrefix='farrel.probability.c'+chapterNo+'.v1.'
 const memory={}
 function read(k){
   try{return localStorage.getItem(keyPrefix+k)??memory[k]}catch{return memory[k]}
@@ -228,7 +229,7 @@ function progress(){
   const resume=$('#resume')
   if(resume){
     const next=entries.find(a=>!done.includes(a))
-    resume.href=next?.href||'recap-0'+document.body.dataset.chapter+'.html'
+    resume.href=next?.href||'recap-'+chapterNo+'.html'
     resume.innerHTML=(!done.length?'Mulai belajar':next?'Lanjut ke §'+next.dataset.progress:'Ulangi rangkuman')+' <span>→</span>'
   }
   const end=$('#finish')
