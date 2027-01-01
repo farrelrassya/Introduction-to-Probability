@@ -1,0 +1,48 @@
+/* Navigation for the seven chapter covers, plus the few styles used only in Chapter 7. */
+.chapterSwitch.volume{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(min-width:741px) and (max-width:1020px){.chapterSwitch.volume b{font-size:12px}.chapterSwitch.volume a span{font-size:10px}}
+@media(max-width:600px){
+ .volume span{display:grid;gap:0;line-height:1.32}
+ .volume a span{font-size:0}
+ .volume a span::before{content:"Bab " attr(data-num);font:600 12px var(--mono)}
+}
+@media(max-width:360px){.chapterSwitch.volume a span::before{font-size:11px;letter-spacing:-.03em}}
+body[data-chapter] .hero7 h1{font-size:clamp(46px,5vw,65px)}
+.hero7 .newDemo{padding-block:22px}
+.hero7 .hujan7{margin-top:12px}
+/* Every conclusion sits in the same grid cell. The unseen copies keep the height equal for all slider values. */
+body[data-chapter] .hero7 p.rinci7{display:grid;max-width:none;font-size:15px;line-height:1.45;color:#354e55;margin:10px 0 0}
+.hero7 .rinci7>*{grid-area:1/1;font-style:normal}
+.hero7 .rinci7 i::before{content:attr(data-t);visibility:hidden}
+.hero7 .hujan7,.hero7 output{font-variant-numeric:tabular-nums}
+.hero7 .newDemo .btns{margin-top:14px}
+.hero7 .newDemo .slider{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;gap:4px}
+.hero7 .newDemo .slider input{margin-bottom:0}
+/* Three numbered parts inside the long first lesson. */
+.part7{max-width:820px;margin:46px auto 26px;padding:20px 22px 18px;border-radius:16px;background:#e6f2ec;border:1px solid #c5ddd1;scroll-margin-top:16px}
+.part7 h2{margin:2px 0 6px;font-size:clamp(25px,2.6vw,32px);line-height:1.15}
+.part7 h2 span{font:600 .62em var(--mono);color:var(--green);margin-right:8px;vertical-align:.12em}
+.part7 p{margin:0;color:#2f4b51;line-height:1.5}
+.part7 .eyebrow{margin:0}
+.part7 nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:14px;line-height:1.5}
+.part7 nav a{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9cc4b2;padding:3px 0}
+.part7 nav+nav{margin-top:8px;padding-top:10px;border-top:1px solid #c5ddd1}
+.parts7 a{background:#e6f2ec;border:1px solid #c5ddd1;border-radius:10px;padding:7px 12px;text-decoration:none!important}
+.formulaNav b.in7{grid-column:1/-1;font-size:13px;color:var(--quiet);padding:10px 0 2px}
+/* Small tables in the running text. */
+.tabel7{overflow-x:auto;margin:18px 0}
+.tabel7 table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+.tabel7 th,.tabel7 td{padding:9px 10px;border-bottom:1px solid #d5e3db;text-align:right;line-height:1.35}
+.tabel7 th:first-child{text-align:left}
+.tabel7 thead th{color:var(--quiet);font-weight:600;font-size:14px}
+.tabel7 tbody th{font-weight:600}
+.tabel7.rata th,.tabel7.rata td{text-align:left}
+.view .bola7{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+@media(max-width:740px){
+ body[data-chapter] .hero7 h1{font-size:clamp(40px,11vw,54px)}
+ .part7{padding:16px 16px 14px;margin:34px auto 20px}
+ .tabel7 table{font-size:14px}.tabel7 thead th{font-size:13px}.tabel7 th,.tabel7 td{padding:8px 5px}
+ .parts7 a{padding:6px 9px}
+}
+@media(max-width:475px){body[data-chapter] .hero7 p.rinci7{font-size:14px}}
+@media print{.part7 nav{display:none}}
