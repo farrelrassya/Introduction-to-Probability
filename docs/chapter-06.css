@@ -1,0 +1,17 @@
+/* Navigation for the six chapter covers, plus the few styles used only in Chapter 6. */
+.chapterSwitch.volume{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(min-width:741px) and (max-width:900px){.chapterSwitch.volume b{font-size:12px}.chapterSwitch.volume a span{font-size:10px}}
+.hero6 .newDemo{padding-block:22px}
+.hero6 .gaji6{margin-top:12px}
+.hero6 .gaji6 .metrics{margin-top:8px}
+body[data-chapter] .hero6 .gaji6 .metric:last-child strong{color:#35708c}
+.hero6 .total6{font-size:15px;line-height:1.45;color:#354e55;margin:10px 0 0}
+.hero6 .newDemo .btns{margin-top:14px}
+.hero6 .newDemo .slider{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;gap:4px}
+.hero6 .newDemo .slider input{margin-bottom:0}
+.deret6{gap:4px}
+.deret6 span,.deret6 b{padding:4px 7px;font-size:14px}
+.deret6 i{font-style:normal;color:var(--quiet);font-size:14px}
+.dadu6{height:36px;margin:4px 0}
+.dadu6 b{font-size:31px}
+@media(max-width:475px){.hero6 .total6{font-size:14px}.deret6 span,.deret6 b{padding:3px 5px;font-size:13px}}

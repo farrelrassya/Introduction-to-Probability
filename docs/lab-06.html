@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§6.9 · R dan Python · Introduction to Probability</title>
+<meta name="description" content="Di setiap putaran, enam dadu dilempar bersama lalu angkanya dijumlahkan. Di §6.7 kita mendapat peluang 3.431 ÷ 46.656, sekitar 7,35%. Dari sejuta putaran, jumlah 18 diperkirakan muncul sekitar 73.538 kali. Hasil acaknya tidak harus tepat sebanyak itu.">
+<link rel="icon" href="die.svg" type="image/svg+xml">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="conditional.css?v=2.1">
+<link rel="stylesheet" href="flow.css?v=4.0">
+<link rel="stylesheet" href="volume.css?v=1.2">
+<link rel="stylesheet" href="chapter-06.css?v=1.0">
+<script defer src="learn.js?v=1.2"></script>
+<script defer src="chapter-06.js?v=1.0"></script>
+</head>
+<body data-chapter="6" data-section="6.9">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+<nav aria-label="Sumber belajar"><a href="https://github.com/farrelrassya/Introduction-to-Probability" class="gh">GitHub ↗</a><a class="outline" href="chapter-06.html#daftar">Daftar isi</a></nav></div></header>
+<noscript>Aktifkan JavaScript untuk mencoba simulasi dan kuis. Penjelasan dan rumus tetap bisa dibaca.</noscript>
+<div class="wrap layout"><aside><details open id="chapters"><summary>Chapter 06 <small>Daftar isi</small></summary>
+<div class="links"><a href="summaries.html" data-progress="6.1"><span>6.1</span> Rata-rata, median, dan modus<i></i></a><a href="moments.html" data-progress="6.2"><span>6.2</span> Bentuk sebaran<i></i></a><a href="sample-moments.html" data-progress="6.3"><span>6.3</span> Menaksir rata-rata dan varians<i></i></a><a href="mgf.html" data-progress="6.4"><span>6.4</span> Fungsi pembangkit momen (MGF)<i></i></a><a href="mgf-moments.html" data-progress="6.5"><span>6.5</span> Menghitung momen dari MGF<i></i></a><a href="mgf-sums.html" data-progress="6.6"><span>6.6</span> Menjumlahkan dengan MGF<i></i></a><a href="pgf.html" data-progress="6.7"><span>6.7</span> Menghitung jumlah mata dadu<i></i></a><a href="recap-06.html" data-progress="6.8"><span>6.8</span> Rangkuman momen<i></i></a><a href="lab-06.html" aria-current="page" data-progress="6.9"><span>6.9</span> Praktik R dan Python<i></i></a></div></details><div class="track"><progress max="9" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
+<main id="main"><div class="intro"><p class="eyebrow">§6.9 &nbsp; / &nbsp; Praktik R dan Python</p><h1>Komputer melempar enam dadu dalam sejuta putaran. Berapa kali jumlah matanya 18?</h1><p>Di setiap putaran, enam dadu dilempar bersama lalu angkanya dijumlahkan. Di §6.7 kita mendapat peluang 3.431 ÷ 46.656, sekitar 7,35%. Dari sejuta putaran, jumlah 18 diperkirakan muncul sekitar 73.538 kali. Hasil acaknya tidak harus tepat sebanyak itu.</p><p class="firstIdea">Hitung berapa putaran yang berjumlah 18, lalu bagi dengan banyaknya putaran. Hasilnya taksiran untuk 7,35%, jadi angkanya bisa berubah saat diulang. Simulasi di bawah mulai dari satu putaran.</p></div>
+<nav class="shortcut" aria-label="Langsung ke eksperimen"><a href="#simulasi">Lempar enam dadu ↓</a><a href="#goyah">Taksiran momen ↓</a><a href="#quiz">Kuis ↓</a></nav><details class="formulaNav" id="rumus"><summary>Rumus dan penurunan <span>5</span></summary><div><a href="#rumus-1">MGF Normal dengan tiga argumen ↓</a><a href="#rumus-2">Momen kedua Pois(7) ↓</a><a href="#rumus-3">Seberapa jauh momen sampel bisa berubah? ↓</a><a href="#rumus-4">Median Expo(1) ↓</a><a href="#rumus-5">Mengubah parameter Weibull ↓</a></div></details>
+<section class="lab" id="simulasi" aria-labelledby="simulasi-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="simulasi-title">Apakah simulasinya mendekati 7,35%?</h2></div><p class="instruction">Satu putaran berarti enam dadu dilempar bersama. Batang jingga menunjukkan bagian putaran yang berjumlah 18. Titik hitam menunjukkan bagian menurut hitungan.</p><div class="workspace" data-lab="simulasi"></div></section>
+<section class="prose"><h2>Dari simulasi ke kode</h2><p>Simulasi di atas berjalan di halaman ini, paling banyak 10.000 putaran. Contoh kode di akhir halaman terpisah dari tombol itu. Kamu menjalankannya sendiri di R atau Python, dan di sana ada sejuta putaran.</p><p>Di kode enam dadu, angka acaknya disusun sebagai tabel. Satu baris adalah satu putaran dan enam kolomnya adalah enam dadu. Kode menjumlahkan setiap baris, lalu menghitung bagian baris yang jumlahnya 18. Di bawahnya ada hasil tepat 3.431 ÷ 46.656 sebagai pembanding.</p><p>Perintah <code>set.seed(63)</code> di R dan <code>rng = np.random.default_rng(63)</code> di Python menetapkan titik awal angka acak. Angka 63 itu disebut <em>seed</em>. Kalau kodenya dijalankan ulang mulai dari baris itu dengan versi program yang sama, hasilnya sama.</p><p>Cara mendapat sampel baru berbeda di kedua bahasa.</p><ul><li>Di R, ganti angka 63 atau hapus baris <code>set.seed(63)</code>.</li><li>Di Python, ganti angka 63 atau tulis <code>np.random.default_rng()</code> tanpa angka. Jangan hapus barisnya, karena <code>rng</code> dipakai di baris berikutnya.</li></ul><p>Lemparannya berganti, tapi banyaknya jumlah 18 bisa saja kebetulan sama. R dan Python juga memberi angka acak yang berbeda walaupun seed-nya sama.</p></section>
+<section class="prose"><h2>Membuat fungsi sendiri</h2><p>MGF adalah fungsi, jadi kita bisa menulisnya sebagai fungsi di R. Perintah <code>M &lt;- function(t) exp(t^2/2)</code> membuat MGF Normal baku. Setelah itu <code>M(0)</code> memberi 1, dan <code>curve(M, from=-3, to=3)</code> menggambar kurvanya.</p><p>Fungsi boleh punya beberapa argumen dan nilai bawaan. Untuk N(μ, σ²), tulis <code>g &lt;- function(t, mean=0, sd=1) exp(mean*t + sd^2*t^2/2)</code>. Kalau <code>mean</code> dan <code>sd</code> tidak diisi, R memakai 0 dan 1.</p><div class="equation" id="rumus-1" tabindex="-1"><h3>MGF Normal dengan tiga argumen</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>&#x003BC;</mi><mo>&#x0002C;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>&#x003BC;</mi><mi>t</mi><mo>&#x0002B;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><ol><li>Perintah g(1, 2, 3) mengisi t, mean, dan sd menurut urutannya.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>9</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>6,5</mn></mrow></msup><mo>&#x02248;</mo><mn>665</mn></mrow></math></div></li><li>Untuk N(0, 5²) di t = 3, tulis nama argumennya, yaitu g(t=3, sd=5). Perintah g(3, 5) memberi hasil lain, karena R membaca 5 sebagai mean.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>e</mi><mrow><msup><mn>5</mn><mn>2</mn></msup><mo>&#x000B7;</mo><msup><mn>3</mn><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>112,5</mn></mrow></msup></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>e</mi><mrow><mn>5</mn><mo>&#x000B7;</mo><mn>3</mn><mo>&#x0002B;</mo><msup><mn>3</mn><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>19,5</mn></mrow></msup></mrow></math></div></li></ol></details></div><p>Dengan nama argumen, urutannya bebas. Perintah <code>g(sd=3, t=1, mean=2)</code> sama dengan <code>g(1, 2, 3)</code>. Python juga begitu.</p></section>
+<section class="prose"><h2>Momen dari integral dan jumlah</h2><p>Untuk variabel kontinu, LOTUS memberi sebuah integral. R menghitungnya dengan <code>integrate</code>. Momen keenam Normal baku ditulis sebagai integral dari <code>x^6 * dnorm(x)</code>, dari <code>-Inf</code> sampai <code>Inf</code>. Hasilnya sangat dekat dengan 15, sama seperti di §6.5.</p><p>Pakai <code>Inf</code> untuk batas yang tak berhingga. Kalau diganti angka besar, hasilnya bisa salah. Di banyak komputer, <code>integrate(dnorm, 0, 10^6)</code> memberi 0, padahal jawaban yang benar 0,5. Daerah yang penting terlalu sempit dibanding selangnya, jadi terlewat oleh titik-titik yang diperiksa.</p><p>Untuk variabel diskret, pakai <code>sum</code>. Jumlahnya tidak bisa sampai tak berhingga, jadi pilih batas yang sisanya sudah sangat kecil.</p><div class="equation" id="rumus-2" tabindex="-1"><h3>Momen kedua Pois(7)</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>7</mn><mo>&#x0002B;</mo><msup><mn>7</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>56</mn></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><ol><li>Varians adalah momen kedua dikurangi kuadrat rata-rata. Pindahkan sukunya.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div></li><li>Di R, jumlahkan k² dikali PMF untuk k dari 0 sampai 100. Hasilnya sangat dekat dengan 56. Peluang Pois(7) di atas 100 terlalu kecil untuk mengubahnya.</li></ol></details></div></section>
+<section class="prose"><h2>Momen dari data</h2><p>Kalau x adalah daftar data, <code>mean(x^6)</code> memberi momen sampel keenam. Perintah <code>var(x)</code> memberi varians sampel dengan pembagi n − 1, dan <code>sd(x)</code> memberi akarnya. Dengan satu data saja, <code>var</code> memberi NA karena pembaginya nol.</p><div class="equation" id="rumus-3" tabindex="-1"><h3>Seberapa jauh momen sampel bisa berubah?</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>M</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mi>k</mi></msup><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><ol><li>Datanya harus i.i.d. dan momen ke-2k harus berhingga. Mₖ adalah rata-rata dari n angka Xᵏ, jadi pakai rumus σ²/n dengan Xᵏ sebagai datanya.</li><li>Untuk Normal baku dan k = 6, kita perlu momen ke-12, yaitu 1 × 3 × 5 × 7 × 9 × 11 = 10.395.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>M</mi><mn>6</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>10395</mn><mo>&#x02212;</mo><msup><mn>15</mn><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>10170</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></div></li><li>Dengan 100 data, simpangan bakunya sekitar 10. Padahal angka yang ditaksir hanya 15.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msqrt><mrow><mfrac><mrow><mn>10170</mn></mrow><mrow><mn>100</mn></mrow></mfrac></mrow></msqrt><mo>&#x02248;</mo><mn>10,1</mn></mrow></math></div></li></ol></details></div><p>Di simulasi berikut, setiap taksiran dibagi dengan momen yang sebenarnya supaya momen kedua dan keenam bisa digambar di skala yang sama. Untuk momen keenam, taksiran 15 menjadi 15 ÷ 15 = 1 dan taksiran 30 menjadi 30 ÷ 15 = 2.</p><p>R tidak menyediakan fungsi bawaan untuk kemencengan dan kurtosis sampel. Kita menulisnya sendiri di contoh kode, mengikuti rumus di §6.3. NumPy memakai pembagi n untuk <code>var</code> dan <code>std</code>. Tambahkan <code>ddof=1</code> supaya pembaginya n − 1.</p></section>
+<section class="lab" id="goyah" aria-labelledby="goyah-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="goyah-title">Momen tinggi butuh lebih banyak data</h2></div><p class="instruction">Setiap titik adalah satu taksiran dari data Normal baku yang baru. Taksirannya sudah dibagi momen yang sebenarnya, jadi angka 1 berarti tepat. Pilih momen dan banyak datanya.</p><div class="workspace" data-lab="goyah"></div></section><section class="prose"><h2>Mencari median dan modus</h2><p>Median variabel kontinu adalah titik saat CDF mencapai setengah. Perintah <code>uniroot</code> mencari titik saat sebuah fungsi bernilai nol, jadi berikan CDF dikurangi setengah. Cara yang lebih singkat adalah <code>qexp(1/2)</code>, karena awalan q memberi kebalikan CDF.</p><div class="equation" id="rumus-4" tabindex="-1"><h3>Median Expo(1)</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>m</mi><mo>&#x0003D;</mo><mi>log</mi><mn>2</mn><mo>&#x02248;</mo><mn>0,693</mn></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><ol><li>Samakan CDF dengan setengah.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>m</mi></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div></li><li>Pindahkan sukunya, lalu ambil log di kedua sisi.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>m</mi></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>m</mi><mo>&#x0003D;</mo><mi>log</mi><mn>2</mn></mrow></math></div></li></ol></details></div><p>Perintah <code>uniroot</code> mencari satu akar di selang yang kamu berikan. Pilih selang yang memuat jawabannya, dengan nilai fungsi negatif di satu ujung dan positif di ujung lain. Akar yang tepat berada di ujung selang juga bisa ditemukan. Untuk median Expo(1), selang 0 sampai 1 cocok karena CDF-nya 0 di titik 0 dan sekitar 0,63 di titik 1.</p><p>Untuk modus, <code>optimize</code> mencari puncak PDF. Contoh di buku memakai kurva x⁵ dikali e pangkat (−x), dan puncaknya ada di x = 5.</p><p>Untuk variabel diskret, perhatikan nomor urutnya. Bin(50, 0,2) punya median 10. Perintah <code>which.max(pbinom(0:50, 50, 0.2) &gt;= 0.5)</code> memberi 11, karena R menghitung posisi mulai dari 1 sedangkan daftarnya mulai dari nilai 0. Di Python, posisi dimulai dari 0, jadi <code>argmax</code> langsung memberi 10.</p><p>Perintah <code>median(x)</code> mencari median data. Nama <code>mode(x)</code> di R menyesatkan, karena hasilnya jenis objek, misalnya "numeric". Modus data harus dihitung dengan fungsi buatan sendiri.</p></section>
+<section class="prose"><h2>Log-Normal dan Weibull</h2><p>Fungsi <code>dlnorm</code>, <code>plnorm</code>, dan <code>rlnorm</code> meminta rata-rata dan simpangan baku dari Normal asalnya. Jadi <code>dlnorm(x, 1, 2)</code> adalah PDF untuk LN(1, 4). Kamu juga bisa membuat datanya dengan <code>exp(rnorm(n, 1, 2))</code>.</p><div class="equation" id="rumus-5" tabindex="-1"><h3>Mengubah parameter Weibull</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>&#x003B3;</mi></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>b</mi><mo>&#x0003D;</mo><msup><mi>&#x003BB;</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>&#x003B3;</mi></mrow></msup></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><ol><li>R menulis Weibull dengan bentuk a dan skala b. Bandingkan peluang bertahan lebih dari t di kedua cara penulisan.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002F;</mo><mi>b</mi><msup><mo stretchy="false">&#x00029;</mo><mi>a</mi></msup></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BB;</mi><msup><mi>t</mi><mrow><mi>&#x003B3;</mi></mrow></msup></mrow></msup></mrow></math></div></li><li>Pangkat t harus sama, jadi a = γ. Pengalinya juga harus sama.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>b</mi><mrow><mo>&#x02212;</mo><mi>&#x003B3;</mi></mrow></msup><mo>&#x0003D;</mo><mi>&#x003BB;</mi></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>b</mi><mo>&#x0003D;</mo><msup><mi>&#x003BB;</mi><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>&#x003B3;</mi></mrow></msup></mrow></math></div></li><li>Untuk λ = 2 dan γ = 2, isi a = 2 dan b sekitar 0,707.</li></ol></details></div><p>Data Weibull bisa dibuat dengan dua cara. Perintah <code>rweibull</code> langsung memberi datanya, sedangkan <code>rexp</code> memberi data Eksponensial yang lalu dipangkatkan. Kedua baris di contoh kode memakai angka acak yang berbeda, jadi kelima angkanya tidak harus sama. Yang sama adalah distribusinya. Kalau datanya banyak, histogram keduanya akan mirip.</p><p>Di SciPy, <code>lognorm</code> memakai s untuk σ dan scale untuk e pangkat μ. <code>weibull_min</code> memakai c untuk γ dan scale untuk b.</p></section>
+<section class="prose"><h2>Coba kodenya</h2><p>Setiap contoh bisa dijalankan sendiri. Buka versi R atau Python. Contoh yang memakai angka acak sudah diberi seed, jadi hasilnya sama kalau dijalankan ulang dari baris pertama dengan versi program yang sama. Untuk mencoba sampel lain, ganti angka seed-nya.</p><details class="source"><summary>R · Fungsi MGF dengan nama argumen</summary><pre tabindex="0"><code>M &lt;- function(t) exp(t^2/2)
+M(0)
+M(1:3)
+curve(M, from=-3, to=3)
+g &lt;- function(t, mean=0, sd=1) exp(mean*t + sd^2*t^2/2)
+g(1, 2, 3)
+g(sd=3, t=1, mean=2)
+g(t=3, sd=5)</code></pre></details><details class="source"><summary>Python · Fungsi MGF dengan nama argumen</summary><pre tabindex="0"><code>import numpy as np
+def g(t, mean=0, sd=1):
+    return np.exp(mean*t + sd**2 * t**2 / 2)
+print(g(0))
+print(g(np.array([1, 2, 3])))
+print(g(1, 2, 3), g(sd=3, t=1, mean=2))
+print(g(t=3, sd=5))</code></pre></details><details class="source"><summary>R · Momen dari integral dan jumlah</summary><pre tabindex="0"><code>g &lt;- function(x) x^6 * dnorm(x)
+integrate(g, lower=-Inf, upper=Inf)
+h &lt;- function(x) x^2 * dunif(x, -1, 1)
+integrate(h, lower=-1, upper=1)
+k &lt;- 0:100
+sum(k^2 * dpois(k, 7))</code></pre></details><details class="source"><summary>Python · Momen dari integral dan jumlah</summary><pre tabindex="0"><code>import numpy as np
+from scipy.integrate import quad
+from scipy.stats import norm, poisson, uniform
+print(quad(lambda x: x**6 * norm.pdf(x), -np.inf, np.inf)[0])
+u = uniform(loc=-1, scale=2)
+print(quad(lambda x: x**2 * u.pdf(x), -1, 1)[0])
+k = np.arange(101)
+print(np.sum(k**2 * poisson.pmf(k, 7)))</code></pre></details><details class="source"><summary>R · Momen sampel, kemencengan, dan kurtosis</summary><pre tabindex="0"><code>set.seed(61)
+x &lt;- rnorm(1000)
+mean(x^6)
+mean(x)
+var(x)
+skew &lt;- function(x) {
+  mean((x - mean(x))^3) / sd(x)^3
+}
+kurt &lt;- function(x) {
+  mean((x - mean(x))^4) / sd(x)^4 - 3
+}
+skew(x)
+kurt(x)</code></pre></details><details class="source"><summary>Python · Momen sampel, kemencengan, dan kurtosis</summary><pre tabindex="0"><code>import numpy as np
+rng = np.random.default_rng(61)
+x = rng.normal(size=1000)
+d = x - x.mean()
+s = x.std(ddof=1)
+print(np.mean(x**6))
+print(x.mean(), x.var(ddof=1))
+print(np.mean(d**3) / s**3)
+print(np.mean(d**4) / s**4 - 3)</code></pre></details><details class="source"><summary>R · Median dan modus</summary><pre tabindex="0"><code>g &lt;- function(x) pexp(x) - 1/2
+uniroot(g, lower=0, upper=1)$root
+qexp(1/2)
+h &lt;- function(x) x^5 * exp(-x)
+optimize(h, lower=0, upper=20, maximum=TRUE)$maximum
+n &lt;- 50
+p &lt;- 0.2
+which.max(pbinom(0:n, n, p) &gt;= 0.5) - 1
+which.max(dbinom(0:n, n, p)) - 1
+datamode &lt;- function(x) {
+  t &lt;- table(x)
+  as.numeric(names(t[t == max(t)]))
+}
+gaji &lt;- c(3, 4, 4, 5, 9)
+c(mean(gaji), median(gaji), datamode(gaji))</code></pre></details><details class="source"><summary>Python · Median dan modus</summary><pre tabindex="0"><code>import numpy as np
+from scipy.optimize import brentq, minimize_scalar
+from scipy.stats import binom, expon
+print(brentq(lambda x: expon.cdf(x) - 1/2, 0, 1))
+print(expon.ppf(1/2))
+puncak = minimize_scalar(lambda x: -x**5 * np.exp(-x),
+                         bounds=(0, 20), method=&quot;bounded&quot;)
+print(puncak.x)
+k = np.arange(51)
+print(np.argmax(binom.cdf(k, 50, 0.2) &gt;= 0.5))
+print(np.argmax(binom.pmf(k, 50, 0.2)))
+gaji = np.array([3, 4, 4, 5, 9])
+nilai, banyak = np.unique(gaji, return_counts=True)
+print(gaji.mean(), np.median(gaji), nilai[banyak == banyak.max()])</code></pre></details><details class="source"><summary>R · Log-Normal dan Weibull</summary><pre tabindex="0"><code>dlnorm(1.5, 1, 2)
+plnorm(1.5, 1, 2)
+pnorm(log(1.5), 1, 2)
+lambda &lt;- 2
+gam &lt;- 2
+a &lt;- gam
+b &lt;- lambda^(-1/gam)
+pweibull(1, a, b)
+1 - exp(-lambda * 1^gam)
+set.seed(62)
+rweibull(5, a, b)
+rexp(5, lambda)^(1/gam)</code></pre></details><details class="source"><summary>Python · Log-Normal dan Weibull</summary><pre tabindex="0"><code>import numpy as np
+from scipy.stats import lognorm, norm, weibull_min
+y = lognorm(s=2, scale=np.exp(1))
+print(y.pdf(1.5), y.cdf(1.5), norm.cdf(np.log(1.5), 1, 2))
+lam, gam = 2, 2
+t = weibull_min(c=gam, scale=lam**(-1/gam))
+print(t.cdf(1), 1 - np.exp(-lam * 1**gam))
+rng = np.random.default_rng(62)
+print(t.rvs(size=5, random_state=rng))
+print(rng.exponential(scale=1/lam, size=5)**(1/gam))</code></pre></details><details class="source"><summary>R · Enam dadu, sejuta putaran</summary><pre tabindex="0"><code>set.seed(63)
+n &lt;- 10^6
+dadu &lt;- matrix(sample(6, 6*n, replace=TRUE), nrow=n)
+r &lt;- rowSums(dadu)
+mean(r == 18)
+3431 / 6^6</code></pre></details><details class="source"><summary>Python · Enam dadu, sejuta putaran</summary><pre tabindex="0"><code>import numpy as np
+rng = np.random.default_rng(63)
+r = rng.integers(1, 7, size=(10**6, 6)).sum(axis=1)
+print(np.mean(r == 18), 3431 / 6**6)
+satu = np.array([0, 1, 1, 1, 1, 1, 1])
+cara = np.array([1])
+for _ in range(6):
+    cara = np.convolve(cara, satu)
+print(cara[18], cara[19])</code></pre></details></section><p class="takehome"><b>Intinya</b> · Hasil simulasi berubah karena angka acaknya berubah, sedangkan hasil hitungan tetap. Tulis nama argumen supaya angkanya tidak tertukar. Cocokkan integral, jumlah, atau rata-rata data dengan rumusnya.</p><p class="origTopic">§6.9 · R dan Python</p>
+<section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
+<section class="question" data-hint="Angka kedua tanpa nama akan masuk ke argumen mana?" data-answer="1"><h3>1. Fungsi g punya argumen t, mean = 0, dan sd = 1. Kamu ingin MGF N(0, 5²) di t = 3. Perintah mana yang tepat?</h3><div class="options"><button aria-pressed="false"><b>A</b>g(3, 5)</button><button aria-pressed="false"><b>B</b>g(t=3, sd=5)</button><button aria-pressed="false"><b>C</b>g(5, 3)</button></div><p role="status" hidden><b></b> Tanpa nama, angka kedua dibaca sebagai mean. Dengan menulis sd=5, mean tetap 0 dan simpangan bakunya 5.</p></section>
+<section class="question" data-hint="Posisi pertama di daftar itu milik nilai berapa?" data-answer="0"><h3>2. CDF Bin(50, 0,2) dihitung untuk nilai 0 sampai 50. R menemukan peluang pertama yang mencapai 0,5 di posisi ke-11. Berapa mediannya?</h3><div class="options"><button aria-pressed="false"><b>A</b>10</button><button aria-pressed="false"><b>B</b>11</button><button aria-pressed="false"><b>C</b>12</button></div><p role="status" hidden><b></b> Posisi ke-1 adalah nilai 0, jadi posisi ke-11 adalah nilai 10. Angka 10 juga sama dengan rata-ratanya, 50 × 0,2.</p></section>
+</section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="chapter-06.html#daftar">Semua topik</a></div>
+<nav aria-label="Pindah halaman" class="next"><a href="recap-06.html">← §6.8</a><a class="primary" href="chapter-06.html">Daftar isi <span>→</span></a></nav></main></div><footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability">GitHub ↗</a></footer>
+</body></html>
