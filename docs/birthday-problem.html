@@ -143,7 +143,7 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
     <section>
       <p class="kicker">02 &nbsp; Aturan komplemen</p>
       <h2>Mulai dari kelas yang semua tanggalnya berbeda</h2>
-      <p>Anggap tiap orang lahir pada salah satu dari 365 tanggal dengan peluang yang sama. Tanggal lahir antarorang saling independen. Kita abaikan 29 Februari.</p>
+      <p>Anggap tiap orang lahir pada salah satu dari 365 tanggal dengan peluang yang sama. Tanggal lahir satu orang tidak memengaruhi orang lain. Kita abaikan 29 Februari.</p>
       <p>Masukkan satu orang setiap kali. Selama semua ulang tahun sebelumnya berbeda, berapa tanggal yang masih tersedia agar semuanya tetap berbeda?</p>
       <table class="steps">
         <thead><tr><th>Orang ke-</th><th>Yang harus dihindari</th><th>Peluang tanggalnya berbeda</th></tr></thead>
@@ -152,7 +152,7 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
         <tr><td>3</td><td>Dua tanggal sebelumnya</td><td>363 / 365</td></tr>
         <tr><td>23</td><td>Semua 22 tanggal sebelumnya</td><td>343 / 365</td></tr></tbody>
       </table>
-      <p>Kalikan peluang di kolom terakhir untuk mendapatkan peluang semua tanggal berbeda. Kurangi hasilnya dari satu. Sisanya mencakup semua kelas dengan setidaknya satu kecocokan.</p>
+      <p>Untuk 23 orang, kalikan semua peluang di kolom terakhir, termasuk orang ke-4 sampai ke-22 yang tidak ditulis di tabel. Hasilnya peluang semua tanggal berbeda. Kurangkan hasil itu dari 1, dan kita dapat peluang ada paling sedikit satu kecocokan.</p>
       <div class="formula">
         <math display="block" aria-label="Peluang ada kecocokan sama dengan satu dikurangi perkalian dari i sama dengan nol hingga k kurang satu, dari 365 kurang i dibagi 365">
           <mi>P</mi><mo>(</mo><mtext>ada yang sama</mtext><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo>
@@ -176,7 +176,7 @@ footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--quiet);f
     </section>
     <section id="quiz">
       <p class="kicker">Cek pemahaman</p>
-      <h3>Di kelas berisi 23 orang, mana yang lebih mungkin?</h3>
+      <h3>Kamu ada di kelas berisi 23 orang, termasuk kamu sendiri. Mana yang lebih mungkin?</h3>
       <div class="group" role="group" aria-label="Jawaban">
         <button data-a="0">A. Ada teman yang ulang tahunnya sama dengan kamu.</button>
         <button data-a="1">B. Ada pasangan mana pun dengan ulang tahun yang sama.</button>
