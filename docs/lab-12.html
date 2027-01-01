@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§12.4 · R dan Python · Introduction to Probability</title>
+<meta name="description" content="Catatan ke-1 adalah nilai awal yang kamu pilih sendiri. Setiap catatan sesudahnya berasal dari satu langkah rantai, termasuk langkah yang usulannya ditolak.">
+<link rel="icon" href="die.svg" type="image/svg+xml">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="conditional.css?v=2.1">
+<link rel="stylesheet" href="flow.css?v=4.0">
+<link rel="stylesheet" href="volume.css?v=1.3">
+<link rel="stylesheet" href="chapters.css?v=1.2">
+<link rel="stylesheet" href="chapter-12.css?v=1.0">
+<script defer src="learn.js?v=1.4"></script>
+<script defer src="chapter-12.js?v=1.0"></script>
+<link rel="stylesheet" href="proof.css?v=1.1">
+<script defer src="proof.js?v=1.1"></script>
+</head>
+<body data-chapter="12" data-section="12.4">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+<nav aria-label="Sumber belajar"><a href="https://github.com/farrelrassya/Introduction-to-Probability" class="gh">GitHub ↗</a><a class="outline" href="chapter-12.html#daftar">Daftar isi</a></nav></div></header>
+<noscript>Aktifkan JavaScript untuk mencoba simulasi dan kuis. Penjelasan dan rumus tetap bisa dibaca.</noscript>
+<div class="wrap layout"><aside><details open id="chapters"><summary>Chapter 12 <small>Daftar isi</small></summary>
+<div class="links"><a href="metropolis-hastings.html" data-progress="12.1"><span>12.1</span> Mengusulkan, lalu menerima atau menolak<i></i></a><a href="gibbs-sampling.html" data-progress="12.2"><span>12.2</span> Mengundi satu bagian bergantian<i></i></a><a href="recap-12.html" data-progress="12.3"><span>12.3</span> Rangkuman MCMC<i></i></a><a href="lab-12.html" aria-current="page" data-progress="12.4"><span>12.4</span> Praktik R dan Python<i></i></a></div></details><div class="track"><progress max="4" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
+<main id="main"><div class="intro"><p class="eyebrow">§12.4 &nbsp; / &nbsp; Praktik R dan Python</p><h1>Kamu menyimpan 20.000 catatan dari sebuah rantai, lalu membuang 10.000 yang pertama. Berapa catatan yang masuk ke histogram?</h1><p>Catatan ke-1 adalah nilai awal yang kamu pilih sendiri. Setiap catatan sesudahnya berasal dari satu langkah rantai, termasuk langkah yang usulannya ditolak.</p><p class="firstIdea">10.000 catatan, yaitu catatan ke-10.001 sampai ke-20.000. Untuk mendapat 20.000 catatan, rantainya menjalankan 19.999 langkah. Kalau kamu hanya menyimpan 10.000 catatan lalu membuang separuhnya, yang tersisa 5.000.</p></div>
+<nav class="shortcut" aria-label="Langsung ke eksperimen"><a href="#buang">Separuh catatan dibuang ↓</a><a href="#indeks">p yang baru atau yang lama ↓</a><a href="#kode">Kode ↓</a><a href="#quiz">Kuis ↓</a></nav><details class="formulaNav" id="rumus"><summary>Rumus dan penurunan <span>3</span></summary><div><a href="#rumus-1">Menerima dengan selisih log ↓</a><a href="#rumus-2">Banyak catatan yang dipakai ↓</a><a href="#rumus-3">Kenapa N memakai p yang baru ↓</a></div></details>
+<section class="lab" id="buang" aria-labelledby="buang-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="buang-title">Berapa catatan yang masih dipakai?</h2></div><p class="instruction">Rantai untuk θ memakai d = 1. Pilih nilai pertamanya, banyak catatannya, dan bagian yang dibuang. Nilai pertama dihitung sebagai catatan ke-1.</p><div class="workspace" data-lab="buang"></div></section>
+<section class="prose"><h2>Menyiapkan percobaan suhu</h2><p>Kode pertama mengulang contoh suhu ruang pendingin di <a href="metropolis-hastings.html">§12.1</a>. Termometer menunjukkan y = 3. Kode memakai simpangan baku <code>sigma = 1</code> dan <code>tau = 2</code>, karena τ² = 4. Hati-hati di sini. Perintah <code>rnorm</code> di R dan <code>normal</code> di NumPy meminta simpangan baku, bukan varians.</p><ul><li><code>d</code> adalah simpangan baku usulan.</li><li><code>niter</code> adalah banyak catatan yang disimpan, termasuk nilai pertama.</li><li><code>theta</code> adalah tempat menyimpan semua catatan.</li></ul><p>R tidak membutuhkan paket tambahan. Kode Python memakai NumPy untuk angka acak dan Matplotlib untuk gambar. Matplotlib bernama <code>plt</code> di kode ini.</p></section>
+<section class="prose"><h2>Satu langkah Metropolis-Hastings dalam kode</h2><p>Di dalam loop, <code>usul</code> adalah nilai lama ditambah angka acak Normal. Setelah itu kode membandingkan tinggi posterior di <code>usul</code> dan di nilai lama. Kalau perbandingannya cukup besar, <code>usul</code> disimpan. Kalau tidak, nilai lama disimpan lagi.</p><p>Dengan d = 100, usulannya bisa jatuh di 200. Tinggi kurvanya di sana lebih kecil dari angka terkecil yang bisa disimpan komputer, jadi dibulatkan menjadi 0. Perbandingan dua angka seperti itu bisa menjadi 0/0. Kode di sini menghindarinya dengan menghitung selisih log.</p><div class="equation" id="rumus-1" tabindex="-1"><h3>Menerima dengan selisih log</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>U</mi><mo>&#x02264;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mi>D</mi></msup><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>&#x027FA;</mi><mi>log</mi><mi>U</mi><mo>&#x02264;</mo><mi>D</mi></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02212;</mo><msup><mi>x</mi><mi>&#x02032;</mi></msup><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mspace width="1em" /><mo>&#x0002B;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x02212;</mo><mi>&#x003BC;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>&#x003C4;</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-1-story"><h4>Story Proof</h4><p>Dari x = 2 ke x′ = 3, selisih log-nya D = −0,125. Komputer mengundi U = 0,6, dan log-nya sekitar −0,51. Angka itu lebih kecil dari −0,125, jadi usulannya diterima. Kalau U = 0,95, log-nya sekitar −0,05, dan usulannya ditolak.</p><p>Batasnya <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>0,125</mn></mrow></msup></mrow></math>, sekitar 0,88. Semua U sampai batas itu membuat usulan diterima, dan panjang bagian itu sekitar 88% dari selang 0 sampai 1. Membandingkan log memberi keputusan yang sama, tanpa menghitung angka yang terlalu kecil.</p></section><section class="proof" data-proof="rigorous" id="rumus-1-rigorous"><h4>Rigorous Proof</h4><ol><li>U punya distribusi Unif(0, 1), dan saling bebas dari langkah sebelumnya dan dari usulannya. D sendiri acak, karena bergantung pada x dan x′. Jadi anggap x dan x′ sudah diketahui, sehingga D menjadi satu angka. Untuk c di antara 0 dan 1, peluang U paling besar c adalah c.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>U</mi><mo>&#x02264;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mi>D</mi></msup><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02223;</mo><mi>x</mi><mo>&#x0002C;</mo><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x0003D;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mi>D</mi></msup><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div></li><li>Log naik terus, jadi membandingkan U dengan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mi>D</mi></msup></mrow></math> sama dengan membandingkan log U dengan D. Kalau D ≥ 0, usulannya selalu diterima, karena log U paling besar 0.</li><li>D adalah <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math> dari <a href="metropolis-hastings.html#rumus-20">Menerima suhu baru</a> di §12.1. Konstanta <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003C3;</mi><msqrt><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003C4;</mi><msqrt><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math> muncul di kedua titik, jadi hilang saat dikurangkan.</li><li>Di R, <code>dnorm</code> dengan <code>log = TRUE</code> memberi log PDF secara langsung. Di Python, rumusnya ditulis sendiri tanpa konstanta.</li></ol></section></div></div></div></details></div></section>
+<section class="prose"><h2>Membuang catatan awal</h2><p>Nilai pertama dipilih sendiri, jadi catatan awal masih dipengaruhi pilihan itu. Kebiasaan yang sering dipakai adalah membuang separuh catatan pertama. Bagian yang dibuang disebut <strong>burn-in</strong>.</p><p>Kode di halaman ini menyimpan 20.000 catatan dan membuang 10.000 yang pertama. Jadi histogramnya memuat 10.000 catatan. Kalau kamu memakai <code>niter</code> 10.000 lalu membuang separuhnya, histogramnya hanya memuat 5.000.</p><div class="equation" id="rumus-2" tabindex="-1"><h3>Banyak catatan yang dipakai</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>langkah</mtext><mo>&#x0003D;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>dipakai</mtext><mo>&#x0003D;</mo><mi>n</mi><mo>&#x02212;</mo><mi>b</mi></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-2-story"><h4>Story Proof</h4><p>Simpan lima catatan, misalnya 3 → 3 → 2,4 → 2,9 → 2,9. Angka 3 yang pertama dipilih sendiri, jadi hanya ada empat langkah. Dua di antaranya ditolak, yaitu langkah ke catatan kedua dan kelima. Keduanya tetap menambah satu catatan.</p><p>Kalau dua catatan pertama dibuang, tersisa tiga, yaitu catatan ke-3, ke-4, dan ke-5. Untuk 20.000 catatan, langkahnya 19.999. Sesudah 10.000 dibuang, yang dipakai adalah catatan ke-10.001 sampai ke-20.000.</p></section><section class="proof" data-proof="rigorous" id="rumus-2-rigorous"><h4>Rigorous Proof</h4><ol><li>n adalah banyak catatan dan b banyak yang dibuang, dengan 0 ≤ b &lt; n. Catatan ke-1 tidak berasal dari langkah. Setiap catatan ke-k dengan k ≥ 2 berasal dari tepat satu langkah, jadi ada n − 1 langkah.</li><li>Yang dipakai bernomor b + 1 sampai n. Banyaknya n − (b + 1) + 1 = n − b.</li><li>Di R, <code>theta[-(1:b)]</code> membuang nomor 1 sampai b. Tanda kurungnya penting, karena <code>-1:b</code> berarti −1, 0, 1, sampai b. Perintah ini dipakai untuk b paling kecil 1. Kalau tidak ada yang dibuang, pakai seluruh <code>theta</code>, karena <code>1:0</code> di R berisi 1 dan 0.</li><li>Di Python nomornya mulai dari 0, jadi <code>theta[b:]</code> membuang b catatan yang sama. Untuk b = 0, perintah ini tidak membuang apa pun.</li></ol></section></div></div></div></details></div><p>Membuang awal tidak memperbaiki rantai yang lambat. Dengan d = 0,01, separuh catatan terakhir pun masih bisa dekat dengan titik awal. Karena itu kode kedua menggambar trace plot untuk tiga nilai d sebelum mengambil kesimpulan.</p></section>
+<section class="prose"><h2>Gibbs untuk telur</h2><p>Untuk contoh telur, kode mengundi p dari N yang lama, lalu mengundi N dari p yang baru. Di R, perintahnya <code>rbeta</code> dan <code>rpois</code>. Di NumPy, <code>beta</code> dan <code>poisson</code>. Nilai awalnya p = 0,5 dan N = 14, tapi hanya N yang dipakai oleh undian pertama.</p><p>Perhatikan nomor di baris N. Yang benar adalah <code>p[i]</code>. Kalau yang ditulis <code>p[i-1]</code>, kodenya tetap jalan dan kedua histogramnya bisa terlihat benar. Tapi hubungan antara p dan N di baris yang sama hilang.</p><div class="equation" id="rumus-3" tabindex="-1"><h3>Kenapa N memakai p yang baru</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>i</mi></msub><mi>&#x0007E;</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><msub><mi>N</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>N</mi><mi>i</mi></msub><mi>&#x0007E;</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02223;</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>bukan&#x000A0;</mtext><msub><mi>N</mi><mi>i</mi></msub><mi>&#x0007E;</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02223;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-3-story"><h4>Story Proof</h4><p>Misalkan p baru 0,9. Telur yang gagal rata-rata hanya 1, jadi N biasanya sekitar 8. Pasangan p = 0,9 dan N = 8 cocok. Kalau N diundi dari p lama 0,3, telur yang gagal rata-rata 7. Baris catatannya menjadi p = 0,9 dengan N sekitar 14, yang seharusnya jarang muncul.</p><p>Kode yang salah seperti dua percakapan yang berjalan bersilangan. Setiap p menjawab N sebelumnya, dan setiap N menjawab p sebelumnya. Yang dicatat di baris yang sama berasal dari dua percakapan yang berbeda.</p></section><section class="proof" data-proof="rigorous" id="rumus-3-rigorous"><h4>Rigorous Proof</h4><ol><li>Semua distribusi di sini bersyarat pada X = 7, walaupun tidak selalu ditulis. Untuk kode yang benar, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>N</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math> adalah satu putaran berurutan. Menurut <a href="gibbs-sampling.html#rumus-2">Satu putaran berurutan</a> di §12.2, dengan integral untuk p, posterior bersamanya stasioner.</li><li>Untuk kode yang salah, misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math> saling bebas, dan masing-masing mengikuti distribusi posteriornya sendiri, f(p) dan f(N).</li><li>Maka <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow></math> hanya bergantung pada <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math>, dan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>i</mi></msub></mrow></math> hanya pada <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math>. Undiannya juga memakai angka acak yang berbeda, jadi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>i</mi></msub></mrow></math> saling bebas.</li><li>Distribusi masing-masing tidak berubah. Untuk p hitungannya begini, dan untuk N sama dengan peran yang ditukar.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munder><mo>&#x02211;</mo><mi>n</mi></munder><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>N</mi><mo>&#x0003D;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div></li><li>Jadi distribusi yang stasioner untuk kode salah adalah f(p) dikali f(N), bukan posterior bersama. Di contoh ini, korelasi p dan N yang benar sekitar −0,71. Di distribusi yang stasioner untuk kode salah, korelasinya 0.</li><li>Hitungan ini hanya memeriksa distribusi yang stasioner. Kalau nilai awalnya lain, kode salah butuh beberapa putaran dulu, dan hitungan ini tidak mengatakan berapa lama.</li></ol><details><summary>Dari mana korelasi −0,71?</summary><ol><li>Ambil λ = 10 dan a = b = 1. Semuanya bersyarat pada X = 7. Tulis m untuk rata-rata p, sekitar 0,6845, dan V untuk variansnya. Z punya distribusi Pois(10).</li><li>Rata-rata p² dihitung dengan cara yang sama seperti di <a href="gibbs-sampling.html#rumus-15">Rata-rata p sesudah x telur menetas</a> di §12.2. Untuk N = n, rata-ratanya (8 · 9)/((n + 2)(n + 3)).<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x02223;</mo><mi>X</mi><mo>&#x0003D;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>72</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo>&#x02265;</mo><mn>10</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo>&#x02265;</mo><mn>8</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02248;</mo><mn>0,5005</mn></mrow></math></div></li><li>Kurangi dengan kuadrat rata-ratanya.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>V</mi><mo>&#x02248;</mo><mn>0,5005</mn><mo>&#x02212;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><msup><mn>6845</mn><mn>2</mn></msup><mo>&#x02248;</mo><mn>0,0320</mn></mrow></math></div></li><li>Kalau p diketahui, N adalah 7 ditambah Poisson dengan rata-rata 10(1 − p). Jadi rata-rata N adalah 17 − 10p. Hubungannya dengan p hanya lewat suku −10p.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>N</mi><mo>&#x02223;</mo><mi>X</mi><mo>&#x0003D;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>10</mn><mi>V</mi></mrow></math></div></li><li>Varians N didapat dari <a href="conditional-variance.html#rumus-4">Hukum Eve</a> di §9.5. Rata-rata variansnya 10(1 − m), dan varians rata-ratanya 100V.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02223;</mo><mi>X</mi><mo>&#x0003D;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mspace width="1em" /><mo>&#x0003D;</mo><mn>10</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>100</mn><mi>V</mi></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02248;</mo><mn>6,355</mn></mrow></math></div></li><li>Bagi kovariansnya dengan akar hasil kali kedua varians.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo>&#x02212;</mo><mn>10</mn><mi>V</mi></mrow><mrow><msqrt><mrow><mi>V</mi><mo>&#x000B7;</mo><mn>6,355</mn></mrow></msqrt></mrow></mfrac><mo>&#x02248;</mo><mo>&#x02212;</mo><mn>0,71</mn></mrow></math></div></li></ol></details></section></div></div></div></details></div></section>
+<section class="lab" id="indeks" aria-labelledby="indeks-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="indeks-title">Apa bedanya memakai p[i] dan p[i-1]?</h2></div><p class="instruction">Kedua kode mengundi p dari N sebelumnya. Bedanya ada di baris N. Setiap titik adalah satu baris catatan, yaitu p[i] dan N[i], dari 10.000 catatan terakhir.</p><div class="workspace" data-lab="indeks"></div></section><section class="prose"><h2>Membaca hasil kodenya</h2><p>Untuk suhu, jawaban tanpa simulasi adalah rata-rata 2,4 dan varians 0,8. Untuk telur, rata-rata p sekitar 0,684 dan rata-rata N sekitar 10,16. Hasil simulasimu akan sedikit berbeda. Kalau selisihnya besar, periksa dulu catatan ulang, simpangan baku, dan nomor di dalam loop.</p><p>Di histogram, sumbu datar adalah nilai yang dicatat dan sumbu tegak banyak catatannya. Batang untuk N dibuat satu untuk setiap bilangan bulat mulai dari 7. Di trace plot, sumbu datar adalah nomor catatan dan sumbu tegak nilai θ. Ketiga gambarnya memakai skala tegak yang sama.</p><p>Coba ubah y, sigma, mu, dan tau di kode suhu yang pertama. Garis lengkungnya ikut dihitung ulang dari angka-angka itu. Di kode tiga ukuran langkah, angka y, mu, dan kedua varians ditulis langsung di dalam rumus.</p><p>Untuk telur, ubah x, a, b, dan rata-rata banyak telur. Nama rata-rata itu <code>lambda</code> di R dan <code>lam</code> di Python, karena <code>lambda</code> punya arti khusus di Python. Pemeriksaan rata-rata p hanya dicetak kalau a = b = 1, karena rumus singkatnya hanya berlaku untuk nilai itu.</p></section>
+<section class="prose"><h2>Mencoba target yang lain</h2><p>Ada tiga contoh lagi. Kode Zipf memakai usulan ke tetangga. Kode Beta membandingkan dua cara, yaitu jumlah waktu tunggu untuk a dan b bulat dan rantai dengan usulan Uniform. Kode burung memilih dua baris dan dua kolom, lalu menukar empat kotak dengan peluang 1/2 kalau polanya silang.</p><p>Kode burung juga memeriksa jumlah baris dan kolom di akhir. Pemeriksaan seperti ini berguna karena bisa dilakukan tanpa mengetahui distribusi targetnya. Kalau satu jumlah saja berubah, ada langkah yang salah.</p><p>Hampir 99% langkah di contoh ini tidak mengubah tabel, jadi catatan yang berdekatan sangat mirip. Akibatnya, bagian tabel dengan 10 pasangan atau lebih bisa berbeda cukup jauh di setiap rantai, walaupun catatannya ratusan ribu. Ganti angka di <code>set.seed</code> atau <code>default_rng</code>, lalu bandingkan hasilnya. Selisih seperti itu belum berarti kodenya salah. Rantai yang sangat panjang memberi sekitar 2%.</p></section>
+<section class="prose" id="kode"><h2>Coba kodenya</h2><p>Setiap contoh bisa dijalankan sendiri. Buka versi R atau Python. Contoh yang memakai angka acak sudah diberi seed, jadi hasilnya sama kalau dijalankan ulang dari baris pertama dengan versi program yang sama. Untuk mencoba sampel lain, ganti angka seed-nya.</p><details class="source"><summary>R · Suhu dengan Metropolis-Hastings</summary><pre tabindex="0"><code>set.seed(12)
+y &lt;- 3        # angka termometer
+sigma &lt;- 1    # simpangan baku termometer, bukan varians
+mu &lt;- 0       # pusat dugaan awal
+tau &lt;- 2      # simpangan baku dugaan awal, karena variansnya 4
+d &lt;- 1        # simpangan baku usulan
+niter &lt;- 20000
+theta &lt;- numeric(niter)
+theta[1] &lt;- y                      # catatan ke-1 dipilih sendiri
+terima &lt;- 0
+
+log_tinggi &lt;- function(x) {        # log posterior tanpa konstanta
+  dnorm(y, x, sigma, log = TRUE) + dnorm(x, mu, tau, log = TRUE)
+}
+for (i in 2:niter) {
+  usul &lt;- theta[i - 1] + rnorm(1, 0, d)
+  selisih &lt;- log_tinggi(usul) - log_tinggi(theta[i - 1])
+  if (log(runif(1)) &lt;= selisih) {  # diterima
+    theta[i] &lt;- usul
+    terima &lt;- terima + 1
+  } else {                         # ditolak, nilai lama dicatat lagi
+    theta[i] &lt;- theta[i - 1]
+  }
+}
+terima / (niter - 1)               # bagian usulan yang diterima
+
+pakai &lt;- theta[-(1:(niter / 2))]   # buang 10.000 catatan pertama
+length(pakai)                      # tersisa 10.000
+v &lt;- 1 / (1 / sigma^2 + 1 / tau^2)         # varians posterior tanpa simulasi
+m &lt;- v * (y / sigma^2 + mu / tau^2)        # rata-rata posterior tanpa simulasi
+c(mean(pakai), m)                  # catatan dan hitungan
+c(var(pakai), v)
+c(median(pakai), m)                # median Normal sama dengan rata-ratanya
+
+hist(pakai, breaks = seq(floor(min(pakai)), ceiling(max(pakai)), by = 0.5),
+     main = &quot;10.000 catatan suhu&quot;, xlab = &quot;theta&quot;, ylab = &quot;Banyak catatan&quot;)
+# PDF dikali banyak catatan dan lebar kelas, supaya tingginya sebanding
+curve(length(pakai) * 0.5 * dnorm(x, m, sqrt(v)), add = TRUE, lwd = 2)</code></pre></details><details class="source"><summary>Python · Suhu dengan Metropolis-Hastings</summary><pre tabindex="0"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(12)
+y, sigma, mu, tau = 3, 1, 0, 2     # sigma dan tau adalah simpangan baku
+d = 1                              # simpangan baku usulan
+niter = 20_000
+
+def log_tinggi(x):                 # log posterior tanpa konstanta
+    return -(y - x)**2 / (2 * sigma**2) - (x - mu)**2 / (2 * tau**2)
+
+theta = np.empty(niter)
+theta[0] = y                       # catatan ke-1 dipilih sendiri
+terima = 0
+for i in range(1, niter):
+    usul = theta[i - 1] + rng.normal(0, d)
+    selisih = log_tinggi(usul) - log_tinggi(theta[i - 1])
+    if np.log(1 - rng.random()) &lt;= selisih:    # 1 - U tidak pernah 0
+        theta[i] = usul
+        terima += 1
+    else:                          # ditolak, nilai lama dicatat lagi
+        theta[i] = theta[i - 1]
+print(terima / (niter - 1))        # bagian usulan yang diterima
+
+pakai = theta[niter // 2:]         # buang 10.000 catatan pertama
+print(len(pakai))                  # tersisa 10.000
+v = 1 / (1 / sigma**2 + 1 / tau**2)        # varians posterior tanpa simulasi
+m = v * (y / sigma**2 + mu / tau**2)       # rata-rata posterior tanpa simulasi
+print(pakai.mean(), m)             # catatan dan hitungan
+print(pakai.var(ddof=1), v)
+print(np.median(pakai), m)         # median Normal sama dengan rata-ratanya
+
+kelas = np.arange(np.floor(pakai.min()), np.ceil(pakai.max()) + 0.5, 0.5)
+plt.hist(pakai, bins=kelas, edgecolor=&quot;white&quot;)
+t = np.linspace(kelas[0], kelas[-1], 300)
+pdf = np.exp(-(t - m)**2 / (2 * v)) / np.sqrt(2 * np.pi * v)
+plt.plot(t, len(pakai) * 0.5 * pdf)   # PDF dikali banyak catatan dan lebar kelas
+plt.xlabel(&quot;theta&quot;)
+plt.ylabel(&quot;Banyak catatan&quot;)
+plt.title(&quot;10.000 catatan suhu&quot;)
+plt.show()</code></pre></details><details class="source"><summary>R · Tiga ukuran langkah</summary><pre tabindex="0"><code>set.seed(123)
+rantai &lt;- function(d, n = 10000, awal = 3) {
+  l &lt;- function(x) -(3 - x)^2 / 2 - x^2 / 8   # y = 3, mu = 0, varians 1 dan 4
+  x &lt;- numeric(n)
+  x[1] &lt;- awal
+  terima &lt;- 0
+  for (i in 2:n) {
+    usul &lt;- x[i - 1] + rnorm(1, 0, d)
+    if (log(runif(1)) &lt;= l(usul) - l(x[i - 1])) {
+      x[i] &lt;- usul
+      terima &lt;- terima + 1
+    } else {
+      x[i] &lt;- x[i - 1]
+    }
+  }
+  list(x = x, terima = terima / (n - 1))
+}
+ukuran &lt;- c(100, 1, 0.01)
+hasil &lt;- lapply(ukuran, rantai)
+data.frame(d = ukuran,
+           diterima = sapply(hasil, function(h) h$terima),
+           terkecil = sapply(hasil, function(h) min(h$x)),
+           terbesar = sapply(hasil, function(h) max(h$x)))
+
+batas &lt;- range(sapply(hasil, function(h) range(h$x)))   # skala tegak yang sama
+par(mfrow = c(3, 1), mar = c(4, 4, 2, 1))
+for (k in 1:3) {
+  plot(hasil[[k]]$x, type = &quot;l&quot;, ylim = batas,
+       main = paste(&quot;d =&quot;, ukuran[k]), xlab = &quot;Nomor catatan&quot;, ylab = &quot;theta&quot;)
+  abline(h = 2.4, lty = 2)                              # rata-rata posterior
+}
+par(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)         # kembali ke satu panel</code></pre></details><details class="source"><summary>Python · Tiga ukuran langkah</summary><pre tabindex="0"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(123)
+
+def rantai(d, n=10_000, awal=3):
+    l = lambda x: -(3 - x)**2 / 2 - x**2 / 8   # y = 3, mu = 0, varians 1 dan 4
+    x = np.empty(n)
+    x[0] = awal
+    terima = 0
+    for i in range(1, n):
+        usul = x[i - 1] + rng.normal(0, d)
+        if np.log(1 - rng.random()) &lt;= l(usul) - l(x[i - 1]):
+            x[i] = usul
+            terima += 1
+        else:
+            x[i] = x[i - 1]
+    return x, terima / (n - 1)
+
+gambar, sumbu = plt.subplots(3, 1, sharex=True, sharey=True, figsize=(7, 7))
+for ax, d in zip(sumbu, (100, 1, 0.01)):
+    x, bagian = rantai(d)
+    print(d, round(bagian, 4), round(x.min(), 2), round(x.max(), 2))
+    ax.plot(np.arange(1, len(x) + 1), x, linewidth=0.6)
+    ax.axhline(2.4, linestyle=&quot;--&quot;, color=&quot;gray&quot;)   # rata-rata posterior
+    ax.set_title(f&quot;d = {d}&quot;)
+    ax.set_ylabel(&quot;theta&quot;)
+sumbu[-1].set_xlabel(&quot;Nomor catatan&quot;)
+plt.tight_layout()
+plt.show()</code></pre></details><details class="source"><summary>R · Gibbs untuk telur</summary><pre tabindex="0"><code>set.seed(7)
+x &lt;- 7          # telur yang menetas
+lambda &lt;- 10    # rata-rata banyak telur
+a &lt;- 1          # dugaan awal p adalah Beta(a, b)
+b &lt;- 1
+niter &lt;- 20000
+p &lt;- numeric(niter)
+N &lt;- numeric(niter)
+p[1] &lt;- 0.5
+N[1] &lt;- 2 * x
+for (i in 2:niter) {
+  p[i] &lt;- rbeta(1, x + a, N[i - 1] - x + b)
+  N[i] &lt;- x + rpois(1, lambda * (1 - p[i]))   # p yang baru, jadi p[i]
+}
+p &lt;- p[-(1:(niter / 2))]        # buang 10.000 catatan pertama
+N &lt;- N[-(1:(niter / 2))]
+c(length(p), length(N))
+mean(p)                         # 0,6845 tanpa simulasi, untuk nilai di atas
+median(p)
+mean(N)                         # 10,155 tanpa simulasi, untuk nilai di atas
+cor(p, N)                       # -0,71 tanpa simulasi, untuk nilai di atas
+
+if (a == 1 &amp;&amp; b == 1) {         # rumus singkat hanya untuk a = b = 1
+  atas &lt;- ppois(x + 1, lambda, lower.tail = FALSE)    # P(Z &gt;= x + 2)
+  bawah &lt;- ppois(x, lambda, lower.tail = FALSE)       # P(Z &gt;= x + 1)
+  print((x + 1) / lambda * atas / bawah)
+}
+
+par(mfrow = c(1, 2))
+hist(p, breaks = seq(0, 1, 0.05), main = &quot;Catatan p&quot;,
+     xlab = &quot;p&quot;, ylab = &quot;Banyak catatan&quot;)
+barplot(table(factor(N, levels = x:max(N))), main = &quot;Catatan N&quot;,
+        xlab = &quot;N&quot;, ylab = &quot;Banyak catatan&quot;)
+par(mfrow = c(1, 1))            # kembali ke satu panel</code></pre></details><details class="source"><summary>Python · Gibbs untuk telur</summary><pre tabindex="0"><code>import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+x, lam, a, b = 7, 10, 1, 1         # data, rata-rata telur, dugaan awal Beta(a, b)
+niter = 20_000
+p = np.empty(niter)
+N = np.empty(niter, dtype=int)
+p[0], N[0] = 0.5, 2 * x
+for i in range(1, niter):
+    p[i] = rng.beta(x + a, N[i - 1] - x + b)
+    N[i] = x + rng.poisson(lam * (1 - p[i]))   # p yang baru, jadi p[i]
+p = p[niter // 2:]                 # buang 10.000 catatan pertama
+N = N[niter // 2:]
+print(len(p), len(N))
+print(p.mean(), np.median(p))      # rata-rata 0,6845 tanpa simulasi, untuk nilai di atas
+print(N.mean())                    # 10,155 tanpa simulasi, untuk nilai di atas
+print(np.corrcoef(p, N)[0, 1])     # -0,71 tanpa simulasi, untuk nilai di atas
+
+def paling_sedikit(k):             # P(Z &gt;= k) untuk Z ~ Pois(lam)
+    return 1 - sum(math.exp(-lam) * lam**j / math.factorial(j) for j in range(k))
+if a == 1 and b == 1:              # rumus singkat hanya untuk a = b = 1
+    print((x + 1) / lam * paling_sedikit(x + 2) / paling_sedikit(x + 1))
+
+gambar, (kiri, kanan) = plt.subplots(1, 2, figsize=(9, 3.5))
+kiri.hist(p, bins=np.linspace(0, 1, 21), edgecolor=&quot;white&quot;)
+kiri.set_xlabel(&quot;p&quot;)
+kiri.set_ylabel(&quot;Banyak catatan&quot;)
+nilai = np.arange(x, N.max() + 1)
+kanan.bar(nilai, [(N == k).sum() for k in nilai])
+kanan.set_xticks(nilai[::3])
+kanan.set_xlabel(&quot;N&quot;)
+kanan.set_ylabel(&quot;Banyak catatan&quot;)
+plt.tight_layout()
+plt.show()</code></pre></details><details class="source"><summary>R · Zipf dan Beta</summary><pre tabindex="0"><code>set.seed(3)
+# Zipf dengan usulan ke tetangga
+M &lt;- 10
+a &lt;- 1
+n &lt;- 100000
+z &lt;- integer(n)
+z[1] &lt;- 1L
+for (k in 2:n) {
+  i &lt;- z[k - 1]
+  j &lt;- i + sample(c(-1L, 1L), 1)
+  if (j &lt; 1 || j &gt; M) j &lt;- i                  # di ujung, usulannya tetap
+  z[k] &lt;- if (runif(1) &lt; (i / j)^a) j else i  # rasio 1 atau lebih selalu diterima
+}
+bobot &lt;- 1 / (1:M)^a
+round(rbind(catatan = tabulate(z, M) / n, zipf = bobot / sum(bobot)), 3)
+
+# Beta(4, 5) tepat, dari sembilan waktu tunggu
+U &lt;- matrix(runif(9 * 20000), ncol = 9)
+E &lt;- -log(1 - U)
+W &lt;- rowSums(E[, 1:4]) / rowSums(E)
+c(mean(W), 4 / 9)
+
+# Beta dengan a = 4,1 dan b = 5,2, memakai usulan Uniform
+a &lt;- 4.1
+b &lt;- 5.2
+l &lt;- function(u) (a - 1) * log(u) + (b - 1) * log(1 - u)
+n &lt;- 20000
+w &lt;- numeric(n)
+w[1] &lt;- 0.5
+for (k in 2:n) {
+  u &lt;- runif(1)
+  w[k] &lt;- if (log(runif(1)) &lt;= l(u) - l(w[k - 1])) u else w[k - 1]
+}
+w &lt;- w[-(1:(n / 2))]
+c(mean(w), a / (a + b))                       # catatan dan hitungan
+acf(w, lag.max = 10, plot = FALSE)            # autokorelasi pada jeda 0 sampai 10</code></pre></details><details class="source"><summary>Python · Zipf dan Beta</summary><pre tabindex="0"><code>import numpy as np
+
+rng = np.random.default_rng(3)
+# Zipf dengan usulan ke tetangga
+M, a, n = 10, 1, 100_000
+z = np.empty(n, dtype=int)
+z[0] = 1
+for k in range(1, n):
+    i = z[k - 1]
+    j = i + (1 if rng.random() &lt; 0.5 else -1)
+    if j &lt; 1 or j &gt; M:
+        j = i                                 # di ujung, usulannya tetap
+    z[k] = j if rng.random() &lt; (i / j)**a else i   # rasio 1 atau lebih selalu diterima
+bobot = 1 / np.arange(1, M + 1)**a
+print((np.bincount(z, minlength=M + 1)[1:] / n).round(3))
+print((bobot / bobot.sum()).round(3))
+
+# Beta(4, 5) tepat, dari sembilan waktu tunggu
+E = -np.log(1 - rng.random((20_000, 9)))
+W = E[:, :4].sum(axis=1) / E.sum(axis=1)
+print(W.mean(), 4 / 9)
+
+# Beta dengan a = 4,1 dan b = 5,2, memakai usulan Uniform
+a, b, n = 4.1, 5.2, 20_000
+
+def l(u):
+    return (a - 1) * np.log(u) + (b - 1) * np.log(1 - u)
+
+w = np.empty(n)
+w[0] = 0.5
+for k in range(1, n):
+    u = 1 - rng.random()                      # lebih dari 0
+    u = min(u, 1 - 1e-16)                     # kurang dari 1
+    w[k] = u if np.log(1 - rng.random()) &lt;= l(u) - l(w[k - 1]) else w[k - 1]
+w = w[n // 2:]
+print(w.mean(), a / (a + b))                  # catatan dan hitungan
+for jeda in (1, 2, 5, 10):                    # autokorelasi
+    print(jeda, np.corrcoef(w[:-jeda], w[jeda:])[0, 1].round(3))</code></pre></details><details class="source"><summary>R · Menukar tabel burung</summary><pre tabindex="0"><code>set.seed(5)
+baris &lt;- c(&quot;00111111110111111&quot;, &quot;11111111110101100&quot;, &quot;11111111111101100&quot;,
+           &quot;00111001010110111&quot;, &quot;11101111110101100&quot;, &quot;00000000001010000&quot;,
+           &quot;00111111100101100&quot;, &quot;00000000000100000&quot;, &quot;00111111110100100&quot;,
+           &quot;00111111110101100&quot;, &quot;00111011010000000&quot;, &quot;00110000000000000&quot;,
+           &quot;11111111111111111&quot;)
+data &lt;- t(sapply(strsplit(baris, &quot;&quot;), as.integer))   # 13 spesies, 17 pulau
+c(dim(data), sum(data))
+tak_bertemu &lt;- function(m) {      # pasangan spesies yang tidak pernah bersama
+  bersama &lt;- m %*% t(m)
+  sum(bersama[upper.tri(bersama)] == 0)
+}
+tak_bertemu(data)                 # di data, 10 dari 78 pasangan
+
+n &lt;- 400000
+tabel &lt;- data
+ukuran &lt;- integer(n)
+kini &lt;- tak_bertemu(tabel)
+tukar &lt;- 0
+for (k in 1:n) {
+  r &lt;- sample.int(13, 2)
+  c2 &lt;- sample.int(17, 2)
+  q &lt;- tabel[r, c2]
+  silang &lt;- q[1, 1] == q[2, 2] &amp;&amp; q[1, 2] == q[2, 1] &amp;&amp; q[1, 1] != q[1, 2]
+  if (silang &amp;&amp; runif(1) &lt; 0.5) {
+    tabel[r, c2] &lt;- 1L - q
+    kini &lt;- tak_bertemu(tabel)
+    tukar &lt;- tukar + 1
+  }
+  ukuran[k] &lt;- kini
+}
+all(rowSums(tabel) == rowSums(data))    # jumlah baris tidak berubah
+all(colSums(tabel) == colSums(data))    # jumlah kolom tidak berubah
+tukar / n                               # bagian langkah yang menukar
+pakai &lt;- ukuran[-(1:(n / 2))]
+mean(pakai)                             # rata-rata di tabel acak
+mean(pakai &gt;= 10)                       # bagian yang paling sedikit 10</code></pre></details><details class="source"><summary>Python · Menukar tabel burung</summary><pre tabindex="0"><code>import numpy as np
+
+rng = np.random.default_rng(5)
+baris = [&quot;00111111110111111&quot;, &quot;11111111110101100&quot;, &quot;11111111111101100&quot;,
+         &quot;00111001010110111&quot;, &quot;11101111110101100&quot;, &quot;00000000001010000&quot;,
+         &quot;00111111100101100&quot;, &quot;00000000000100000&quot;, &quot;00111111110100100&quot;,
+         &quot;00111111110101100&quot;, &quot;00111011010000000&quot;, &quot;00110000000000000&quot;,
+         &quot;11111111111111111&quot;]
+data = np.array([[int(c) for c in s] for s in baris])   # 13 spesies, 17 pulau
+print(data.shape, data.sum())
+
+def tak_bertemu(t):                # pasangan spesies yang tidak pernah bersama
+    bersama = t @ t.T
+    return int((bersama[np.triu_indices(13, 1)] == 0).sum())
+print(tak_bertemu(data))           # di data, 10 dari 78 pasangan
+
+n = 400_000
+tabel = data.copy()
+kini = tak_bertemu(tabel)
+ukuran = np.empty(n, dtype=int)
+tukar = 0
+B, K, koin = rng.random((n, 2)), rng.random((n, 2)), rng.random(n)
+for k in range(n):
+    r1, r2 = int(13 * B[k, 0]), int(12 * B[k, 1])
+    r2 += r2 &gt;= r1                 # baris kedua berbeda dari yang pertama
+    c1, c2 = int(17 * K[k, 0]), int(16 * K[k, 1])
+    c2 += c2 &gt;= c1
+    w = tabel[r1, c1]
+    silang = tabel[r2, c2] == w and tabel[r1, c2] != w and tabel[r2, c1] != w
+    if silang and koin[k] &lt; 0.5:
+        tabel[r1, c1], tabel[r2, c2] = 1 - w, 1 - w
+        tabel[r1, c2], tabel[r2, c1] = w, w
+        kini = tak_bertemu(tabel)
+        tukar += 1
+    ukuran[k] = kini
+print((tabel.sum(axis=1) == data.sum(axis=1)).all())   # jumlah baris tidak berubah
+print((tabel.sum(axis=0) == data.sum(axis=0)).all())   # jumlah kolom tidak berubah
+print(tukar / n)                   # bagian langkah yang menukar
+pakai = ukuran[n // 2:]
+print(pakai.mean())                # rata-rata di tabel acak
+print((pakai &gt;= 10).mean())        # bagian yang paling sedikit 10</code></pre></details></section><p class="takehome"><b>Intinya</b> · Simpan nilai pertama, lalu tambahkan satu catatan di setiap langkah, termasuk saat usulannya ditolak. Hitung perbandingan dalam bentuk log, dan pakai simpangan baku di <code>rnorm</code> atau <code>normal</code>. Untuk Gibbs, pakai nilai yang baru saja diundi. Buang catatan awal, lalu bandingkan hasilnya dengan kasus yang jawabannya diketahui.</p><p class="origTopic">§12.4 · R dan Python</p>
+<section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
+<section class="question" data-hint="Banyak catatan yang dipakai adalah banyak yang disimpan dikurangi yang dibuang." data-answer="2"><h3>1. Kamu menjalankan <code>niter = 10000</code>, lalu membuang separuh catatan pertama. Berapa catatan yang masuk ke histogram?</h3><div class="options"><button aria-pressed="false"><b>A</b><span>10.000</span></button><button aria-pressed="false"><b>B</b><span>9.999</span></button><button aria-pressed="false"><b>C</b><span>5.000</span></button></div><p role="status" hidden><b></b> Ada 10.000 catatan dan 5.000 dibuang, jadi tersisa 5.000. Angka 9.999 adalah banyak langkah rantainya, karena catatan pertama dipilih sendiri.</p></section>
+<section class="question" data-hint="Simpangan baku adalah akar dari varians." data-answer="0"><h3>2. Varians usulan yang kamu inginkan adalah 4. Angka apa yang dimasukkan ke <code>rnorm</code> sebagai ukuran sebarannya?</h3><div class="options"><button aria-pressed="false"><b>A</b><span>2, karena yang diminta simpangan baku</span></button><button aria-pressed="false"><b>B</b><span>4, karena yang diminta varians</span></button><button aria-pressed="false"><b>C</b><span>16, karena variansnya dikuadratkan</span></button></div><p role="status" hidden><b></b> Akar dari 4 adalah 2, jadi pakai <code>rnorm(1, 0, 2)</code>. Kalau kamu memasukkan 4, varians usulannya menjadi 16.</p></section>
+</section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="chapter-12.html#daftar">Semua topik</a></div>
+<nav aria-label="Pindah halaman" class="next"><a href="recap-12.html">← §12.3</a><a class="primary" href="chapter-12.html">Daftar isi <span>→</span></a></nav></main></div><footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability">GitHub ↗</a></footer>
+</body></html>
