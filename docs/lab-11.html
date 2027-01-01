@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§11.6 · R dan Python · Introduction to Probability</title>
+<meta name="description" content="Peluang stasioner di sini dibaca sebagai bagian waktu di ruang 1 dalam jangka panjang. Separuh catatan pertama dibuang supaya pengaruh ruang awalnya berkurang. Angka 1.070 hanya contoh. Simulasimu bisa memberi angka lain.">
+<link rel="icon" href="die.svg" type="image/svg+xml">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="conditional.css?v=2.1">
+<link rel="stylesheet" href="flow.css?v=4.0">
+<link rel="stylesheet" href="volume.css?v=1.3">
+<link rel="stylesheet" href="chapters.css?v=1.2">
+<link rel="stylesheet" href="chapter-11.css?v=1.0">
+<script defer src="learn.js?v=1.4"></script>
+<script defer src="chapter-11.js?v=1.0"></script>
+<link rel="stylesheet" href="proof.css?v=1.1">
+<script defer src="proof.js?v=1.1"></script>
+</head>
+<body data-chapter="11" data-section="11.6">
+<a class="skip" href="#main">Lewati navigasi</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 36 36" height="34" width="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#00695b"/><g fill="#fff"><circle cx="11" cy="11" r="2.65"/><circle cx="11" cy="25" r="2.65"/><circle cx="25" cy="11" r="2.65"/><circle cx="25" cy="25" r="2.65"/></g><circle cx="18" cy="18" r="3" fill="#ffd78e"/></svg>Introduction to Probability</a>
+<nav aria-label="Sumber belajar"><a href="https://github.com/farrelrassya/Introduction-to-Probability" class="gh">GitHub ↗</a><a class="outline" href="chapter-11.html#daftar">Daftar isi</a></nav></div></header>
+<noscript>Aktifkan JavaScript untuk mencoba simulasi dan kuis. Penjelasan dan rumus tetap bisa dibaca.</noscript>
+<div class="wrap layout"><aside><details open id="chapters"><summary>Chapter 11 <small>Daftar isi</small></summary>
+<div class="links"><a href="markov-property.html" data-progress="11.1"><span>11.1</span> Berpindah dari satu keadaan ke keadaan lain<i></i></a><a href="classification-of-states.html" data-progress="11.2"><span>11.2</span> Pasti kembali atau bisa pergi selamanya<i></i></a><a href="stationary-distribution.html" data-progress="11.3"><span>11.3</span> Jumlah sepeda yang rata-rata tetap seimbang<i></i></a><a href="reversibility.html" data-progress="11.4"><span>11.4</span> Arus dua arah yang sama besar<i></i></a><a href="recap-11.html" data-progress="11.5"><span>11.5</span> Rangkuman rantai Markov<i></i></a><a href="lab-11.html" aria-current="page" data-progress="11.6"><span>11.6</span> Praktik R dan Python<i></i></a></div></details><div class="track"><progress max="6" value="0" aria-label="Halaman selesai"></progress><span class="progressText"></span></div></aside>
+<main id="main"><div class="intro"><p class="eyebrow">§11.6 &nbsp; / &nbsp; Praktik R dan Python</p><h1>Misalkan sebuah robot mencatat 10.000 posisinya di empat ruangan. Dari 5.000 catatan terakhir, 1.070 ada di ruang 1. Berapa perkiraan peluang stasioner ruang 1?</h1><p>Peluang stasioner di sini dibaca sebagai bagian waktu di ruang 1 dalam jangka panjang. Separuh catatan pertama dibuang supaya pengaruh ruang awalnya berkurang. Angka 1.070 hanya contoh. Simulasimu bisa memberi angka lain.</p><p class="firstIdea">0,214, yaitu 1.070 ÷ 5.000. Nilai sebenarnya 3/14, atau sekitar 0,2143. Membuang separuh catatan pertama membantu, tapi tidak menjamin hasilnya sudah dekat.</p></div>
+<nav class="shortcut" aria-label="Langsung ke eksperimen"><a href="#catatan">Catatan satu robot ↓</a><a href="#pangkat">Isi matriks pangkat n ↓</a><a href="#gedung">Dua gedung yang jarang terhubung ↓</a><a href="#kode">Kode ↓</a><a href="#quiz">Kuis ↓</a></nav><details class="formulaNav" id="rumus"><summary>Rumus dan penurunan <span>5</span></summary><div><a href="#rumus-1">Dari ruang 3 ke ruang 4 dalam lima langkah ↓</a><a href="#rumus-2">Kenapa matriksnya ditranspos ↓</a><a href="#rumus-3">Yang belum selesai setelah 79 ronde ↓</a><a href="#rumus-4">Perkiraan dari catatan ↓</a><a href="#rumus-5">Dua gedung yang jarang terhubung ↓</a></div></details>
+<section class="lab" id="catatan" aria-labelledby="catatan-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="catatan-title">Seberapa dekat bagian waktunya dengan 3/14?</h2></div><p class="instruction">Satu robot dijalankan sekali. Pilih banyak catatannya dan bagian yang dibuang. Batangnya adalah bagian waktu di setiap ruang. Garis jingga adalah peluang stasionernya.</p><div class="workspace" data-lab="catatan"></div></section>
+<section class="prose"><h2>Tulis matriksnya baris demi baris</h2><p>Contoh pertama memakai robot di empat ruangan dari <a href="markov-property.html">§11.1</a>. Setelah itu ada permainan penjudi dan dua gedung. Di R, <code>matrix</code> mengisi kolom lebih dulu. Kalau kamu menulis angkanya baris demi baris, tambahkan <code>byrow=TRUE</code>. Kalau lupa, matriksnya berisi angka yang sama di tempat yang salah.</p><p>Setelah itu, jumlahkan setiap baris dengan <code>rowSums(Q)</code> di R atau <code>Q.sum(axis=1)</code> di Python. Hasilnya harus 1 semua.</p><p>Perkalian matriks di R memakai <code>%*%</code>. Tanda <code>*</code> mengalikan angka yang posisinya sama, jadi <code>Q * Q</code> bukan Q². Di Python dengan NumPy, pakai <code>@</code>. R menghitung baris dan kolom mulai dari 1, sedangkan Python mulai dari 0. Jadi peluang dari ruang 3 ke ruang 4 ditulis <code>Q5[3,4]</code> di R dan <code>Q5[2,3]</code> di Python.</p><div class="equation" id="rumus-1" tabindex="-1"><h3>Dari ruang 3 ke ruang 4 dalam lima langkah</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>Q</mi><mn>5</mn></msup><mo>&#x0003D;</mo><msup><mi>Q</mi><mn>2</mn></msup><mspace width="0.167em" /><msup><mi>Q</mi><mn>3</mn></msup></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>Q</mi><mn>5</mn></msup><msub><mo stretchy="false">&#x00029;</mo><mrow><mn>34</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>11</mn></mrow><mrow><mn>48</mn></mrow></mfrac><mo>&#x02248;</mo><mn>0,229</mn></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-1-story"><h4>Story Proof</h4><p>Dari 48 robot yang mulai di ruang 3, rata-rata 11 ada di ruang 4 pada langkah kelima. Ruang 3 pasti menuju ruang 2. Jadi peluangnya sama dengan peluang dari ruang 2 ke ruang 4 dalam empat langkah.</p><p>Komputer tidak mendaftar jalurnya. Ia menghitung Q² dulu, lalu Q³, lalu mengalikan keduanya. Langkah 1 sampai 2 digabung dengan langkah 3 sampai 5.</p></section><section class="proof" data-proof="rigorous" id="rumus-1-rigorous"><h4>Rigorous Proof</h4><ol><li>Perjalanan lima langkah dipotong setelah dua langkah. Menurut <a href="markov-property.html#rumus-6">Peluang n langkah</a> di §11.1, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mn>5</mn></msup><mo>&#x0003D;</mo><msup><mi>Q</mi><mn>2</mn></msup><msup><mi>Q</mi><mn>3</mn></msup></mrow></math>.</li><li>Baris ketiga <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mn>2</mn></msup></mrow></math> berasal dari ruang 3, lalu ruang 2, lalu ruang 3 atau 4. Isinya (0, 0, 1/2, 1/2). Jadi kita butuh kolom ruang 4 dari <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mn>3</mn></msup></mrow></math>, di baris 3 dan 4.</li><li>Hitung dua angka itu dari <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mn>2</mn></msup></mrow></math>. Dari ruang 3, langkah pertama pasti ke ruang 2, dan dari ruang 2 dua langkah ke ruang 4 punya peluang 1/4. Dari ruang 4, langkah pertama ke ruang 1 atau 4, yang dua langkah kemudian ada di ruang 4 dengan peluang 1/6 dan 1/4.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>Q</mi><mn>3</mn></msup><msub><mo stretchy="false">&#x00029;</mo><mrow><mn>34</mn></mrow></msub><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mstyle></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>Q</mi><mn>3</mn></msup><msub><mo stretchy="false">&#x00029;</mo><mrow><mn>44</mn></mrow></msub><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>&#x000B7;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mstyle><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>&#x000B7;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>24</mn></mrow></mfrac></mstyle></mrow></math></div></li><li>Gabungkan.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>Q</mi><mn>5</mn></msup><msub><mo stretchy="false">&#x00029;</mo><mrow><mn>34</mn></mrow></msub><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>&#x000B7;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mstyle><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>&#x000B7;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>24</mn></mrow></mfrac></mstyle></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>6</mn></mrow><mrow><mn>48</mn></mrow></mfrac></mstyle><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>48</mn></mrow></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>11</mn></mrow><mrow><mn>48</mn></mrow></mfrac></mstyle></mrow></math></div></li></ol></section></div></div></div></details></div></section>
+<section class="prose"><h2>Pangkat yang besar dan vektor eigen</h2><p>Untuk <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mrow><mn>42</mn></mrow></msup></mrow></math>, mulai dari matriks identitas, lalu kalikan dengan Q sebanyak 42 kali memakai <code>for</code>. Cara ini tidak butuh paket tambahan. Di R, paket <code>expm</code> juga punya operator <code>%^%</code>, tapi paket itu harus dipasang dulu. Di Python ada <code>np.linalg.matrix_power</code>.</p><p>Keempat baris <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mrow><mn>42</mn></mrow></msup></mrow></math> hampir sama, yaitu 0,214, 0,286, 0,214, dan 0,286. Ini tanda bahwa ruang awal sudah hampir tidak berpengaruh. Kode di bawah juga mencetak selisih terbesarnya dengan s, yaitu sekitar 0,00000066.</p><p>Distribusi stasioner juga bisa dicari langsung. Fungsi <code>eigen</code> di R dan <code>np.linalg.eig</code> di Python mencari vektor eigen <strong>kanan</strong>. Kita butuh yang kiri, jadi matriksnya ditranspos dulu. Hasilnya dibagi dengan jumlahnya, karena vektor eigen boleh dikalikan dengan angka apa pun selain 0.</p><div class="equation" id="rumus-2" tabindex="-1"><h3>Kenapa matriksnya ditranspos</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mi>Q</mi><mo>&#x0003D;</mo><mi>s</mi><mi>&#x027FA;</mi><msup><mi>Q</mi><mi>T</mi></msup><msup><mi>s</mi><mi>T</mi></msup><mo>&#x0003D;</mo><msup><mi>s</mi><mi>T</mi></msup></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-2-story"><h4>Story Proof</h4><p>Komputer mencari kolom v yang memenuhi Av = λv. Distribusi kita adalah baris yang dikalikan dari kiri. Membalik matriks pada diagonalnya mengubah baris menjadi kolom, dan pertanyaannya menjadi bentuk yang dikenal komputer.</p><p>Komputer mungkin memberi vektor seperti (−0,42, −0,57, −0,42, −0,57). Semua angkanya dibagi −1,98 menjadi sekitar (0,21, 0,29, 0,21, 0,29). Setelah dibagi, tandanya hilang dan jumlahnya 1.</p></section><section class="proof" data-proof="rigorous" id="rumus-2-rigorous"><h4>Rigorous Proof</h4><ol><li>Transpos hasil kali membalik urutannya, yaitu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mi>Q</mi><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup><mo>&#x0003D;</mo><msup><mi>Q</mi><mi>T</mi></msup><msup><mi>s</mi><mi>T</mi></msup></mrow></math>. Jadi kedua persamaan sama persis. Ini vektor eigen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Q</mi><mi>T</mi></msup></mrow></math> dengan nilai eigen 1.</li><li>Untuk rantai berhingga yang irreducible, semua v yang memenuhi vQ = v adalah kelipatan s. Kalau c cukup besar, v + cs punya isi positif semua dan tetap memenuhi persamaannya. Menurut <a href="stationary-distribution.html#rumus-5">Ada, positif, dan hanya satu</a> di §11.3, v + cs kelipatan s, jadi v juga.</li><li>Karena itu v = as dengan a bukan 0. Jumlah isi v adalah a. Membagi v dengan jumlahnya memberi s.</li><li>Pilih nilai eigen yang paling dekat dengan 1, karena komputer menyimpannya sebagai angka pembulatan. Matriks robot juga punya nilai eigen kompleks, jadi komputer menulis semua vektornya sebagai bilangan kompleks. Untuk nilai eigen 1, vektornya nyata. Bagian imajinernya boleh dibuang hanya kalau besarnya hampir 0 karena pembulatan. Kode di bawah mencetaknya supaya bisa diperiksa. Kalau rantainya reducible, nilai eigen 1 bisa punya lebih dari satu arah, jadi cara ini belum cukup.</li></ol></section></div></div></div></details></div></section>
+<section class="lab" id="pangkat" aria-labelledby="pangkat-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="pangkat-title">Kapan keempat barisnya terlihat sama?</h2></div><p class="instruction">Geser pangkatnya. Baris adalah ruang awal dan kolom adalah ruang tujuan. Angkanya dibulatkan ke empat desimal.</p><div class="workspace" data-lab="pangkat"></div></section><section class="prose"><h2>Permainan penjudi dalam 80 catatan</h2><p>Total uangnya N = 10, peluang menang p = 1/2, dan uang awal A 5 rupiah. Kode menyimpan 80 catatan, termasuk uang awal. Jadi ada 79 ronde. Kalau uangnya sudah 0 atau 10, catatan berikutnya sama terus.</p><p>Grafiknya garis naik turun. Sumbu datarnya nomor ronde, dengan ronde 0 untuk uang awal. Sumbu tegaknya uang A. Di Python, gambarnya memakai paket <code>matplotlib</code>. Satu grafik adalah satu permainan, bukan peluang.</p><p>Komputer membuat angka acak dari sebuah angka awal yang disebut <strong>seed</strong>. Seed yang sama memberi deretan angka acak yang sama, jadi hasilnya bisa diulang. Ganti seed-nya untuk melihat permainan lain.</p><div class="equation" id="rumus-3" tabindex="-1"><h3>Yang belum selesai setelah 79 ronde</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02264;</mo><msub><mi>X</mi><mrow><mn>79</mn></mrow></msub><mo>&#x02264;</mo><mn>9</mn><mo>&#x02223;</mo><msub><mi>X</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mn>0,0234</mn></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-3-story"><h4>Story Proof</h4><p>Dari 10.000 permainan, rata-rata sekitar 234 masih berjalan di akhir catatan. Jadi kalau grafikmu belum menyentuh 0 atau 10, kodenya belum tentu salah. Permainan seperti itu jarang, tapi bisa terjadi.</p><p>Dengan p = 1/2 dan uang awal tepat di tengah, peluang A akhirnya menang sama dengan peluang A akhirnya kalah. Sesudah 79 ronde, masing-masing ujung sudah menampung sekitar 48,8% permainan.</p></section><section class="proof" data-proof="rigorous" id="rumus-3-rigorous"><h4>Rigorous Proof</h4><ol><li>Keadaannya 0 sampai 10. Baris 0 dan 10 berisi 1 di tempatnya sendiri. Baris i di tengah berisi 1/2 di i − 1 dan 1/2 di i + 1.</li><li>Mulai dari baris yang berisi 1 di posisi 5, lalu kalikan dengan matriks ini 79 kali. Menurut <a href="markov-property.html#rumus-8">Distribusi setelah n langkah</a> di §11.1, hasilnya distribusi uang A setelah 79 ronde.</li><li>Jumlahkan peluang 1 sampai 9. Dengan perhitungan komputer hasilnya sekitar 0,0234. Kode di bawah mencetak angka yang sama, jadi kamu bisa memeriksanya.</li><li>Kedua ujung punya peluang yang sama karena aturannya simetris terhadap angka 5. Jadi masing-masing (1 − 0,0234) ÷ 2, atau sekitar 0,488. Untuk ronde yang terus bertambah, <a href="classification-of-states.html#rumus-5">Permainan pasti berakhir</a> di §11.2 menjamin sisanya menuju 0.</li></ol></section></div></div></div></details></div></section>
+<section class="prose"><h2>Hitung bagian waktu dari satu simulasi</h2><p>Robot dinyalakan di ruangan yang diundi sama rata, lalu dicatat 10.000 kali. Setelah itu kita buang 5.000 catatan pertama dan menghitung bagian waktu di setiap ruangan dari sisanya.</p><p>Di R, <code>sample(M, 1, prob=Q[x[i-1],])</code> memilih ruangan berikutnya. Baris yang dipakai adalah ruangan sebelumnya. Argumen <code>prob</code> mengambil seluruh baris itu. Di Python, <code>rng.choice(M, p=Q[x[i-1]])</code> melakukan hal yang sama.</p><p>Fungsi <code>table</code> di R hanya menghitung ruangan yang muncul. Pakai <code>factor(x, levels=1:M)</code> supaya ruangan yang tidak pernah dikunjungi tetap tercatat 0. Di Python, <code>np.bincount</code> dengan <code>minlength=M</code> juga begitu.</p><div class="equation" id="rumus-4" tabindex="-1"><h3>Perkiraan dari catatan</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>s</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>banyak&#x000A0;catatan&#x000A0;di&#x000A0;</mtext><mi>i</mi></mrow><mrow><mtext>banyak&#x000A0;catatan&#x000A0;yang&#x000A0;dipakai</mtext></mrow></mfrac></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-4-story"><h4>Story Proof</h4><p>Misalkan ruang 1 muncul 1.070 kali dari 5.000 catatan, atau 0,214. Nilai sebenarnya 3/14, atau sekitar 0,2143. Simulasi lain bisa memberi 0,209 atau 0,220. Perkiraannya berubah, sedangkan s tetap.</p><p>Catatan berurutan saling berhubungan. Kalau robot sekarang di ruang 3, berikutnya pasti di ruang 2. Jadi 5.000 catatan ini tidak sama dengan 5.000 undian yang saling bebas. Rata-ratanya tetap menuju s kalau catatannya diperbanyak.</p></section><section class="proof" data-proof="rigorous" id="rumus-4-rigorous"><h4>Rigorous Proof</h4><ol><li>Robotnya irreducible. Menurut <a href="stationary-distribution.html#rumus-10">Bagian waktu dalam jangka panjang</a> di §11.3, bagian waktu di ruang i menuju <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>i</mi></msub></mrow></math> dengan peluang 1 kalau banyak langkahnya terus bertambah.</li><li>Membuang separuh pertama tidak mengubah limitnya. Misalkan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>n</mi></msub></mrow></math> banyak kunjungan dalam n langkah. Karena <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>n</mi></msub><mo>&#x0002F;</mo><mi>n</mi><mo>&#x02192;</mo><msub><mi>s</mi><mi>i</mi></msub></mrow></math>, separuh yang kedua juga begitu.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>V</mi><mrow><mn>2</mn><mi>m</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>V</mi><mi>m</mi></msub></mrow><mrow><mi>m</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>2</mn><mo>&#x000B7;</mo><mfrac><mrow><msub><mi>V</mi><mrow><mn>2</mn><mi>m</mi></mrow></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msub><mi>V</mi><mi>m</mi></msub></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02192;</mo><mn>2</mn><msub><mi>s</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>s</mi><mi>i</mi></msub></mrow></math></div></li><li>Untuk catatan yang berhingga, hasilnya tetap acak. Tidak ada alasan untuk berharap tepat sama dengan s. Bandingkan dengan nilai sebenarnya, atau jalankan beberapa simulasi dengan seed berbeda.</li></ol></section></div></div></div></details></div></section>
+<section class="prose"><h2>Membuang catatan awal tidak selalu cukup</h2><p>Catatan awal dibuang karena robot mungkin mulai dari tempat yang jarang dikunjungi. Cara ini mengurangi pengaruh awal. Tapi membuang separuh tidak menjamin separuh sisanya sudah dekat dengan s.</p><p>Bayangkan gedung A dan gedung B, masing-masing dengan satu ruang. Setiap langkah, robot pindah gedung dengan peluang hanya 1/10.000. Distribusi stasionernya (1/2, 1/2). Selama 10.000 catatan, robot bisa saja tidak pernah pindah. Semua catatan yang tersisa lalu berasal dari satu gedung.</p><div class="equation" id="rumus-5" tabindex="-1"><h3>Dua gedung yang jarang terhubung</h3><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>10.000</mn></mrow></mfrac></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>tidak&#x000A0;pindah&#x000A0;dalam&#x000A0;</mtext><mi>n</mi><mtext>&#x000A0;langkah</mtext><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mspace width="1em" /><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>a</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math></div><div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>9.999</mn><mi>:</mi><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>a</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup><mo>&#x02248;</mo><mn>0,368</mn></mrow></math></div><details class="derive"><summary>Dari mana rumusnya?</summary><div class="proofs"><div class="proofView"><div class="proofTrack"><section class="proof" data-proof="story" id="rumus-5-story"><h4>Story Proof</h4><p>Ambil 1.000 robot yang mulai di gedung A. Setelah 10.000 catatan, rata-rata sekitar 368 belum pernah pindah. Untuk mereka, gedung A mendapat 100% dari catatan. Padahal peluang stasioner gedung A hanya 50%.</p><p>Membuang separuh pertama tidak menolong mereka, karena separuh kedua juga hanya berisi gedung A. Yang dibutuhkan langkah yang jauh lebih banyak atau beberapa robot dengan awal yang berbeda.</p></section><section class="proof" data-proof="rigorous" id="rumus-5-rigorous"><h4>Rigorous Proof</h4><ol><li>Dengan <a href="stationary-distribution.html#rumus-3">Dua keadaan</a> di §11.3 dan a = b, distribusi stasionernya (1/2, 1/2). Rantainya irreducible dan aperiodik, jadi limitnya tetap dijamin.</li><li>Di antara 10.000 catatan ada 9.999 langkah, jadi ada 9.999 kesempatan untuk pindah. Di setiap langkah, robot tidak pindah dengan peluang 1 − 1/10.000. Menurut <a href="markov-property.html#rumus-2">Peluang satu jalur</a> di §11.1, kalikan semuanya.<div class="displayMath" tabindex="0" role="group" aria-label="Persamaan"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>10.000</mn></mrow></mfrac></mstyle><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>9.999</mn></mrow></msup><mo>&#x02248;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x02248;</mo><mn>0,368</mn></mrow></math></div></li><li>Angka ini hanya untuk 9.999 langkah. Kalau robotnya terus berjalan tanpa batas waktu, peluang tidak pernah pindah sama sekali adalah 0.</li><li>Jadi limit yang benar tidak berarti hasil dari 10.000 catatan sudah dekat. Jaminan limit bercerita tentang n yang terus bertambah. Kecepatannya harus diperiksa untuk setiap rantai.</li></ol></section></div></div></div></details></div><p>Kode terakhir di bawah menjalankan delapan robot yang mulai di gedung A. Di kode, gedung A ditulis 1 dan gedung B ditulis 2. Setiap hasil adalah bagian waktu di gedung A dari separuh catatan terakhir. Hasil 1 berarti seluruh catatan itu ada di gedung A, dan 0 berarti semuanya di gedung B. Sebagai pembanding, peluang stasioner kedua gedung 0,5. Hasil kebanyakan robotnya jauh dari angka itu.</p></section>
+<section class="lab" id="gedung" aria-labelledby="gedung-title"><div class="lab-label"><span class="pulse" aria-hidden="true"></span><h2 id="gedung-title">Apakah membuang separuh catatan sudah cukup?</h2></div><p class="instruction">Robot dicatat 10.000 kali dan mulai di gedung A. Kedua gedung sama-sama punya peluang stasioner 50%. Atur seberapa jarang robot pindah gedung. Robot pertama sengaja dipilih supaya perbedaannya jelas.</p><div class="workspace" data-lab="gedung"></div></section><section class="prose" id="kode"><h2>Coba kodenya</h2><p>Setiap contoh bisa dijalankan sendiri. Buka versi R atau Python. Contoh yang memakai angka acak sudah diberi seed, jadi hasilnya sama kalau dijalankan ulang dari baris pertama dengan versi program yang sama. Untuk mencoba sampel lain, ganti angka seed-nya.</p><details class="source"><summary>R · Matriks dan pangkatnya</summary><pre tabindex="0"><code>Q &lt;- matrix(c(1/3, 1/3, 1/3, 0,
+              0, 0, 1/2, 1/2,
+              0, 1, 0, 0,
+              1/2, 0, 0, 1/2), nrow = 4, ncol = 4, byrow = TRUE)
+rowSums(Q)               # harus 1 semua
+Q2 &lt;- Q %*% Q            # dua langkah
+Q3 &lt;- Q2 %*% Q
+Q4 &lt;- Q2 %*% Q2
+Q5 &lt;- Q2 %*% Q3
+Q5[3, 4]                 # dari ruang 3 ke ruang 4, yaitu 11/48
+t0 &lt;- rep(1/4, 4)        # ruang awal diundi sama rata
+t0 %*% Q5                # peluang posisi setelah lima langkah
+
+# Pangkat 42 tanpa paket tambahan
+Q42 &lt;- diag(4)
+for (k in 1:42) Q42 &lt;- Q42 %*% Q
+round(Q42, 4)            # keempat barisnya hampir sama
+s &lt;- matrix(c(3, 4, 3, 4) / 14, 4, 4, byrow = TRUE)
+max(abs(Q42 - s))        # selisih terbesar dengan distribusi stasioner
+# Kalau paket expm sudah terpasang, hasil yang sama bisa didapat dengan
+# library(expm)
+# Q %^% 42</code></pre></details><details class="source"><summary>Python · Matriks dan pangkatnya</summary><pre tabindex="0"><code>import numpy as np
+
+Q = np.array([[1/3, 1/3, 1/3, 0],
+              [0, 0, 1/2, 1/2],
+              [0, 1, 0, 0],
+              [1/2, 0, 0, 1/2]])
+print(Q.sum(axis=1))          # harus 1 semua
+Q2 = Q @ Q                    # dua langkah
+Q3 = Q2 @ Q
+Q4 = Q2 @ Q2
+Q5 = Q2 @ Q3
+print(Q5[2, 3])               # baris ke-3 dan kolom ke-4, yaitu 11/48
+t0 = np.full(4, 1/4)          # ruang awal diundi sama rata
+print(t0 @ Q5)                # peluang posisi setelah lima langkah
+
+Q42 = np.linalg.matrix_power(Q, 42)
+print(Q42.round(4))           # keempat barisnya hampir sama
+s = np.array([3, 4, 3, 4]) / 14
+print(abs(Q42 - s).max())     # selisih terbesar dengan distribusi stasioner</code></pre></details><details class="source"><summary>R · Distribusi stasioner</summary><pre tabindex="0"><code>Q &lt;- matrix(c(1/3, 1/3, 1/3, 0,
+              0, 0, 1/2, 1/2,
+              0, 1, 0, 0,
+              1/2, 0, 0, 1/2), nrow = 4, byrow = TRUE)
+e &lt;- eigen(t(Q))                       # t() menukar baris dan kolom
+k &lt;- which.min(Mod(e$values - 1))      # nilai eigen yang paling dekat dengan 1
+max(abs(Im(e$vectors[, k])))           # bagian imajinernya harus hampir 0
+v &lt;- Re(e$vectors[, k])
+s &lt;- v / sum(v)                        # jumlahnya dibuat 1
+s
+c(3, 4, 3, 4) / 14                     # jawaban dari hitungan tangan
+s %*% Q - s                            # harus 0, selain galat pembulatan</code></pre></details><details class="source"><summary>Python · Distribusi stasioner</summary><pre tabindex="0"><code>import numpy as np
+
+Q = np.array([[1/3, 1/3, 1/3, 0],
+              [0, 0, 1/2, 1/2],
+              [0, 1, 0, 0],
+              [1/2, 0, 0, 1/2]])
+nilai, vektor = np.linalg.eig(Q.T)     # .T menukar baris dan kolom
+k = np.argmin(abs(nilai - 1))          # nilai eigen yang paling dekat dengan 1
+print(abs(vektor[:, k].imag).max())    # bagian imajinernya harus hampir 0
+v = vektor[:, k].real
+s = v / v.sum()                        # jumlahnya dibuat 1
+print(s)
+print(np.array([3, 4, 3, 4]) / 14)     # jawaban dari hitungan tangan
+print(s @ Q - s)                       # harus 0, selain galat pembulatan</code></pre></details><details class="source"><summary>R · Permainan penjudi</summary><pre tabindex="0"><code>set.seed(111)
+N &lt;- 10                  # total uang kedua pemain
+p &lt;- 1/2                 # peluang A menang satu ronde
+nsim &lt;- 80               # 80 catatan, yaitu uang awal dan 79 ronde
+x &lt;- rep(0, nsim)
+x[1] &lt;- 5
+for (i in 2:nsim) {
+  if (x[i-1] == 0 || x[i-1] == N) {
+    x[i] &lt;- x[i-1]       # permainan sudah selesai
+  } else {
+    x[i] &lt;- x[i-1] + sample(c(1, -1), 1, prob = c(p, 1 - p))
+  }
+}
+x
+# Ronde 0 adalah uang awal, jadi sumbu datarnya 0 sampai 79
+plot(0:(nsim - 1), x, type = &quot;l&quot;, ylim = c(0, N), xlab = &quot;Ronde&quot;, ylab = &quot;Uang A&quot;)
+
+# Peluang permainannya belum selesai setelah 79 ronde
+Q &lt;- matrix(0, N + 1, N + 1)
+Q[1, 1] &lt;- Q[N + 1, N + 1] &lt;- 1
+for (i in 2:N) {
+  Q[i, i - 1] &lt;- 1 - p
+  Q[i, i + 1] &lt;- p
+}
+v &lt;- rep(0, N + 1)
+v[5 + 1] &lt;- 1            # uang 5 ada di posisi ke-6
+for (k in 1:(nsim - 1)) v &lt;- v %*% Q
+sum(v[2:N])</code></pre></details><details class="source"><summary>Python · Permainan penjudi</summary><pre tabindex="0"><code>import numpy as np
+
+rng = np.random.default_rng(111)
+N = 10                   # total uang kedua pemain
+p = 1/2                  # peluang A menang satu ronde
+nsim = 80                # 80 catatan, yaitu uang awal dan 79 ronde
+x = np.zeros(nsim, dtype=int)
+x[0] = 5
+for i in range(1, nsim):
+    if x[i-1] in (0, N):
+        x[i] = x[i-1]    # permainan sudah selesai
+    else:
+        x[i] = x[i-1] + rng.choice([1, -1], p=[p, 1 - p])
+print(x)
+
+# Peluang permainannya belum selesai setelah 79 ronde
+Q = np.zeros((N + 1, N + 1))
+Q[0, 0] = Q[N, N] = 1
+for i in range(1, N):
+    Q[i, i - 1] = 1 - p
+    Q[i, i + 1] = p
+v = np.zeros(N + 1)
+v[5] = 1
+for k in range(nsim - 1):
+    v = v @ Q
+print(v[1:N].sum())
+
+# Gambar satu permainan. Ronde 0 adalah uang awal
+import matplotlib.pyplot as plt
+plt.plot(range(nsim), x)
+plt.ylim(-0.5, N + 0.5)
+plt.xlabel(&quot;Ronde&quot;)
+plt.ylabel(&quot;Uang A&quot;)
+plt.show()</code></pre></details><details class="source"><summary>R · Catatan robot</summary><pre tabindex="0"><code>set.seed(112)
+Q &lt;- matrix(c(1/3, 1/3, 1/3, 0,
+              0, 0, 1/2, 1/2,
+              0, 1, 0, 0,
+              1/2, 0, 0, 1/2), nrow = 4, byrow = TRUE)
+M &lt;- nrow(Q)
+nsim &lt;- 10^4
+x &lt;- rep(0, nsim)
+x[1] &lt;- sample(1:M, 1)                 # ruang awal diundi sama rata
+for (i in 2:nsim) {
+  x[i] &lt;- sample(M, 1, prob = Q[x[i-1], ])   # pakai baris ruang sebelumnya
+}
+x &lt;- x[-(1:(nsim/2))]                  # buang separuh pertama
+table(factor(x, levels = 1:M)) / length(x)
+c(3, 4, 3, 4) / 14                     # pembanding, peluang stasionernya</code></pre></details><details class="source"><summary>Python · Catatan robot</summary><pre tabindex="0"><code>import numpy as np
+
+rng = np.random.default_rng(112)
+Q = np.array([[1/3, 1/3, 1/3, 0],
+              [0, 0, 1/2, 1/2],
+              [0, 1, 0, 0],
+              [1/2, 0, 0, 1/2]])
+M = len(Q)
+nsim = 10**4
+x = np.zeros(nsim, dtype=int)
+x[0] = rng.integers(M)                 # ruang awal diundi sama rata
+for i in range(1, nsim):
+    x[i] = rng.choice(M, p=Q[x[i-1]])  # pakai baris ruang sebelumnya
+x = x[nsim//2:]                        # buang separuh pertama
+# Python memberi nomor 0 sampai 3 untuk ruang 1 sampai 4
+print(np.bincount(x, minlength=M) / len(x))
+print(np.array([3, 4, 3, 4]) / 14)     # pembanding, peluang stasionernya</code></pre></details><details class="source"><summary>R · Dua gedung yang jarang terhubung</summary><pre tabindex="0"><code>set.seed(113)
+q &lt;- 1/10^4              # peluang pindah gedung
+nsim &lt;- 10^4
+bagian &lt;- rep(0, 8)
+for (r in 1:8) {         # delapan robot, semuanya mulai di gedung A
+  pindah &lt;- runif(nsim - 1) &lt; q
+  gedung &lt;- c(1, 1 + cumsum(pindah) %% 2)   # 1 untuk gedung A, 2 untuk gedung B
+  akhir &lt;- gedung[-(1:(nsim/2))]
+  bagian[r] &lt;- mean(akhir == 1)
+}
+round(bagian, 3)         # pembanding, peluang stasioner gedung A adalah 0.5
+(1 - q)^(nsim - 1)       # peluang satu robot tidak pindah dalam 9999 langkah</code></pre></details><details class="source"><summary>Python · Dua gedung yang jarang terhubung</summary><pre tabindex="0"><code>import numpy as np
+
+rng = np.random.default_rng(113)
+q = 1/10**4              # peluang pindah gedung
+nsim = 10**4
+bagian = []
+for r in range(8):       # delapan robot, semuanya mulai di gedung A
+    pindah = rng.random(nsim - 1) &lt; q
+    gedung = np.concatenate([[1], 1 + np.cumsum(pindah) % 2])   # 1 untuk A, 2 untuk B
+    akhir = gedung[nsim//2:]
+    bagian.append((akhir == 1).mean())
+print(np.round(bagian, 3))    # pembanding, peluang stasioner gedung A adalah 0.5
+print((1 - q)**(nsim - 1))    # peluang satu robot tidak pindah dalam 9999 langkah</code></pre></details></section><p class="takehome"><b>Intinya</b> · Tulis matriks dengan baris sebagai keadaan asal, lalu periksa jumlah setiap baris. Pangkat matriks memberi peluang. Simulasi memberi perkiraan. Membuang catatan awal mengurangi pengaruh keadaan awal, tapi tidak menjamin hasilnya sudah dekat dengan distribusi stasioner.</p><p class="origTopic">§11.6 · R dan Python</p>
+<section class="review" id="quiz"><p class="eyebrow">Latihan mandiri</p><h2>Cek pemahaman</h2>
+<section class="question" data-hint="Tanpa byrow=TRUE, isi baris tertukar dengan isi kolom." data-answer="0"><h3>1. Di R kamu menulis angka matriks baris demi baris, tapi lupa <code>byrow=TRUE</code>. Apa cara tercepat untuk mengetahuinya?</h3><div class="options"><button aria-pressed="false"><b>A</b><span>Jumlahkan setiap baris, lalu lihat apakah semuanya 1</span></button><button aria-pressed="false"><b>B</b><span>Jumlahkan semua angka di matriks</span></button><button aria-pressed="false"><b>C</b><span>Jalankan simulasinya lebih lama</span></button></div><p role="status" hidden><b></b> Kalau kolomnya tidak berjumlah 1, kesalahan ini langsung terlihat di jumlah baris. Jumlah semua angka tidak berubah, jadi tidak membantu. Untuk matriks yang kolomnya juga berjumlah 1, periksa juga beberapa isi secara langsung.</p></section>
+<section class="question" data-hint="Hasil simulasi bisa berubah kalau seed-nya diganti." data-answer="1"><h3>2. Kamu menyimpan 10.000 catatan dan membuang separuh pertama. Hasilnya 0,21, sedangkan nilai sebenarnya 0,214. Apa kesimpulannya?</h3><div class="options"><button aria-pressed="false"><b>A</b><span>Kodenya pasti salah, karena angkanya tidak tepat sama</span></button><button aria-pressed="false"><b>B</b><span>Selisih sekecil ini wajar, tapi satu hasil belum membuktikan simulasinya sudah cukup lama</span></button><button aria-pressed="false"><b>C</b><span>Membuang separuh pertama menjamin hasilnya sudah dekat</span></button></div><p role="status" hidden><b></b> Perkiraan dari catatan yang berhingga bisa meleset karena acak. Untuk menilai apakah langkahnya cukup, jalankan beberapa kali dengan awal dan seed berbeda, lalu bandingkan.</p></section>
+</section><div class="end"><button class="done" id="finish" aria-pressed="false">Tandai selesai</button><a href="chapter-11.html#daftar">Semua topik</a></div>
+<nav aria-label="Pindah halaman" class="next"><a href="recap-11.html">← §11.5</a><a class="primary" href="chapter-11.html">Daftar isi <span>→</span></a></nav></main></div><footer class="wrap"><span>Pendamping belajar <cite>Introduction to Probability</cite>, edisi kedua<br>Joseph K. Blitzstein &amp; Jessica Hwang</span><a href="https://github.com/farrelrassya/Introduction-to-Probability">GitHub ↗</a></footer>
+</body></html>
